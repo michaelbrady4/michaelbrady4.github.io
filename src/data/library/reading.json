@@ -21,17 +21,11 @@
       "reviewUrl": "https://www.goodreads.com/review/show/8939842183"
     },
     {
-      "id": "7716689959",
-      "title": "The Ultimate Hitchhiker's Guide to the Galaxy",
-      "author": "Douglas Adams",
-      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1514576564l/37768423._SY475_.jpg",
-      "reviewUrl": "https://www.goodreads.com/review/show/7716689959"
-    },
-    {
       "id": "8233719680",
       "title": "Project Hail Mary",
       "author": "Andy Weir",
       "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1734434586l/222697645._SY475_.jpg",
+      "rating": 5,
       "reviewUrl": "https://www.goodreads.com/review/show/8233719680"
     },
     {
@@ -107,5 +101,5 @@
       "reviewUrl": "https://www.goodreads.com/review/show/4454368464"
     }
   ],
-  "fetchedAt": "2026-11-26T16:02:02.009Z"
+  "fetchedAt": "2026-12-02T04:29:52.122Z"
 }
