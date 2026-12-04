@@ -257,23 +257,6 @@ h3 {
   white-space: nowrap;
 }
 
-/* The orb can lift above its box but is clipped below it, so it can rise into place. */
-.brand-orb {
-  display: block;
-  flex: none;
-  width: 20px;
-  height: 20px;
-  clip-path: inset(-8px -8px 0 -8px);
-}
-
-.brand-mark {
-  display: block;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  transition: transform 320ms var(--ease);
-}
-
 .nav-end {
   display: flex;
   align-items: center;
@@ -1228,8 +1211,8 @@ h3 {
 
 /*
  * Motion. Everything below runs only without a reduced-motion preference.
- * Content rises in and settles from a pale gray to ink, a new theme rises from the
- * bottom edge, and the orb rises once over the header line.
+ * Content rises in and settles from a pale gray to ink, and a new theme rises from the
+ * bottom edge.
  */
 @media (prefers-reduced-motion: no-preference) {
   /* Page changes: the header and footer stay still while the page content rises in. */
@@ -1327,22 +1310,6 @@ h3 {
 
   [data-reveal].is-pending {
     opacity: 0;
-  }
-
-  /* The orb rises into place on the first page of a visit. */
-  @keyframes orb-rise {
-    from {
-      transform: translateY(100%);
-    }
-  }
-
-  :root.orb-rise .brand-mark {
-    animation: orb-rise 1400ms var(--ease) 150ms backwards;
-  }
-
-  .brand:hover .brand-mark,
-  .brand:focus-visible .brand-mark {
-    transform: translateY(-3px);
   }
 
   /* Rows: the title steps in while the tint fills. */

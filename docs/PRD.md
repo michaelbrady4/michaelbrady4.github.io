@@ -21,18 +21,17 @@ The homepage bio is the public introduction. It is three short paragraphs in `sr
 **How it is fulfilled.**
 
 - Type: self-hosted Geist (`public/fonts/geist-latin-wght-normal.woff2`) for text and display, Geist Mono (`public/fonts/geist-mono-latin-wght-normal.woff2`) for small uppercase labels, dates, counts, and code, and Source Serif 4 (`public/fonts/source-serif-4-latin-wght-normal.woff2`) for page ledes and blog prose. Display headings are 700 weight at -0.04em. All three are applied in `src/styles/global.css`.
-- Palette: four colors. White `#FFFFFF` panels, cream `#F7F6F3` page, warm ink `#37352F` for text and the hero frame, and blue `#0075DE` for action (links use `#0066C2` so they pass 4.5:1 on every surface). Dark mode is the inverse: `#191919` page, `#202020` panels, `#EBEBEA` ink, `#529CCA` links. Inline code is red (`#C9372C`, `#FF7369` in dark). The orb is the only gradient.
+- Palette: four colors. White `#FFFFFF` panels, cream `#F7F6F3` page, warm ink `#37352F` for text and the hero frame, and blue `#0075DE` for action (links use `#0066C2` so they pass 4.5:1 on every surface). Dark mode is the inverse: `#191919` page, `#202020` panels, `#EBEBEA` ink, `#529CCA` links. Inline code is red (`#C9372C`, `#FF7369` in dark). There are no gradients on the page. The orb gradient only appears in the favicon and social preview images.
 - Layout: each homepage section and each page sits in a white panel with a hairline border and 12px corners. The homepage intro panel is framed in ink. A panel can open with a row of two mono labels. Lists inside panels are rows split by hairlines.
 - Radius scale: 4px blocks (covers, inline code), 6px buttons, 10 to 12px callouts and panels, full pills for tags (Private).
 - Motion, all off under `prefers-reduced-motion: reduce`:
   1. First light: content rises in and settles from a pale gray to its own color (`.reveal`).
   2. Theme switch: the new theme rises from the bottom edge (a view transition with the `theme-sunrise` class).
-  3. Orb rise: the header orb rises into place on the first page of a visit (`orb-rise`, kept in `sessionStorage`).
-  4. Link underline: a blue line draws in from the left and leaves to the right.
-  5. Rows: a gray tint fills from the bottom and the title steps in 4px.
-  6. Page change: the page content rises in under a still header and footer (cross-document view transitions).
-  7. Library tabs: the mark slides under the active tab and the panel rises in.
-  8. Theme button: the moon sets below the rim as the sun rises, and back.
+  3. Link underline: a blue line draws in from the left and leaves to the right.
+  4. Rows: a gray tint fills from the bottom and the title steps in 4px.
+  5. Page change: the page content rises in under a still header and footer (cross-document view transitions).
+  6. Library tabs: the mark slides under the active tab and the panel rises in.
+  7. Theme button: the moon sets below the rim as the sun rises, and back.
 - Theme: `data-theme` of `light` or `dark`. A saved choice (`localStorage` key `theme`) wins. Otherwise the device setting decides, and an open page follows it when it changes. The control is the button in `src/components/SiteHeader.astro`. Test: `tests/theme-toggle.spec.js`.
 
 ### Clean, minimal, handmade
@@ -53,11 +52,11 @@ The homepage bio is the public introduction. It is three short paragraphs in `sr
 
 ### Header mark
 
-**Requirement.** Header is a gradient orb plus the name. It is deliberately distinct from jackraines.blog: no large M monogram, and no photo avatar in the header.
+**Requirement.** The header brand is the name alone, linking home. It is deliberately distinct from jackraines.blog: no large M monogram, and no photo avatar in the header. The orb was removed from the header on 2026-12-04.
 
 **Status.** Shipped, 2026-11-26, pull request #4.
 
-**How it is fulfilled.** `public/favicon.svg` is the orb, a radial gradient from a white highlight through cream `#F7F6F3` and blue `#0075DE` to warm ink `#37352F` at the rim. `src/components/SiteHeader.astro` places that image beside `{site.name}`, which links home. The portrait is only on the homepage (`src/assets/michael.jpg` in `src/pages/index.astro`). The sequence inside #4 (monogram, then photo crop, then name only, then orb) is recorded in [DECISIONS.md](DECISIONS.md).
+**How it is fulfilled.** `src/components/SiteHeader.astro` shows `{site.name}`, which links home. `public/favicon.svg` is still the orb, a radial gradient from a white highlight through cream `#F7F6F3` and blue `#0075DE` to warm ink `#37352F` at the rim, used as the browser tab icon and on the social preview images. The portrait is only on the homepage (`src/assets/michael.jpg` in `src/pages/index.astro`). The sequence inside #4 (monogram, then photo crop, then name only, then orb) and the later removal of the orb are recorded in [DECISIONS.md](DECISIONS.md).
 
 ### Projects
 
@@ -179,6 +178,8 @@ Other ideas belong in this section only after Michael asks for them. Do not trea
 
 ### 2026-12-04
 
+- Header orb removed. The header brand is now the name alone. The orb-rise motion went with it. The favicon and social preview images keep the orb.
+- Valentine 2026 project description now says "my fiancée" instead of a first name. Michael asked for the change.
 - Restyle to paper and ink, from a brand-system reference Michael shared. White panels on a cream page, warm ink, one blue for action, an ink-framed intro, mono label rows, pill tags, and Source Serif 4 for ledes and blog prose. Geist Mono added for labels. Eight new motions replace the rise, lift, and crossfade. Orb favicon and social preview images recolored. A Dawn palette and a theme that followed the visitor's local time were built first on the same branch and dropped before merge.
 - Bio: dropped "and I still like knowing how things work under the hood" from the first paragraph and removed the paragraph about why some software clicks. Added a closing paragraph inviting people in the DC area interested in AI, tech, startups, health, or fitness to reach out. Michael asked for the change.
 

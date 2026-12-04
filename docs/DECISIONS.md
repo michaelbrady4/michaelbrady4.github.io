@@ -18,6 +18,14 @@ Pull request #4 (`1c1eb0b`) restyled the site. Geist is self-hosted. The page ba
 
 Michael asked for a full palette redo. The first attempt used his Dawn color study (dawn blue, dusty blue, lavender, soft rose, pale peach). Used as gradients it looked too AI-made. Used flat it was closer, but after seeing it on his own machine he did not like the palette. He then shared a brand-system reference with four colors: white, cream `#F7F6F3`, warm ink `#37352F`, and blue `#0075DE`, with white panels on a cream page, mono uppercase labels, a radius scale, and a serif for editorial text. The site now follows that system. It takes the palette, proportions, and type roles only: no other brand's logo, name, or wordmark, and the header is still the orb and Michael's name. The reference's sans is Inter. The site keeps Geist, which is close and already self-hosted. Its serif role uses Source Serif 4, which is free. `#0075DE` is just under 4.5:1 on cream and the hover gray, so link text uses `#0066C2`. The bright blue stays for underlines and the tab mark.
 
+## 2026-12-04: Header is the name alone
+
+Michael asked to remove the orb next to his name in the header. The header brand is now `site.name` in Geist 600, linking home. The orb-rise motion went with it. The orb stays as the favicon and on the social preview images, where it is the only mark. This reverses step 3 of the 2026-11-26 header sequence below. Still no monogram and no photo in the header.
+
+## 2026-12-04: Valentine project names no one
+
+Michael asked to replace the first name in the Valentine 2026 description with "my fiancée". The description in `src/projects.ts` now reads "A page that asks my fiancée to be a Valentine."
+
 ## 2026-12-04: Theme follows the device again, not the clock
 
 The Dawn attempt also made the theme follow the visitor's local hour, with a footer band whose color changed through the day. Michael asked to remove it. The theme is back to a saved choice or the device setting, and the footer is a plain line with the name and the year.

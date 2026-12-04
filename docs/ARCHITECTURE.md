@@ -19,7 +19,7 @@ Static site. Astro 7 compiles pages to HTML in `dist`. GitHub Pages serves that 
 .github/workflows/deploy.yml     build and publish to GitHub Pages
 .github/workflows/library.yml    nightly feed sync
 docs/                            PRD, architecture, decisions, library setup
-public/favicon.svg               gradient orb, also the header mark
+public/favicon.svg               gradient orb, the favicon (not shown in the header)
 public/fonts/                    Geist, Geist Mono, and Source Serif 4 (woff2, served to browsers)
 public/robots.txt                allows everything, points at the sitemap
 scripts/library/                 Node fetchers and unit tests
@@ -27,7 +27,7 @@ src/assets/michael.jpg           homepage portrait
 src/components/                  header, footer, social, project card, stars, Lately strip
 src/content/blog/                Markdown posts (empty aside from .gitkeep)
 src/data/library/                committed JSON for reading, watching, YouTube
-src/layouts/BaseLayout.astro     document shell, theme boot, orb-rise flag, reveal motion
+src/layouts/BaseLayout.astro     document shell, theme boot, reveal motion
 src/lib/                         date formatting, blog loading, social preview images (og.ts)
 src/og/fonts/                    Geist Regular and SemiBold TTF, build time only, for og.ts
 src/pages/                       routes
@@ -52,7 +52,7 @@ tests/                           Playwright
 
 `src/components/ProjectCard.astro` is used on the homepage (`heading="h3"`) and the projects page (default `h2`). A public project (`visibility: 'public'` in `src/projects.ts`) gets a live link and a Code link. A private project gets the live link, the class `is-private`, a lock icon, and the label Private. The card template does not render a GitHub link unless `visibility` is `public`.
 
-`src/components/SiteHeader.astro` is the orb (`/favicon.svg`), the name, Home, Projects, Library, Blog, and the theme button. `SiteFooter.astro` is the name in bold and the year in a mono label. `SocialLinks.astro` is the homepage row: X profile, LinkedIn, and a copy-email button. Those profile links are not a data feed.
+`src/components/SiteHeader.astro` is the name, Home, Projects, Library, Blog, and the theme button. `SiteFooter.astro` is the name in bold and the year in a mono label. `SocialLinks.astro` is the homepage row: X profile, LinkedIn, and a copy-email button. Those profile links are not a data feed.
 
 `StarRating.astro` draws 0 to 5 stars, including halves, for books and films. Pass `as="span"` when the stars sit inside inline content such as a link.
 
@@ -62,7 +62,7 @@ tests/                           Playwright
 
 `src/styles/global.css` holds the tokens and component styles (paper and ink). Light tokens sit on `:root`. Dark tokens sit on `[data-theme="dark"]` and, when no stored choice exists, on `prefers-color-scheme: dark`. Panels (`.intro`, `.lately`, `.project-preview`, `.page`, `.post`) are white blocks on the cream page. `.panel-head` is the two-label row at the top of a panel. `.label` and `.mono-link` are the mono uppercase text style. `--radius-block`, `--radius-button`, and `--radius-panel` are the radius scale.
 
-`BaseLayout.astro` runs an inline script before paint. It sets `data-theme` from `localStorage` key `theme`, or from the device setting. It exposes `window.siteTheme` (`stored`, `system`, `apply`) for the header script, and adds `orb-rise` to `<html>` on the first page of a visit (`sessionStorage` key `orb-risen`). The header button in `SiteHeader.astro` toggles the theme, saves it, and wraps the change in a view transition with the `theme-sunrise` class. With no saved choice it follows device setting changes. `theme-color` follows the theme (`#f7f6f3` light, `#191919` dark).
+`BaseLayout.astro` runs an inline script before paint. It sets `data-theme` from `localStorage` key `theme`, or from the device setting. It exposes `window.siteTheme` (`stored`, `system`, `apply`) for the header script.  The header button in `SiteHeader.astro` toggles the theme, saves it, and wraps the change in a view transition with the `theme-sunrise` class. With no saved choice it follows device setting changes. `theme-color` follows the theme (`#f7f6f3` light, `#191919` dark).
 
 Motion: `.reveal` runs `first-light` (rise plus a color settle from `--first-light`), on load and via `IntersectionObserver` in `BaseLayout.astro`. Rows fill with `--tint` from the bottom on hover. `.draw-link` and `.nav-link` draw a `--mark` underline. Library tabs slide a mark using `--tab` and run `panel-rise`. `prefers-reduced-motion: reduce` collapses animation and transition duration, and the view transitions only exist under `no-preference`.
 
