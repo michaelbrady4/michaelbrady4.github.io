@@ -19,7 +19,7 @@ const privateProjects = [
     url: 'https://loremon.vercel.app',
   },
   {
-    name: "Erin & Dom's wedding",
+    name: 'Wedding Website',
     url: 'https://byard-dacunto-wedding.vercel.app',
   },
 ];
