@@ -69,7 +69,7 @@ Current projects:
 | What We Watchin? | public | https://what-we-watchin.vercel.app | https://github.com/michaelbrady4/what-we-watchin |
 | Lorémon | private | https://loremon.vercel.app | none on the card |
 | Valentine 2026 | public | https://valentine-2026-green.vercel.app | https://github.com/michaelbrady4/valentine-2026 |
-| Erin & Dom's wedding | private | https://byard-dacunto-wedding.vercel.app | none on the card |
+| Wedding Website | private | https://byard-dacunto-wedding.vercel.app | none on the card |
 
 **Status.** Shipped, 2026-11-26, pull request #4.
 

@@ -46,6 +46,10 @@ Michael asked to remove the orb from the favicon too. `public/favicon.svg` is no
 
 Michael asked to remove the orb next to his name in the header. The header brand is now `site.name` in Geist 600, linking home. The orb-rise motion went with it. The orb stays as the favicon and on the social preview images, where it is the only mark. This reverses step 3 of the 2026-11-26 header sequence below. Still no monogram and no photo in the header.
 
+## 2026-12-04: Project cards say "my Valentine" and name no couple
+
+Michael asked for two copy changes in `src/projects.ts`. The Valentine 2026 description now reads "A page that asks my fiancée to be my Valentine." The wedding card is now titled "Wedding Website" with the description "Building a wedding website for my friends." It no longer shows the couple's names or the wedding date. The live link and the private variant are unchanged.
+
 ## 2026-12-04: Valentine project names no one
 
 Michael asked to replace the first name in the Valentine 2026 description with "my fiancée". The description in `src/projects.ts` now reads "A page that asks my fiancée to be a Valentine."
@@ -70,7 +74,7 @@ The orb is `public/favicon.svg` (sand into blue-gray at the time, recolored to w
 
 ## 2026-11-26: Project cards, with a private variant
 
-`src/projects.ts` is the only project list. `src/components/ProjectCard.astro` always links to the live site. Public projects also link to GitHub. Private projects (`Lorémon`, `Erin & Dom's wedding`) use `visibility: 'private'`, the class `is-private`, a lock icon, and the word Private. The template has no Code link in that branch, so those cards do not point at a GitHub repo. The same cards appear under Selected projects on the homepage.
+`src/projects.ts` is the only project list. `src/components/ProjectCard.astro` always links to the live site. Public projects also link to GitHub. Private projects (`Lorémon`, `Wedding Website`) use `visibility: 'private'`, the class `is-private`, a lock icon, and the word Private. The template has no Code link in that branch, so those cards do not point at a GitHub repo. The same cards appear under Selected projects on the homepage.
 
 ## 2026-11-26: Library is tabs, not a single dated list
 

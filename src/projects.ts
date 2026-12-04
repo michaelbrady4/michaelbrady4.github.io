@@ -37,14 +37,14 @@ export const projects: Project[] = [
   },
   {
     name: 'Valentine 2026',
-    description: 'A page that asks my fiancée to be a Valentine.',
+    description: 'A page that asks my fiancée to be my Valentine.',
     url: 'https://valentine-2026-green.vercel.app',
     visibility: 'public',
     code: 'https://github.com/michaelbrady4/valentine-2026',
   },
   {
-    name: "Erin & Dom's wedding",
-    description: 'A wedding website for Erin and Dom, October 9, 2027.',
+    name: 'Wedding Website',
+    description: 'Building a wedding website for my friends.',
     url: 'https://byard-dacunto-wedding.vercel.app',
     visibility: 'private',
   },
