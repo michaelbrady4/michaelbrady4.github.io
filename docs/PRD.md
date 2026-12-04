@@ -21,7 +21,7 @@ The homepage bio is the public introduction. It is three short paragraphs in `sr
 **How it is fulfilled.**
 
 - Type: self-hosted Geist (`public/fonts/geist-latin-wght-normal.woff2`) for text and display, Geist Mono (`public/fonts/geist-mono-latin-wght-normal.woff2`) for small uppercase labels, dates, counts, and code, and Source Serif 4 (`public/fonts/source-serif-4-latin-wght-normal.woff2`) for page ledes and blog prose. Display headings are 700 weight at -0.04em. All three are applied in `src/styles/global.css`.
-- Palette: four colors. White `#FFFFFF` panels, cream `#F7F6F3` page, warm ink `#37352F` for text and the hero frame, and blue `#0075DE` for action (links use `#0066C2` so they pass 4.5:1 on every surface). Dark mode is the inverse: `#191919` page, `#202020` panels, `#EBEBEA` ink, `#529CCA` links. Inline code is red (`#C9372C`, `#FF7369` in dark). There are no gradients on the page. The orb gradient only appears in the social preview images.
+- Palette: four colors. White `#FFFFFF` panels, cream `#F7F6F3` page, warm ink `#37352F` for text and the hero frame, and blue `#0075DE` for action (links use `#0066C2` so they pass 4.5:1 on every surface). Dark mode is the inverse: `#191919` page, `#202020` panels, `#EBEBEA` ink, `#529CCA` links. Inline code is red (`#C9372C`, `#FF7369` in dark). There are no gradients on the page or in the social preview images.
 - Layout: each homepage section and each page sits in a white panel with a hairline border and 12px corners. The homepage intro panel is framed in ink. A panel can open with a row of two mono labels. Lists inside panels are rows split by hairlines.
 - Radius scale: 4px blocks (covers, inline code), 6px buttons, 10 to 12px callouts and panels, full pills for tags (Private).
 - Motion, all off under `prefers-reduced-motion: reduce`:
@@ -56,7 +56,7 @@ The homepage bio is the public introduction. It is three short paragraphs in `sr
 
 **Status.** Shipped, 2026-11-26, pull request #4.
 
-**How it is fulfilled.** `src/components/SiteHeader.astro` shows `{site.name}`, which links home. `public/favicon.svg` is a rounded 32x32 tile in warm ink `#37352F` with "MB" in white Geist SemiBold, drawn as paths so it does not depend on an installed font. The orb, a radial gradient from a white highlight through cream `#F7F6F3` and blue `#0075DE` to warm ink `#37352F` at the rim, is now only on the social preview images (`src/lib/og.ts`). The portrait is only on the homepage (`src/assets/michael.jpg` in `src/pages/index.astro`). The sequence inside #4 (monogram, then photo crop, then name only, then orb) and the later removal of the orb from the header and the favicon are recorded in [DECISIONS.md](DECISIONS.md).
+**How it is fulfilled.** `src/components/SiteHeader.astro` shows `{site.name}`, which links home. `public/favicon.svg` is a rounded 32x32 tile in warm ink `#37352F` with "MB" in white Geist SemiBold, drawn as paths so it does not depend on an installed font. The social preview images (`src/lib/og.ts`) draw the same tile next to the name. The orb is gone from the site. The portrait is only on the homepage (`src/assets/michael.jpg` in `src/pages/index.astro`). The sequence inside #4 (monogram, then photo crop, then name only, then orb) and the later removal of the orb from the header and the favicon are recorded in [DECISIONS.md](DECISIONS.md).
 
 ### Projects
 
@@ -97,14 +97,14 @@ Current projects:
 
 **Status.** Shipped, 2026-11-27.
 
-**How it is fulfilled.** Build-time 1200x630 PNGs at `/og/<page>.png`, drawn by `src/lib/og.ts` in the site's own style (orb, soft gradients, Geist) and rendered with resvg. Every page and every blog post gets one. Tags are written in `src/layouts/BaseLayout.astro`. `@astrojs/sitemap` writes the sitemap, `public/robots.txt` points to it, and the homepage has a schema.org `Person` built from `src/site.ts`. No paid service. Test: `tests/home-and-meta.spec.js`.
+**How it is fulfilled.** Build-time 1200x630 PNGs at `/og/<page>.png`, drawn by `src/lib/og.ts` in the site's own style (a white panel framed in ink on cream, the MB tile from the favicon, Geist) and rendered with resvg. Every page and every blog post gets one. Tags are written in `src/layouts/BaseLayout.astro`. `@astrojs/sitemap` writes the sitemap, `public/robots.txt` points to it, and the homepage has a schema.org `Person` built from `src/site.ts`. No paid service. Test: `tests/home-and-meta.spec.js`.
 
 ### Library
 
 **Requirement.** A library page inspired by https://jackraines.blog/library, but clearly distinct from that single dated list. Tabs:
 
-- **Books.** Goodreads user `143360526`. Shelf RSS was retired in October 2026, so the job uses the public bookshelf widget when RSS is not XML.
-- **Movies.** Letterboxd user `michaelb4`, from the RSS at `https://letterboxd.com/michaelb4/rss/` (short link `https://boxd.it/5EEPT`). Sorted by watched date, newest first.
+- **Books.** Goodreads user `143360526`. Shelf RSS was retired in October 2026, so the job uses the public bookshelf widget when RSS is not XML. Currently reading and Read show as rows. The Want to Read shelf (`to-read`) sits under Read in a collapsed "Want to read" section with its count, and opens to a grid of covers, titles, and authors. It does not count toward the Books tab number.
+- **Movies.** Letterboxd user `michaelb4`, from the RSS at `https://letterboxd.com/michaelb4/rss/` (short link `https://boxd.it/5EEPT`). Sorted by watched date, newest first. The RSS only has diary entries, so every other film marked watched comes from Letterboxd's data export, which Michael adds to `src/data/library/letterboxd/` (`watched.csv`, `ratings.csv`). Those films sit under the diary in a collapsed "Also watched" list with title, year, and rating, newest added first. Films already in the diary are not repeated. The Movies tab number counts both.
 - **YouTube.** Public playlist `PLD8-d1TMwYyA`, title Website. The playlist RSS shows at most the latest 15 videos. The playlist currently has no videos.
 
 **Status.** Shipped. Library in pull request #5 (2026-11-26). Watched-date sort and Reading as the default tab in pull request #6 (2026-11-26).
@@ -112,8 +112,8 @@ Current projects:
 **How it is fulfilled.**
 
 - Page: `src/pages/library/index.astro`. Tabs are `books`, `movies`, `youtube`, labeled Books, Movies, and YouTube. With no hash, `data-tab` is `books`. The old `#reading` and `#watching` hashes still open the right tab. Text inside the Movies tab keeps Letterboxd's word, films ("Recent films"), and so does the page subtitle.
-- Reading data: `src/data/library/reading.json` (`"source": "widget"`, 1 currently reading, 12 read). Fetch: `scripts/library/goodreads.mjs` (RSS first, widget fallback).
-- Watching data: `src/data/library/watching.json` (7 films). Fetch and sort: `scripts/library/letterboxd.mjs` (`sortFilms`). The row shows `watchedDate` via `formatDate` in `src/lib/dates.ts`.
+- Reading data: `src/data/library/reading.json` (`"source": "widget"`, 1 currently reading, 11 read, 25 want to read). Fetch: `scripts/library/goodreads.mjs` (RSS first, widget fallback). If the to-read shelf fails, the job keeps the last `wantToRead` list. The widget returns at most 100 books per shelf.
+- Watching data: `src/data/library/watching.json` (8 diary films). Fetch and sort: `scripts/library/letterboxd.mjs` (`sortFilms`). The row shows `watchedDate` via `formatDate` in `src/lib/dates.ts`. Export: `src/data/library/letterboxd/*.csv`, read at build time by `scripts/library/letterboxd-export.mjs` (`parseLetterboxdExport`). The folder has only a README until Michael adds the export. Until then, "Also watched" is hidden and the Movies number is the diary alone.
 - YouTube data: `src/data/library/youtube.json` (`playlistId` `PLD8-d1TMwYyA`, `playlistTitle` `Website`, `videos` empty). Fetch: `scripts/library/youtube.mjs`. The script does not trim the feed. YouTube's own playlist feed returns at most 15 entries. Empty state: "No videos yet." plus "Open the playlist".
 - Tests: `tests/library.spec.js` and `scripts/library/*.test.mjs`.
 
@@ -163,7 +163,7 @@ The page is distinct from jackraines.blog/library because that page is one chron
 - The blog has no posts. `/blog/` shows "Posts coming soon." (`src/pages/blog/index.astro`). `src/content/blog/` contains `.gitkeep` only.
 - Goodreads review pages require sign-in, so a review on this site is the public widget snippet, linked to the review.
 - Goodreads RSS is retired (October 2026). The widget is the fallback until RSS returns XML again.
-- Letterboxd RSS is the recent diary, not the full film history.
+- Letterboxd RSS is the recent diary, not the full film history. Letterboxd profile pages (`/michaelb4/films/`) answer automated requests from the sandbox and from GitHub Actions with a Cloudflare 403, so the full list needs the manual export. The export has no posters, so those films show without one.
 - YouTube's playlist feed returns at most the latest 15 videos. The Website playlist (`PLD8-d1TMwYyA`) currently has zero videos, so the tab is an empty state with a link to the playlist.
 - The library JSON is whatever the last successful fetch wrote. It does not update until the Action runs or someone runs `node scripts/library/update.mjs`.
 - There is no automated check that forbids an em dash. It is a review rule.
@@ -178,6 +178,8 @@ Other ideas belong in this section only after Michael asks for them. Do not trea
 
 ### 2026-12-04
 
+- Social preview images drop the orb and use the MB tile next to the name.
+- Library: Want to Read shelf added under Read, collapsed. Movies can list every watched film from Letterboxd's data export, collapsed under the diary as "Also watched". The diary feed alone had 8 of the 122 films on the profile.
 - Favicon orb removed. The browser tab icon is now a small "MB" tile in warm ink with white Geist letters. The social preview images keep the orb.
 - Header orb removed. The header brand is now the name alone. The orb-rise motion went with it. The favicon and social preview images kept the orb at first.
 - Valentine 2026 project description now says "my fiancée" instead of a first name. Michael asked for the change.

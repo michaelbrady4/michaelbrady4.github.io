@@ -18,9 +18,21 @@ Pull request #4 (`1c1eb0b`) restyled the site. Geist is self-hosted. The page ba
 
 Michael asked for a full palette redo. The first attempt used his Dawn color study (dawn blue, dusty blue, lavender, soft rose, pale peach). Used as gradients it looked too AI-made. Used flat it was closer, but after seeing it on his own machine he did not like the palette. He then shared a brand-system reference with four colors: white, cream `#F7F6F3`, warm ink `#37352F`, and blue `#0075DE`, with white panels on a cream page, mono uppercase labels, a radius scale, and a serif for editorial text. The site now follows that system. It takes the palette, proportions, and type roles only: no other brand's logo, name, or wordmark, and the header is still the orb and Michael's name. The reference's sans is Inter. The site keeps Geist, which is close and already self-hosted. Its serif role uses Source Serif 4, which is free. `#0075DE` is just under 4.5:1 on cream and the hover gray, so link text uses `#0066C2`. The bright blue stays for underlines and the tab mark.
 
+## 2026-12-04: Full film list comes from the Letterboxd export
+
+Michael asked why the Movies tab did not show every film he had watched. The Letterboxd RSS feed only has diary entries: it returned 8 films, while his profile lists 122. The full list is on `letterboxd.com/michaelb4/films/`, and a scraper for it was built and tried first, but Letterboxd answered with a Cloudflare 403 from the sandbox after a few requests and from GitHub Actions on the first request. A scraper that fails every night is not worth keeping, so it was dropped before merge. The library reads Letterboxd's own data export instead, which Michael adds by hand to `src/data/library/letterboxd/`. It is free and complete, but it has no posters, so those films show as a compact list of title, year, and rating. The list is collapsed under the diary so the tab stays short.
+
+## 2026-12-04: Want to Read shelf, collapsed
+
+Michael asked to show his Goodreads Want to Read shelf under Read, collapsed because it will grow. The sync reads the `to-read` shelf through the same widget fallback as the other shelves. The section is a native `details` element, closed by default, with the count in the summary and a grid of covers inside. It does not count toward the Books tab number, which stays books read or in progress.
+
+## 2026-12-04: Social preview images drop the orb
+
+Michael asked to remove the orb from the preview images too. `src/lib/og.ts` now draws the favicon's MB tile next to the name and has no gradient. The tile is read from `public/favicon.svg` at build time, so the two cannot drift.
+
 ## 2026-12-04: Favicon is an MB tile
 
-Michael asked to remove the orb from the favicon too. `public/favicon.svg` is now a 32x32 tile in warm ink `#37352F` with a 7px corner radius and "MB" in white. The letters are Geist SemiBold outlines converted to one SVG path, so the icon looks the same whether or not the visitor has Geist installed. One fixed tile works on light and dark browser chrome, so there is no dark variant. It is two small initials in the tab, not a large M monogram in the header, so the header rule still holds. The orb now appears only on the social preview images drawn by `src/lib/og.ts`.
+Michael asked to remove the orb from the favicon too. `public/favicon.svg` is now a 32x32 tile in warm ink `#37352F` with a 7px corner radius and "MB" in white. The letters are Geist SemiBold outlines converted to one SVG path, so the icon looks the same whether or not the visitor has Geist installed. One fixed tile works on light and dark browser chrome, so there is no dark variant. It is two small initials in the tab, not a large M monogram in the header, so the header rule still holds. The orb stayed on the social preview images until the next change.
 
 ## 2026-12-04: Header is the name alone
 

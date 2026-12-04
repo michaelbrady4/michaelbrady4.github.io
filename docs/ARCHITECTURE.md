@@ -26,7 +26,7 @@ scripts/library/                 Node fetchers and unit tests
 src/assets/michael.jpg           homepage portrait
 src/components/                  header, footer, social, project card, stars, Lately strip
 src/content/blog/                Markdown posts (empty aside from .gitkeep)
-src/data/library/                committed JSON for reading, watching, YouTube
+src/data/library/                committed JSON for reading, watching, YouTube, and the Letterboxd export folder
 src/layouts/BaseLayout.astro     document shell, theme boot, reveal motion
 src/lib/                         date formatting, blog loading, social preview images (og.ts)
 src/og/fonts/                    Geist Regular and SemiBold TTF, build time only, for og.ts
@@ -72,7 +72,7 @@ Page changes use native cross-document view transitions (`@view-transition { nav
 
 `BaseLayout.astro` writes `og:image`, `og:image:width`, `og:image:height`, `og:image:alt`, `og:site_name`, and Twitter `summary_large_image` tags on every page. `ogImagePath()` in `src/lib/og.ts` maps a page path to its image. Unknown paths, such as the 404 page, use `/og/home.png`. A page can pass `ogImage` to override it.
 
-`src/lib/og.ts` draws each card as an SVG with the site tokens (the orb, a white panel framed in ink on the cream page, Geist, and the ink colors) and renders it to PNG with resvg. Titles wrap by an estimated character width and shrink in steps for long blog titles. The fixed cards are `staticCards`. Blog post cards use the post title and description.
+`src/lib/og.ts` draws each card as an SVG with the site tokens (the MB tile read from `public/favicon.svg`, a white panel framed in ink on the cream page, Geist, and the ink colors) and renders it to PNG with resvg. Titles wrap by an estimated character width and shrink in steps for long blog titles. The fixed cards are `staticCards`. Blog post cards use the post title and description.
 
 The homepage passes `jsonLd` to the layout: a schema.org `Person` built only from facts in `src/site.ts` (name, URL, role at C3 AI, the two schools, X and LinkedIn).
 
@@ -82,8 +82,9 @@ The body background is two soft radial gradients (`--glow-cool`, `--glow-warm`).
 
 Committed JSON, not a database:
 
-- `src/data/library/reading.json`: `source` is `widget` today. One currently reading book (The Hunger Games) and 12 read books. Profile `https://www.goodreads.com/user/show/143360526`.
-- `src/data/library/watching.json`: 7 films for Letterboxd user `michaelb4`, ordered by watched date, newest first (You Can See Everything on 2026-11-22, then Primetime on 2026-10-22).
+- `src/data/library/reading.json`: `source` is `widget` today. One currently reading book (The Hunger Games), 11 read books, and 25 in `wantToRead`. Profile `https://www.goodreads.com/user/show/143360526`.
+- `src/data/library/watching.json`: 8 diary films for Letterboxd user `michaelb4`, ordered by watched date, newest first (Club Kid on 2026-12-02, then You Can See Everything on 2026-11-22).
+- `src/data/library/letterboxd/`: Letterboxd's data export, added by hand (`watched.csv`, `ratings.csv`, see the README there). `src/pages/library/index.astro` reads it at build time with `import.meta.glob` and `parseLetterboxdExport()` from `scripts/library/letterboxd-export.mjs`. Only the README is there today.
 - `src/data/library/youtube.json`: playlist id `PLD8-d1TMwYyA`, title Website, `videos` is an empty array.
 
 Library covers are hotlinked from Goodreads, Letterboxd, and YouTube with `loading="lazy"`, `decoding="async"`, and `referrerpolicy="no-referrer"`, so the hidden tabs do not load until they are opened. A small script at the end of `src/pages/library/index.astro` swaps any cover that fails to load for the plain `.library-media-fallback` tile.
@@ -102,7 +103,7 @@ Library covers are hotlinked from Goodreads, Letterboxd, and YouTube with `loadi
 
 `scripts/library/update.mjs` calls:
 
-- `fetchGoodreads()` in `goodreads.mjs`. It requests `https://www.goodreads.com/review/list_rss/143360526?shelf=currently-reading` and `shelf=read`. If the body is not RSS, it loads the public widget at `https://www.goodreads.com/review/custom_widget/143360526.<shelf>`. `reading.json` records `source: "widget"` while RSS is unavailable. An empty result throws, so a failed fetch does not wipe the file.
+- `fetchGoodreads()` in `goodreads.mjs`. It requests `https://www.goodreads.com/review/list_rss/143360526?shelf=currently-reading` `shelf=read`, and `shelf=to-read`. If the body is not RSS, it loads the public widget at `https://www.goodreads.com/review/custom_widget/143360526.<shelf>`. `reading.json` records `source: "widget"` while RSS is unavailable. An empty result on currently-reading and read throws, so a failed fetch does not wipe the file. A failed to-read shelf keeps the last `wantToRead`.
 - `fetchLetterboxd()` in `letterboxd.mjs`. It follows `https://boxd.it/5EEPT` (redirects to `https://letterboxd.com/michaelb4/`) and reads `https://letterboxd.com/michaelb4/rss/`. `sortFilms` orders by `letterboxd:watchedDate`, newest first. A missing watched date uses `pubDate`. `publishedAt` is used only for sorting and is not written to JSON.
 - `fetchYouTubePlaylist()` in `youtube.mjs`, only when `playlistId` in `youtube.json` is non-empty. Feed URL: `https://www.youtube.com/feeds/videos.xml?playlist_id=PLD8-d1TMwYyA`. A blank id logs a skip and does not call YouTube. The script does not slice the feed. YouTube itself returns at most the latest 15 videos in that feed (see `docs/library-setup.md`).
 
@@ -114,7 +115,7 @@ Library covers are hotlinked from Goodreads, Letterboxd, and YouTube with `loadi
 
 - `tests/theme-toggle.spec.js`: theme icon contrast on `/`, `/blog/`, `/projects/`, `/library/`, the theme following the device setting, a saved choice winning over it, the no-JavaScript fallback, and the empty blog state.
 - `tests/projects.spec.js`: live links, Code links on public cards, no GitHub link on Lorémon or the wedding card, homepage preview.
-- `tests/library.spec.js`: three tabs, Books selected by default, old `#reading` and `#watching` links, Goodreads rows, Letterboxd order and watched dates, YouTube empty state and playlist link, arrow keys between tabs. Cover requests are answered with a 1x1 PNG so the tests never depend on Goodreads, Letterboxd, or YouTube.
+- `tests/library.spec.js`: three tabs, Books selected by default, old `#reading` and `#watching` links, Goodreads rows, the collapsed Want to Read section, Letterboxd order and watched dates, the collapsed Also watched list built from the export, YouTube empty state and playlist link, arrow keys between tabs. Cover requests are answered with a 1x1 PNG so the tests never depend on Goodreads, Letterboxd, or YouTube.
 - `tests/home-and-meta.spec.js`: the Lately strip and its tab links, preview image tags and PNG size on each page, the homepage JSON-LD, robots.txt, the sitemap, and lazy covers with the broken-cover fallback.
 - `scripts/library/feeds.test.mjs`, `sanitize-url.test.mjs`, `safe-url.test.mjs`, `youtube.test.mjs`: parser and URL tests. `npm run test:unit`.
 

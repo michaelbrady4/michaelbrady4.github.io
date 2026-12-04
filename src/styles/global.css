@@ -1663,7 +1663,7 @@ h3 {
   text-decoration-color: var(--mark);
 }
 
-/* Compact cover grid: films beyond the diary, and the Want to Read shelf. */
+/* Compact cover grid for the Want to Read shelf. */
 .library-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(6.6rem, 1fr));
@@ -1717,6 +1717,51 @@ h3 {
 
 .library-tile:hover .library-tile-title,
 .library-tile:focus-visible .library-tile-title {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+/* Compact title list for films from the Letterboxd export. */
+.library-compact {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  column-gap: 1.6rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.library-compact-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+
+.library-compact-title {
+  min-width: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.35;
+}
+
+.library-compact-row .star-rating {
+  flex: none;
+  margin: 0 0 0 auto;
+  align-self: center;
+}
+
+.library-compact-row .star {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+.library-compact-row:hover .library-compact-title,
+.library-compact-row:focus-visible .library-compact-title {
   text-decoration: underline;
   text-underline-offset: 0.14em;
 }
@@ -1836,7 +1881,8 @@ h3 {
     transition: transform 240ms var(--ease);
   }
 
-  .library-more[open] .library-grid {
+  .library-more[open] .library-grid,
+  .library-more[open] .library-compact {
     animation: panel-rise 520ms var(--ease) backwards;
   }
 

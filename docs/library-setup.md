@@ -4,8 +4,8 @@ Product requirements, architecture, and past choices are in [PRD.md](PRD.md), [A
 
 The library page has three shelves.
 
-- **Books** is your Goodreads shelf.
-- **Movies** is your recent Letterboxd diary, newest watch first.
+- **Books** is your Goodreads shelf. Want to Read sits under Read, collapsed.
+- **Movies** is your recent Letterboxd diary, newest watch first, then every other film you marked watched, from your Letterboxd export, collapsed.
 - **YouTube** is a public playlist.
 
 None of these need a secret. Nothing on the page is made up.
@@ -23,11 +23,15 @@ If main is protected, allow GitHub Actions to update it, or the shelves will not
 - `https://www.goodreads.com/review/list_rss/143360526?shelf=currently-reading`
 - `https://www.goodreads.com/review/list_rss/143360526?shelf=read`
 
-On 26 Nov 2026 both URLs returned Goodreads' "Page not found" page. Goodreads [retired RSS feeds in October 2026](https://www.goodreads.com/blog/show/20-more-rss-feeds). The job then reads the public bookshelf widget for the same two shelves, which still works without a login. Your profile shows 1 book currently reading and 12 books read, and the widget returns those. If Goodreads turns the RSS feeds back on, the job will use them again.
+On 26 Nov 2026 both URLs returned Goodreads' "Page not found" page. Goodreads [retired RSS feeds in October 2026](https://www.goodreads.com/blog/show/20-more-rss-feeds). The job then reads the public bookshelf widget for the same two shelves, which still works without a login. Your profile showed 1 book currently reading and 12 books read that day, and the widget returned those. The sync on 4 Dec 2026 returned 1 currently reading and 11 read. If Goodreads turns the RSS feeds back on, the job will use them again.
 
 Review pages themselves now ask for a sign-in, so a written review on the site is the public snippet Goodreads still includes in the widget, linked to the full review.
 
-**Letterboxd.** `https://boxd.it/5EEPT` redirects to `https://letterboxd.com/michaelb4/`. The job reads `https://letterboxd.com/michaelb4/rss/`. Films are ordered by the date they were watched, newest first. If a film has no watched date, the job uses the feed's publish date for ordering. That feed is the recent diary, not every film you have ever logged. A line that only says "Watched on [date]" is Letterboxd's placeholder, so it is not shown as a review.
+**Letterboxd.** `https://boxd.it/5EEPT` redirects to `https://letterboxd.com/michaelb4/`. The job reads `https://letterboxd.com/michaelb4/rss/`. Films are ordered by the date they were watched, newest first. If a film has no watched date, the job uses the feed's publish date for ordering. That feed is the recent diary, not every film you have ever logged.
+
+To show the rest, add your Letterboxd data export: Settings, then Data, then Export your data. Unzip it and commit `watched.csv` and `ratings.csv` to `src/data/library/letterboxd/`. The job cannot fetch your full films list itself because Letterboxd answers automated requests for profile pages with a Cloudflare 403 (checked from GitHub Actions on 4 Dec 2026). Export again after you mark older films as watched. New diary entries keep arriving through the RSS.
+
+A line that only says "Watched on [date]" is Letterboxd's placeholder, so it is not shown as a review.
 
 ## YouTube
 

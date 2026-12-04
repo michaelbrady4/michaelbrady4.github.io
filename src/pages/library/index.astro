@@ -5,6 +5,7 @@ import watching from '../../data/library/watching.json';
 import youtube from '../../data/library/youtube.json';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate } from '../../lib/dates';
+import { filmKey, parseLetterboxdExport } from '../../../scripts/library/letterboxd-export.mjs';
 
 interface YoutubeVideo {
   id: string;
@@ -23,25 +24,25 @@ interface Book {
   reviewUrl: string;
 }
 
-interface ProfileFilm {
-  slug: string;
-  title: string;
-  year?: number;
-  rating?: number;
-  url: string;
-  poster?: string;
-}
 
 const videos = youtube.videos as YoutubeVideo[];
 const wantToRead = ((reading as { wantToRead?: Book[] }).wantToRead ?? []) as Book[];
 const readingCount = reading.currentlyReading.length + reading.read.length;
 
-// The RSS feed only has diary entries. The profile list has every film marked watched.
-const recentSlugs = new Set(
-  watching.films.map((film) => film.url.match(/\/film\/([a-z0-9-]+)\//i)?.[1]?.toLowerCase()),
-);
-const profileFilms = ((watching as { watched?: ProfileFilm[] }).watched ?? []) as ProfileFilm[];
-const alsoWatched = profileFilms.filter((film) => !recentSlugs.has(film.slug));
+// The RSS feed only has diary entries. Letterboxd's data export, added by hand to
+// src/data/library/letterboxd/, lists every film marked watched.
+const exportFiles = import.meta.glob('../../data/library/letterboxd/*.csv', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+const exportFile = (name: string) =>
+  Object.entries(exportFiles).find(([path]) => path.endsWith(`/${name}`))?.[1] ?? '';
+const recentKeys = new Set(watching.films.map((film) => filmKey(film.title, film.year)));
+const alsoWatched = parseLetterboxdExport({
+  watched: exportFile('watched.csv'),
+  ratings: exportFile('ratings.csv'),
+}).filter((film) => !recentKeys.has(filmKey(film.title, film.year)));
 const watchingCount = watching.films.length + alsoWatched.length;
 
 const tabs = [
@@ -332,27 +333,24 @@ function added(value: string) {
             </ul>
             {
               alsoWatched.length > 0 && (
-                <>
-                  <h2 class="library-kicker">Also watched</h2>
-                  <ul class="library-grid">
+                <details class="library-more">
+                  <summary>
+                    <span class="library-more-label">Also watched</span>
+                    <span class="library-count">{alsoWatched.length}</span>
+                    <span class="library-more-icon" aria-hidden="true"></span>
+                  </summary>
+                  <ul class="library-compact">
                     {alsoWatched.map((film) => (
                       <li>
-                        <a class="library-tile" href={film.url} target="_blank" rel="noopener noreferrer">
-                          <span class="library-tile-media">
-                            {film.poster ? (
-                              <img src={film.poster} alt="" width="92" height="138" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-                            ) : (
-                              <span class="library-media-fallback"></span>
-                            )}
-                          </span>
-                          <span class="library-tile-title">{film.title}</span>
-                          {film.year ? <span class="library-tile-meta">{film.year}</span> : null}
+                        <a class="library-compact-row" href={film.url} target="_blank" rel="noopener noreferrer">
+                          <span class="library-compact-title">{film.title}</span>
+                          {film.year ? <span class="library-year">{film.year}</span> : null}
                           {film.rating ? <StarRating as="span" value={film.rating} /> : null}
                         </a>
                       </li>
                     ))}
                   </ul>
-                </>
+                </details>
               )
             }
           </>
