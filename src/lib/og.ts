@@ -66,6 +66,17 @@ function wrap(text: string, maxChars: number, maxLines: number): string[] {
   return lines;
 }
 
+let markBody: string | null = null;
+
+/** The favicon tile, drawn inline at (x, y) and `size` pixels square. */
+function mark(x: number, y: number, size: number): string {
+  if (markBody === null) {
+    const source = readFileSync(resolve(process.cwd(), 'public/favicon.svg'), 'utf8');
+    markBody = source.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').trim();
+  }
+  return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 32 32">${markBody}</svg>`;
+}
+
 function svgFor({ title, subtitle }: OgCard): string {
   const titleSize = title.length > 60 ? 56 : title.length > 40 ? 64 : title.length > 22 ? 76 : 92;
   const titleChars = Math.floor(720 / (titleSize * 0.54));
@@ -93,19 +104,10 @@ function svgFor({ title, subtitle }: OgCard): string {
   const host = new URL(site.url).host;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_WIDTH}" height="${OG_HEIGHT}" viewBox="0 0 ${OG_WIDTH} ${OG_HEIGHT}">
-  <defs>
-    <radialGradient id="orb" cx="34%" cy="30%" r="72%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="18%" stop-color="#f7f6f3"/>
-      <stop offset="58%" stop-color="#0075de"/>
-      <stop offset="100%" stop-color="#37352f"/>
-    </radialGradient>
-  </defs>
   <rect width="100%" height="100%" fill="#f7f6f3"/>
   <rect x="32" y="32" width="1136" height="566" rx="24" fill="#ffffff" stroke="#37352f" stroke-width="4"/>
-  <circle cx="1010" cy="330" r="130" fill="url(#orb)"/>
-  <circle cx="102" cy="106" r="14" fill="url(#orb)"/>
-  ${title === site.name ? '' : `<text x="128" y="116" font-family="Geist" font-weight="600" font-size="28" fill="#37352f" letter-spacing="-0.4">${escapeXml(site.name)}</text>`}
+  ${mark(88, 88, 32)}
+  ${title === site.name ? '' : `<text x="134" y="114" font-family="Geist" font-weight="600" font-size="28" fill="#37352f" letter-spacing="-0.4">${escapeXml(site.name)}</text>`}
   <text font-family="Geist" font-weight="600" font-size="${titleSize}" fill="#37352f" letter-spacing="${(-titleSize * 0.04).toFixed(1)}">${titleText}</text>
   <text font-family="Geist" font-weight="400" font-size="${subtitleSize}" fill="#55534e" letter-spacing="-0.3">${subtitleText}</text>
   <text x="88" y="552" font-family="Geist" font-weight="400" font-size="22" fill="#6b6a65" letter-spacing="3">${escapeXml(host.toUpperCase())}</text>

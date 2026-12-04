@@ -171,3 +171,55 @@ test('old #reading and #watching links open the renamed tabs', async ({ page }) 
   await expect(page.getByRole('tab', { name: /^Books/ })).toHaveAttribute('aria-selected', 'true');
   await expect(page).toHaveURL(/#books$/);
 });
+
+test('want to read is collapsed under Read and opens to show the shelf', async ({ page }) => {
+  const wantToRead = reading.wantToRead ?? [];
+  test.skip(wantToRead.length === 0, 'No Want to Read books in reading.json');
+  await page.goto('/library/');
+  const more = page.locator('details.library-more');
+  await expect(more).toHaveCount(1);
+  await expect(more).not.toHaveAttribute('open', '');
+  const summary = more.locator('summary');
+  await expect(summary).toContainText('Want to read');
+  await expect(summary).toContainText(String(wantToRead.length));
+  const tiles = more.locator('.library-tile');
+  await expect(tiles.first()).toBeHidden();
+
+  await summary.click();
+  await expect(more).toHaveAttribute('open', '');
+  await expect(tiles).toHaveCount(wantToRead.length);
+  const first = wantToRead[0];
+  const tile = tiles.first();
+  await expect(tile).toBeVisible();
+  await expect(tile).toHaveAttribute('href', first.reviewUrl);
+  await expect(tile.locator('.library-tile-title')).toHaveText(first.title);
+
+  // The Books tab count is the books on the read and currently-reading shelves.
+  await expect(page.getByRole('tab', { name: /^Books/ }).locator('.library-count')).toHaveText(
+    String(reading.currentlyReading.length + reading.read.length),
+  );
+});
+
+test('movies list every film on the profile, not only the diary', async ({ page }) => {
+  const slug = (url) => url.match(/\/film\/([a-z0-9-]+)\//i)?.[1]?.toLowerCase();
+  const recent = new Set(watching.films.map((film) => slug(film.url)));
+  const also = (watching.watched ?? []).filter((film) => !recent.has(film.slug));
+  await page.goto('/library/#movies');
+  await expect(page.getByRole('tab', { name: /^Movies/ }).locator('.library-count')).toHaveText(
+    String(watching.films.length + also.length),
+  );
+  const tiles = page.locator('#panel-movies .library-tile');
+  await expect(tiles).toHaveCount(also.length);
+  if (also.length === 0) {
+    await expect(page.getByRole('heading', { name: 'Also watched' })).toHaveCount(0);
+    return;
+  }
+  await expect(page.getByRole('heading', { name: 'Also watched' })).toBeVisible();
+  const titles = await tiles.locator('.library-tile-title').allTextContents();
+  expect(titles).toEqual(also.map((film) => film.title));
+  const first = also[0];
+  await expect(tiles.first()).toHaveAttribute('href', first.url);
+  if (first.rating) {
+    await expect(tiles.first().getByRole('img', { name: `Rated ${first.rating} out of 5` })).toBeVisible();
+  }
+});

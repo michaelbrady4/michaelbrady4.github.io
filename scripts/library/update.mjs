@@ -31,15 +31,26 @@ async function syncYouTube() {
   console.log(wrote ? `Updated YouTube (${data.videos.length} videos).` : 'YouTube unchanged.');
 }
 
+async function readPrevious(name) {
+  try {
+    return JSON.parse(await readFile(resolve(dataDir, name), 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
 async function syncFeeds() {
-  const [reading, watching] = await Promise.all([fetchGoodreads(), fetchLetterboxd()]);
+  const [reading, watching] = await Promise.all([
+    readPrevious('reading.json').then(fetchGoodreads),
+    readPrevious('watching.json').then(fetchLetterboxd),
+  ]);
   const readingWrote = await writeIfChanged(resolve(dataDir, 'reading.json'), reading);
   const watchingWrote = await writeIfChanged(resolve(dataDir, 'watching.json'), watching);
   console.log(
-    `${readingWrote ? 'Updated' : 'Unchanged'} reading (${reading.currentlyReading.length} current, ${reading.read.length} read, source ${reading.source}).`,
+    `${readingWrote ? 'Updated' : 'Unchanged'} reading (${reading.currentlyReading.length} current, ${reading.read.length} read, ${reading.wantToRead.length} want to read, source ${reading.source}).`,
   );
   console.log(
-    `${watchingWrote ? 'Updated' : 'Unchanged'} watching (${watching.films.length} films, @${watching.username}).`,
+    `${watchingWrote ? 'Updated' : 'Unchanged'} watching (${watching.films.length} recent, ${watching.watched.length} on the profile, @${watching.username}).`,
   );
   await syncYouTube();
 }

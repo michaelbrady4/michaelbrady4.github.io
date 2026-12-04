@@ -158,8 +158,15 @@ async function loadShelf(shelf) {
   return { source: 'widget', books: parseGoodreadsWidget(widget.text) };
 }
 
-export async function fetchGoodreads() {
+export async function fetchGoodreads(previous = null) {
   const [current, read] = await Promise.all([loadShelf('currently-reading'), loadShelf('read')]);
+  let wantToRead;
+  try {
+    wantToRead = (await loadShelf('to-read')).books;
+  } catch (error) {
+    wantToRead = previous?.wantToRead ?? [];
+    console.log(`Kept the last Want to Read shelf (${wantToRead.length} books). ${error.message}`);
+  }
   const source = current.source === 'rss' && read.source === 'rss' ? 'rss' : 'widget';
   if (current.books.length === 0 && read.books.length === 0) {
     throw new Error('Goodreads returned no books on currently-reading or read. Refusing to wipe the shelf.');
@@ -169,5 +176,6 @@ export async function fetchGoodreads() {
     source,
     currentlyReading: current.books,
     read: read.books,
+    wantToRead,
   };
 }
