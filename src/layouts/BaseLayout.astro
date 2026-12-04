@@ -72,14 +72,6 @@ const xHandle = `@${new URL(site.links.x).pathname.replace(/\//g, '')}`;
 
         apply(stored() || system());
 
-        // The orb rises once, on the first page of a visit.
-        try {
-          if (!sessionStorage.getItem('orb-risen')) {
-            root.classList.add('orb-rise');
-            sessionStorage.setItem('orb-risen', '1');
-          }
-        } catch (e) {}
-
         window.siteTheme = { stored: stored, system: system, apply: apply };
       })();
     </script>
