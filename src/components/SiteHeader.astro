@@ -11,7 +11,7 @@ const blogActive = pathname.startsWith('/blog');
 <header class="site-header">
   <nav class="site-nav" aria-label="Primary">
     <a class="brand" href="/">
-      <img class="brand-mark" src="/favicon.svg" alt="" width="20" height="20" />
+      <span class="brand-orb"><img class="brand-mark" src="/favicon.svg" alt="" width="20" height="20" /></span>
       {site.name}
     </a>
     <div class="nav-end">
@@ -76,50 +76,58 @@ const blogActive = pathname.startsWith('/blog');
 <script is:inline>
   (function () {
     var button = document.getElementById('theme-toggle');
-    if (!button) return;
+    var site = window.siteTheme;
+    if (!button || !site) return;
 
-    function systemTheme() {
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var root = document.documentElement;
+    var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // Tracked here, not read back from the page, so quick double clicks during a transition stay in step.
+    var theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+    function label(value) {
+      return value === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
     }
 
-    function currentTheme() {
-      var attr = document.documentElement.getAttribute('data-theme');
-      return attr === 'dark' || attr === 'light' ? attr : systemTheme();
-    }
-
-    function label(theme) {
-      return theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
-    }
-
-    function apply(theme, persist) {
-      var root = document.documentElement;
-      root.setAttribute('data-theme', theme);
-      root.style.colorScheme = theme;
-      var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', theme === 'dark' ? '#0e0f12' : '#f3f1ec');
-      button.setAttribute('aria-label', label(theme));
+    function setTheme(next, persist) {
+      theme = next;
       if (persist) {
         try {
-          localStorage.setItem('theme', theme);
+          localStorage.setItem('theme', next);
         } catch (e) {}
       }
+      button.setAttribute('aria-label', label(next));
+      var update = function () {
+        site.apply(next);
+      };
+      if (!document.startViewTransition || motion.matches) {
+        update();
+        return;
+      }
+      // The new theme rises from the bottom edge (see .theme-sunrise in global.css).
+      root.classList.add('theme-sunrise');
+      var transition = document.startViewTransition(update);
+      transition.finished.then(
+        function () {
+          root.classList.remove('theme-sunrise');
+        },
+        function () {
+          root.classList.remove('theme-sunrise');
+        },
+      );
     }
 
-    apply(currentTheme(), false);
+    button.setAttribute('aria-label', label(theme));
 
     button.addEventListener('click', function () {
-      apply(currentTheme() === 'dark' ? 'light' : 'dark', true);
+      setTheme(theme === 'dark' ? 'light' : 'dark', true);
     });
 
+    // With no saved choice, follow the device setting when it changes.
     var media = window.matchMedia('(prefers-color-scheme: dark)');
     if (media.addEventListener) {
       media.addEventListener('change', function () {
-        var stored = null;
-        try {
-          stored = localStorage.getItem('theme');
-        } catch (e) {}
-        if (stored === 'light' || stored === 'dark') return;
-        apply(systemTheme(), false);
+        if (site.stored()) return;
+        setTheme(site.system(), false);
       });
     }
   })();

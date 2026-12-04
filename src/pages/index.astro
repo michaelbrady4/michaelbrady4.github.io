@@ -27,6 +27,10 @@ const person = {
 
 <BaseLayout jsonLd={person}>
   <section class="intro reveal">
+    <div class="panel-head">
+      <span class="label">About</span>
+      <span class="label">{site.role}</span>
+    </div>
     <div class="portrait-wrap">
       <Image
         src={headshot}
@@ -50,9 +54,9 @@ const person = {
   </section>
   <Lately />
   <section class="project-preview" aria-labelledby="selected-projects">
-    <div class="project-preview-head reveal">
-      <h2 id="selected-projects">Selected projects</h2>
-      <a href="/projects/">All projects</a>
+    <div class="panel-head project-preview-head reveal">
+      <h2 id="selected-projects" class="label">Selected projects</h2>
+      <a class="mono-link draw-link" href="/projects/">All projects</a>
     </div>
     <ul class="project-list">
       {

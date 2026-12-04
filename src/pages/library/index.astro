@@ -144,7 +144,7 @@ function added(value: string) {
         ) : (
           <>
             <div class="library-section-head">
-              <a href={reading.profileUrl} target="_blank" rel="noopener noreferrer">
+              <a class="draw-link" href={reading.profileUrl} target="_blank" rel="noopener noreferrer">
                 Goodreads profile
               </a>
               {reading.fetchedAt && <time datetime={reading.fetchedAt}>Updated {updated(reading.fetchedAt)}</time>}
@@ -239,7 +239,7 @@ function added(value: string) {
         ) : (
           <>
             <div class="library-section-head">
-              <a href={watching.profileUrl} target="_blank" rel="noopener noreferrer">
+              <a class="draw-link" href={watching.profileUrl} target="_blank" rel="noopener noreferrer">
                 Letterboxd profile
               </a>
               {watching.fetchedAt && <time datetime={watching.fetchedAt}>Updated {updated(watching.fetchedAt)}</time>}
@@ -291,7 +291,7 @@ function added(value: string) {
             {
               youtube.playlistUrl ? (
                 <p>
-                  <a href={youtube.playlistUrl} target="_blank" rel="noopener noreferrer">Open the playlist</a>. It does not have any videos yet.
+                  <a class="draw-link" href={youtube.playlistUrl} target="_blank" rel="noopener noreferrer">Open the playlist</a>. It does not have any videos yet.
                 </p>
               ) : (
                 <p>A YouTube playlist will show up here.</p>
@@ -303,7 +303,7 @@ function added(value: string) {
             <div class="library-section-head">
               {
                 youtube.playlistUrl && (
-                  <a href={youtube.playlistUrl} target="_blank" rel="noopener noreferrer">
+                  <a class="draw-link" href={youtube.playlistUrl} target="_blank" rel="noopener noreferrer">
                     YouTube playlist
                   </a>
                 )

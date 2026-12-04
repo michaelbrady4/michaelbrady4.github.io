@@ -95,33 +95,20 @@ function svgFor({ title, subtitle }: OgCard): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_WIDTH}" height="${OG_HEIGHT}" viewBox="0 0 ${OG_WIDTH} ${OG_HEIGHT}">
   <defs>
     <radialGradient id="orb" cx="34%" cy="30%" r="72%">
-      <stop offset="0%" stop-color="#f6ead6"/>
-      <stop offset="40%" stop-color="#c9a36c"/>
-      <stop offset="76%" stop-color="#6a88aa"/>
-      <stop offset="100%" stop-color="#3d5d80"/>
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="18%" stop-color="#f7f6f3"/>
+      <stop offset="58%" stop-color="#0075de"/>
+      <stop offset="100%" stop-color="#37352f"/>
     </radialGradient>
-    <radialGradient id="cool" cx="0" cy="0.34" r="0.6">
-      <stop offset="0%" stop-color="rgb(86,116,150)" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="rgb(86,116,150)" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="warm" cx="1" cy="0" r="0.7">
-      <stop offset="0%" stop-color="rgb(168,132,84)" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="rgb(168,132,84)" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="48"/>
-    </filter>
   </defs>
-  <rect width="100%" height="100%" fill="#f3f1ec"/>
-  <rect width="100%" height="100%" fill="url(#cool)"/>
-  <rect width="100%" height="100%" fill="url(#warm)"/>
-  <circle cx="1010" cy="420" r="210" fill="url(#orb)" opacity="0.55" filter="url(#soft)"/>
-  <circle cx="1010" cy="420" r="150" fill="url(#orb)"/>
-  <circle cx="102" cy="88" r="14" fill="url(#orb)"/>
-  ${title === site.name ? '' : `<text x="128" y="98" font-family="Geist" font-weight="600" font-size="28" fill="#1a1c1f" letter-spacing="-0.4">${escapeXml(site.name)}</text>`}
-  <text font-family="Geist" font-weight="600" font-size="${titleSize}" fill="#1a1c1f" letter-spacing="${(-titleSize * 0.035).toFixed(1)}">${titleText}</text>
-  <text font-family="Geist" font-weight="400" font-size="${subtitleSize}" fill="#3c424e" letter-spacing="-0.3">${subtitleText}</text>
-  <text x="88" y="566" font-family="Geist" font-weight="400" font-size="24" fill="#565d69">${escapeXml(host)}</text>
+  <rect width="100%" height="100%" fill="#f7f6f3"/>
+  <rect x="32" y="32" width="1136" height="566" rx="24" fill="#ffffff" stroke="#37352f" stroke-width="4"/>
+  <circle cx="1010" cy="330" r="130" fill="url(#orb)"/>
+  <circle cx="102" cy="106" r="14" fill="url(#orb)"/>
+  ${title === site.name ? '' : `<text x="128" y="116" font-family="Geist" font-weight="600" font-size="28" fill="#37352f" letter-spacing="-0.4">${escapeXml(site.name)}</text>`}
+  <text font-family="Geist" font-weight="600" font-size="${titleSize}" fill="#37352f" letter-spacing="${(-titleSize * 0.04).toFixed(1)}">${titleText}</text>
+  <text font-family="Geist" font-weight="400" font-size="${subtitleSize}" fill="#55534e" letter-spacing="-0.3">${subtitleText}</text>
+  <text x="88" y="552" font-family="Geist" font-weight="400" font-size="22" fill="#6b6a65" letter-spacing="3">${escapeXml(host.toUpperCase())}</text>
 </svg>`;
 }
 

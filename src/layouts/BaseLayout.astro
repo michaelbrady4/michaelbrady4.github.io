@@ -30,7 +30,7 @@ const xHandle = `@${new URL(site.links.x).pathname.replace(/\//g, '')}`;
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#f3f1ec" />
+    <meta name="theme-color" content="#f7f6f3" />
     <link
       rel="preload"
       href="/fonts/geist-latin-wght-normal.woff2"
@@ -38,22 +38,49 @@ const xHandle = `@${new URL(site.links.x).pathname.replace(/\//g, '')}`;
       type="font/woff2"
       crossorigin
     />
+    <link
+      rel="preload"
+      href="/fonts/geist-mono-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <script is:inline>
+      // Theme. A saved choice wins, otherwise the device setting decides. Runs before paint.
       (function () {
-        try {
-          var stored = localStorage.getItem('theme');
-          var theme =
-            stored === 'light' || stored === 'dark'
-              ? stored
-              : window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light';
-          var root = document.documentElement;
+        var root = document.documentElement;
+
+        function stored() {
+          try {
+            var value = localStorage.getItem('theme');
+            return value === 'light' || value === 'dark' ? value : null;
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function system() {
+          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+
+        function apply(theme) {
           root.setAttribute('data-theme', theme);
           root.style.colorScheme = theme;
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0e0f12' : '#f3f1ec');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#191919' : '#f7f6f3');
+        }
+
+        apply(stored() || system());
+
+        // The orb rises once, on the first page of a visit.
+        try {
+          if (!sessionStorage.getItem('orb-risen')) {
+            root.classList.add('orb-rise');
+            sessionStorage.setItem('orb-risen', '1');
+          }
         } catch (e) {}
+
+        window.siteTheme = { stored: stored, system: system, apply: apply };
       })();
     </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

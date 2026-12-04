@@ -2,8 +2,10 @@ import { expect, test } from '@playwright/test';
 
 async function iconState(page) {
   return page.locator('#theme-toggle').evaluate(async (button) => {
+    // Let the moonset and sunrise finish before reading which icon is showing.
+    await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {})));
     const svg = [...button.querySelectorAll('svg')].find(
-      (el) => getComputedStyle(el).display !== 'none',
+      (el) => getComputedStyle(el).display !== 'none' && Number(getComputedStyle(el).opacity) > 0.9,
     );
     const parse = (value) => {
       const match = String(value).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
@@ -114,4 +116,32 @@ test('blog shows an empty state when there are no posts', async ({ page }) => {
   await expect(page.getByText('Posts coming soon.')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'How to add a new post' })).toHaveCount(0);
   await expect(page.locator('.post-list')).toHaveCount(0);
+});
+
+test('with no saved choice the theme follows the device setting', async ({ page }) => {
+  await fresh(page, '/', 'light');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(247, 246, 243)');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f7f6f3');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(25, 25, 25)');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#191919');
+});
+
+test('a saved theme choice wins over the device setting', async ({ page }) => {
+  await fresh(page, '/', 'light');
+  await page.getByRole('button', { name: /theme/ }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});
+
+test('without JavaScript the device setting picks the theme', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, colorScheme: 'dark' });
+  const page = await context.newPage();
+  await page.goto('/');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(25, 25, 25)');
+  await context.close();
 });
