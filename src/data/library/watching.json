@@ -3,6 +3,16 @@
   "profileUrl": "https://letterboxd.com/michaelb4/",
   "films": [
     {
+      "id": "letterboxd-review-1613900854",
+      "title": "Club Kid",
+      "year": 2026,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/5/6/2/4/2/1456242-club-kid-0-600-0-900-crop.jpg?v=b2d52aad9d",
+      "rating": 4.5,
+      "review": "Ending was very sad but felt like it was the right thing to do",
+      "url": "https://letterboxd.com/michaelb4/film/club-kid/",
+      "watchedDate": "2026-12-02"
+    },
+    {
       "id": "letterboxd-review-1599210214",
       "title": "You Can See Everything",
       "year": 2026,
@@ -36,7 +46,7 @@
       "title": "BlackBerry",
       "year": 2023,
       "poster": "https://a.ltrbxd.com/resized/film-poster/9/1/5/2/3/0/915230-blackberry-0-600-0-900-crop.jpg?v=06a0669b8f",
-      "rating": 3.5,
+      "rating": 3,
       "review": "Everything I look for in a biopic",
       "url": "https://letterboxd.com/michaelb4/film/blackberry-2023/",
       "watchedDate": "2026-03-24"
@@ -46,7 +56,7 @@
       "title": "Peaky Blinders: The Immortal Man",
       "year": 2026,
       "poster": "https://a.ltrbxd.com/resized/film-poster/7/8/7/8/4/9/787849-peaky-blinders-the-immortal-man-0-600-0-900-crop.jpg?v=4236d354ae",
-      "rating": 3.5,
+      "rating": 2.5,
       "review": "Felt like a great way to send off Tommy Shelby",
       "url": "https://letterboxd.com/michaelb4/film/peaky-blinders-the-immortal-man/",
       "watchedDate": "2026-03-21"
@@ -56,7 +66,7 @@
       "title": "F1",
       "year": 2025,
       "poster": "https://a.ltrbxd.com/resized/film-poster/8/1/7/9/7/7/817977-f1-the-movie-0-600-0-900-crop.jpg?v=f5ae2b99b9",
-      "rating": 3,
+      "rating": 3.5,
       "review": "Sonny was a standout character, and the performance behind him carried real weight Soundtrack was MVP of the movie though.",
       "url": "https://letterboxd.com/michaelb4/film/f1/",
       "watchedDate": "2026-03-20"
@@ -72,5 +82,6 @@
       "watchedDate": "2024-11-09"
     }
   ],
-  "fetchedAt": "2026-11-26T16:52:13.776Z"
+  "watched": [],
+  "fetchedAt": "2026-12-04T02:49:25.544Z"
 }
