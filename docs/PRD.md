@@ -178,6 +178,7 @@ Other ideas belong in this section only after Michael asks for them. Do not trea
 
 ### 2026-12-04
 
+- Design system written down in `docs/DESIGN.md` for future agents and contributors. AGENTS.md points to it. No visual change.
 - Social preview images drop the orb and use the MB tile next to the name.
 - Library: Want to Read shelf added under Read, collapsed. Movies lists every watched film: the 8 diary films from the RSS, then 114 more from a one-time Letterboxd export, collapsed as "Also watched". The nightly job now keeps diary films after they leave the feed.
 - Favicon orb removed. The browser tab icon is now a small "MB" tile in warm ink with white Geist letters. The social preview images keep the orb.
