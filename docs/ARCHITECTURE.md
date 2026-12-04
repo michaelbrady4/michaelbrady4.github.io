@@ -18,7 +18,7 @@ Static site. Astro 7 compiles pages to HTML in `dist`. GitHub Pages serves that 
 ```
 .github/workflows/deploy.yml     build and publish to GitHub Pages
 .github/workflows/library.yml    nightly feed sync
-docs/                            PRD, architecture, decisions, library setup
+docs/                            PRD, design system, architecture, decisions, library setup
 public/favicon.svg               "MB" tile in warm ink, the favicon (not shown in the header)
 public/fonts/                    Geist, Geist Mono, and Source Serif 4 (woff2, served to browsers)
 public/robots.txt                allows everything, points at the sitemap
