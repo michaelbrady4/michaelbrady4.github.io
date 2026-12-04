@@ -30,7 +30,7 @@ const xHandle = `@${new URL(site.links.x).pathname.replace(/\//g, '')}`;
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#fbf6f1" />
+    <meta name="theme-color" content="#f7f6f3" />
     <link
       rel="preload"
       href="/fonts/geist-latin-wght-normal.woff2"
@@ -46,24 +46,9 @@ const xHandle = `@${new URL(site.links.x).pathname.replace(/\//g, '')}`;
       crossorigin
     />
     <script is:inline>
-      // Theme and sky. A saved choice wins. Otherwise the visitor's local hour picks the theme:
-      // night 20:00 to 05:00 and dawn 05:00 to 07:00 are dark, morning, afternoon and evening are light.
-      // data-sky also colors the footer band. Without JavaScript the device setting decides.
+      // Theme. A saved choice wins, otherwise the device setting decides. Runs before paint.
       (function () {
         var root = document.documentElement;
-
-        function phase(date) {
-          var h = date.getHours();
-          if (h < 5 || h >= 20) return 'night';
-          if (h < 7) return 'dawn';
-          if (h < 12) return 'morning';
-          if (h < 17) return 'afternoon';
-          return 'evening';
-        }
-
-        function phaseTheme(value) {
-          return value === 'night' || value === 'dawn' ? 'dark' : 'light';
-        }
 
         function stored() {
           try {
@@ -74,16 +59,18 @@ const xHandle = `@${new URL(site.links.x).pathname.replace(/\//g, '')}`;
           }
         }
 
+        function system() {
+          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+
         function apply(theme) {
           root.setAttribute('data-theme', theme);
           root.style.colorScheme = theme;
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0d1322' : '#fbf6f1');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#191919' : '#f7f6f3');
         }
 
-        var now = phase(new Date());
-        root.setAttribute('data-sky', now);
-        apply(stored() || phaseTheme(now));
+        apply(stored() || system());
 
         // The orb rises once, on the first page of a visit.
         try {
@@ -93,7 +80,7 @@ const xHandle = `@${new URL(site.links.x).pathname.replace(/\//g, '')}`;
           }
         } catch (e) {}
 
-        window.dawn = { phase: phase, phaseTheme: phaseTheme, stored: stored, apply: apply };
+        window.siteTheme = { stored: stored, system: system, apply: apply };
       })();
     </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

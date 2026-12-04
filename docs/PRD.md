@@ -14,33 +14,32 @@ The homepage bio is the public introduction. It is three short paragraphs in `sr
 
 ### Sleek, modern, technical look
 
-**Requirement.** Crisp sans serif, the Dawn palette used flat, motion built around light arriving, and a light/dark theme that follows the visitor's local time.
+**Requirement.** Crisp sans serif, a paper-and-ink palette, white panels on a cream page, motion that feels like things settling into place, and a light/dark toggle.
 
-**Status.** Shipped, 2026-11-26, pull request #4. Palette, motion, and time-of-day theme redone 2026-12-04 (Dawn redesign).
+**Status.** Shipped, 2026-11-26, pull request #4. Restyled 2026-12-04 (paper and ink).
 
 **How it is fulfilled.**
 
-- Type: self-hosted Geist (`public/fonts/geist-latin-wght-normal.woff2`) for text and Geist Mono (`public/fonts/geist-mono-latin-wght-normal.woff2`) for small uppercase labels, dates, counts, and code. Both are applied in `src/styles/global.css`.
-- Palette: Dawn. Dawn blue `#263E70`, dusty blue `#596F9F`, lavender `#A29FC5`, soft rose `#E4B3C1`, pale peach `#FFD5AE`. Light mode is morning (peach-cream page `#FBF6F1`, ink `#1B2740`). Dark mode is pre-dawn (night navy `#0D1322`, ink `#F5EDE6`, peach links). Colors are flat. The orb is the only gradient. Every text pair passes 4.5:1.
-- Lists are flat rows split by hairlines, not cards. Links get a solid rose underline in light mode and peach in dark.
-- Footer: a full-width band (`--horizon`) whose color follows the local hour: dawn blue at night, rose at dawn, peach in the morning, lavender in the afternoon, rose in the evening. A phase only recolors the band when it belongs to the active theme.
+- Type: self-hosted Geist (`public/fonts/geist-latin-wght-normal.woff2`) for text and display, Geist Mono (`public/fonts/geist-mono-latin-wght-normal.woff2`) for small uppercase labels, dates, counts, and code, and Source Serif 4 (`public/fonts/source-serif-4-latin-wght-normal.woff2`) for page ledes and blog prose. Display headings are 700 weight at -0.04em. All three are applied in `src/styles/global.css`.
+- Palette: four colors. White `#FFFFFF` panels, cream `#F7F6F3` page, warm ink `#37352F` for text and the hero frame, and blue `#0075DE` for action (links use `#0066C2` so they pass 4.5:1 on every surface). Dark mode is the inverse: `#191919` page, `#202020` panels, `#EBEBEA` ink, `#529CCA` links. Inline code is red (`#C9372C`, `#FF7369` in dark). The orb is the only gradient.
+- Layout: each homepage section and each page sits in a white panel with a hairline border and 12px corners. The homepage intro panel is framed in ink. A panel can open with a row of two mono labels. Lists inside panels are rows split by hairlines.
+- Radius scale: 4px blocks (covers, inline code), 6px buttons, 10 to 12px callouts and panels, full pills for tags (Private).
 - Motion, all off under `prefers-reduced-motion: reduce`:
-  1. First light: content rises and warms from lavender to its own color (`.reveal`).
-  2. Sunrise theme switch: the new theme rises from the bottom edge (a view transition with the `theme-sunrise` class).
-  3. Orb rise: the header orb rises over its horizon on the first page of a visit (`orb-rise`, kept in `sessionStorage`).
-  4. Link underline: a rose line draws in from the left and leaves to the right.
-  5. Rows: a tint fills from the bottom and the title steps in 4px.
+  1. First light: content rises in and settles from a pale gray to its own color (`.reveal`).
+  2. Theme switch: the new theme rises from the bottom edge (a view transition with the `theme-sunrise` class).
+  3. Orb rise: the header orb rises into place on the first page of a visit (`orb-rise`, kept in `sessionStorage`).
+  4. Link underline: a blue line draws in from the left and leaves to the right.
+  5. Rows: a gray tint fills from the bottom and the title steps in 4px.
   6. Page change: the page content rises in under a still header and footer (cross-document view transitions).
   7. Library tabs: the mark slides under the active tab and the panel rises in.
-  8. Horizon band: eases to the new color when the hour changes.
-  9. Theme button: the moon sets below the rim as the sun rises, and back.
-- Theme: a saved choice (`localStorage` key `theme`) always wins. With no saved choice, the visitor's local hour decides: 20:00 to 05:00 is night and 05:00 to 07:00 is dawn, both dark. 07:00 to 12:00 morning, 12:00 to 17:00 afternoon, and 17:00 to 20:00 evening are light. An open page checks the clock every minute and when it becomes visible again. Without JavaScript, the device setting decides. Fixed hours, no location prompt (`src/layouts/BaseLayout.astro`, `src/components/SiteHeader.astro`). Test: `tests/theme-toggle.spec.js`.
+  8. Theme button: the moon sets below the rim as the sun rises, and back.
+- Theme: `data-theme` of `light` or `dark`. A saved choice (`localStorage` key `theme`) wins. Otherwise the device setting decides, and an open page follows it when it changes. The control is the button in `src/components/SiteHeader.astro`. Test: `tests/theme-toggle.spec.js`.
 
 ### Clean, minimal, handmade
 
 **Requirement.** The site should look clean and minimal, and handmade. It should not look like a generic generated template.
 
-**Status.** Shipped as the direction of pull request #4. Ongoing: every later page (projects, library) reuses those tokens and row patterns instead of introducing a new visual system. The Dawn redesign (2026-12-04) dropped the background glows, gradient bars, and floating cards, which read as generated.
+**Status.** Shipped as the direction of pull request #4. Ongoing: every later page (projects, library) reuses those tokens and row patterns instead of introducing a new visual system. The 2026-12-04 restyle dropped the background glows and gradient bars, which read as generated, and moved to flat white panels on a cream page.
 
 **How it is fulfilled.** One stylesheet (`src/styles/global.css`). Shared pieces: `BaseLayout.astro`, `SiteHeader.astro`, `ProjectCard.astro`, library rows in `src/pages/library/index.astro`. No component library and no illustration set.
 
@@ -58,7 +57,7 @@ The homepage bio is the public introduction. It is three short paragraphs in `sr
 
 **Status.** Shipped, 2026-11-26, pull request #4.
 
-**How it is fulfilled.** `public/favicon.svg` is the orb, a radial gradient through the Dawn palette: a warm highlight `#FFF4E8`, peach, rose, lavender, dusty blue, and dawn blue at the rim. `src/components/SiteHeader.astro` places that image beside `{site.name}`, which links home. The portrait is only on the homepage (`src/assets/michael.jpg` in `src/pages/index.astro`). The sequence inside #4 (monogram, then photo crop, then name only, then orb) is recorded in [DECISIONS.md](DECISIONS.md).
+**How it is fulfilled.** `public/favicon.svg` is the orb, a radial gradient from a white highlight through cream `#F7F6F3` and blue `#0075DE` to warm ink `#37352F` at the rim. `src/components/SiteHeader.astro` places that image beside `{site.name}`, which links home. The portrait is only on the homepage (`src/assets/michael.jpg` in `src/pages/index.astro`). The sequence inside #4 (monogram, then photo crop, then name only, then orb) is recorded in [DECISIONS.md](DECISIONS.md).
 
 ### Projects
 
@@ -180,7 +179,7 @@ Other ideas belong in this section only after Michael asks for them. Do not trea
 
 ### 2026-12-04
 
-- Dawn redesign. New flat palette from Michael's Dawn color study, for light and dark. Geist Mono added for labels. Cards became hairline rows. The footer became a band colored by the visitor's local hour. With no saved choice, the theme follows the local hour instead of the device setting. Nine new motions replace the rise, lift, and crossfade. Orb favicon and social preview images recolored.
+- Restyle to paper and ink, from a brand-system reference Michael shared. White panels on a cream page, warm ink, one blue for action, an ink-framed intro, mono label rows, pill tags, and Source Serif 4 for ledes and blog prose. Geist Mono added for labels. Eight new motions replace the rise, lift, and crossfade. Orb favicon and social preview images recolored. A Dawn palette and a theme that followed the visitor's local time were built first on the same branch and dropped before merge.
 
 ### 2026-11-27
 

@@ -11,6 +11,7 @@ Static site. Astro 7 compiles pages to HTML in `dist`. GitHub Pages serves that 
 - TypeScript via `astro/tsconfigs/strict` (`tsconfig.json`)
 - Playwright `^1.64.1` for browser tests. `playwright.config.js` uses Chrome (`channel: 'chrome'`), `baseURL` `http://127.0.0.1:4321`, and a web server command of `npm run build && npm run preview -- --ignore-lock`. Astro 7 moves `astro preview` to the background when it detects a coding agent, which made Playwright report that the server exited early. `--ignore-lock` turns that off.
 - Self-hosted Geist Sans and Geist Mono: `public/fonts/geist-latin-wght-normal.woff2` and `public/fonts/geist-mono-latin-wght-normal.woff2` (from `@fontsource-variable/geist-mono` 5.3.0, latin subset, copied in, not installed), SIL Open Font License in `public/fonts/OFL.txt`
+- Self-hosted Source Serif 4: `public/fonts/source-serif-4-latin-wght-normal.woff2` (from `@fontsource-variable/source-serif-4` 5.3.1, latin subset, copied in, not installed), SIL Open Font License in `public/fonts/OFL-source-serif-4.txt`
 
 ## Folder map
 
@@ -19,14 +20,14 @@ Static site. Astro 7 compiles pages to HTML in `dist`. GitHub Pages serves that 
 .github/workflows/library.yml    nightly feed sync
 docs/                            PRD, architecture, decisions, library setup
 public/favicon.svg               gradient orb, also the header mark
-public/fonts/                    Geist and Geist Mono (woff2, served to browsers)
+public/fonts/                    Geist, Geist Mono, and Source Serif 4 (woff2, served to browsers)
 public/robots.txt                allows everything, points at the sitemap
 scripts/library/                 Node fetchers and unit tests
 src/assets/michael.jpg           homepage portrait
 src/components/                  header, footer, social, project card, stars, Lately strip
 src/content/blog/                Markdown posts (empty aside from .gitkeep)
 src/data/library/                committed JSON for reading, watching, YouTube
-src/layouts/BaseLayout.astro     document shell, theme and sky boot from the local hour, reveal motion
+src/layouts/BaseLayout.astro     document shell, theme boot, orb-rise flag, reveal motion
 src/lib/                         date formatting, blog loading, social preview images (og.ts)
 src/og/fonts/                    Geist Regular and SemiBold TTF, build time only, for og.ts
 src/pages/                       routes
@@ -51,7 +52,7 @@ tests/                           Playwright
 
 `src/components/ProjectCard.astro` is used on the homepage (`heading="h3"`) and the projects page (default `h2`). A public project (`visibility: 'public'` in `src/projects.ts`) gets a live link and a Code link. A private project gets the live link, the class `is-private`, a lock icon, and the label Private. The card template does not render a GitHub link unless `visibility` is `public`.
 
-`src/components/SiteHeader.astro` is the orb (`/favicon.svg`), the name, Home, Projects, Library, Blog, and the theme button. `SiteFooter.astro` is the horizon band: the copyright line and the phase label. `SocialLinks.astro` is the homepage row: X profile, LinkedIn, and a copy-email button. Those profile links are not a data feed.
+`src/components/SiteHeader.astro` is the orb (`/favicon.svg`), the name, Home, Projects, Library, Blog, and the theme button. `SiteFooter.astro` is the name in bold and the year in a mono label. `SocialLinks.astro` is the homepage row: X profile, LinkedIn, and a copy-email button. Those profile links are not a data feed.
 
 `StarRating.astro` draws 0 to 5 stars, including halves, for books and films. Pass `as="span"` when the stars sit inside inline content such as a link.
 
@@ -59,11 +60,11 @@ tests/                           Playwright
 
 ## Styling and theme
 
-`src/styles/global.css` holds the tokens and component styles (the Dawn palette). Light tokens sit on `:root`. Dark tokens sit on `[data-theme="dark"]` and, for visitors without JavaScript, on `prefers-color-scheme: dark`. `--horizon` and `--horizon-ink` color the footer band and change with `data-sky` within the active theme.
+`src/styles/global.css` holds the tokens and component styles (paper and ink). Light tokens sit on `:root`. Dark tokens sit on `[data-theme="dark"]` and, when no stored choice exists, on `prefers-color-scheme: dark`. Panels (`.intro`, `.lately`, `.project-preview`, `.page`, `.post`) are white blocks on the cream page. `.panel-head` is the two-label row at the top of a panel. `.label` and `.mono-link` are the mono uppercase text style. `--radius-block`, `--radius-button`, and `--radius-panel` are the radius scale.
 
-`BaseLayout.astro` runs an inline script before paint. It sets `data-sky` from the local hour (`night`, `dawn`, `morning`, `afternoon`, `evening`) and `data-theme` from `localStorage` key `theme`, or from the phase when nothing is saved. It exposes `window.dawn` (`phase`, `phaseTheme`, `stored`, `apply`) for the header script, and adds `orb-rise` to `<html>` on the first page of a visit (`sessionStorage` key `orb-risen`). The header button in `SiteHeader.astro` toggles the theme, saves it, and wraps the change in a view transition with the `theme-sunrise` class. It also checks the clock every minute and on `visibilitychange`. `theme-color` follows the theme (`#fbf6f1` light, `#0d1322` dark).
+`BaseLayout.astro` runs an inline script before paint. It sets `data-theme` from `localStorage` key `theme`, or from the device setting. It exposes `window.siteTheme` (`stored`, `system`, `apply`) for the header script, and adds `orb-rise` to `<html>` on the first page of a visit (`sessionStorage` key `orb-risen`). The header button in `SiteHeader.astro` toggles the theme, saves it, and wraps the change in a view transition with the `theme-sunrise` class. With no saved choice it follows device setting changes. `theme-color` follows the theme (`#f7f6f3` light, `#191919` dark).
 
-Motion: `.reveal` runs `first-light` (rise plus a color warm-up from `--first-light`), on load and via `IntersectionObserver` in `BaseLayout.astro`. Rows fill with `--tint` from the bottom on hover. `.draw-link` and `.nav-link` draw a `--mark` underline. Library tabs slide a mark using `--tab` and run `panel-rise`. `prefers-reduced-motion: reduce` collapses animation and transition duration, and the view transitions only exist under `no-preference`.
+Motion: `.reveal` runs `first-light` (rise plus a color settle from `--first-light`), on load and via `IntersectionObserver` in `BaseLayout.astro`. Rows fill with `--tint` from the bottom on hover. `.draw-link` and `.nav-link` draw a `--mark` underline. Library tabs slide a mark using `--tab` and run `panel-rise`. `prefers-reduced-motion: reduce` collapses animation and transition duration, and the view transitions only exist under `no-preference`.
 
 Page changes use native cross-document view transitions (`@view-transition { navigation: auto; }` in `global.css`). `.site-main` has its own transition name, so the page content rises in while the header and footer hold still. There is no JavaScript router. Browsers without support navigate normally.
 
@@ -71,7 +72,7 @@ Page changes use native cross-document view transitions (`@view-transition { nav
 
 `BaseLayout.astro` writes `og:image`, `og:image:width`, `og:image:height`, `og:image:alt`, `og:site_name`, and Twitter `summary_large_image` tags on every page. `ogImagePath()` in `src/lib/og.ts` maps a page path to its image. Unknown paths, such as the 404 page, use `/og/home.png`. A page can pass `ogImage` to override it.
 
-`src/lib/og.ts` draws each card as an SVG with the site tokens (the Dawn orb, the light page color, a peach horizon band, Geist, and the ink colors) and renders it to PNG with resvg. Titles wrap by an estimated character width and shrink in steps for long blog titles. The fixed cards are `staticCards`. Blog post cards use the post title and description.
+`src/lib/og.ts` draws each card as an SVG with the site tokens (the orb, a white panel framed in ink on the cream page, Geist, and the ink colors) and renders it to PNG with resvg. Titles wrap by an estimated character width and shrink in steps for long blog titles. The fixed cards are `staticCards`. Blog post cards use the post title and description.
 
 The homepage passes `jsonLd` to the layout: a schema.org `Person` built only from facts in `src/site.ts` (name, URL, role at C3 AI, the two schools, X and LinkedIn).
 
@@ -111,7 +112,7 @@ Library covers are hotlinked from Goodreads, Letterboxd, and YouTube with `loadi
 
 ## Tests
 
-- `tests/theme-toggle.spec.js`: theme icon contrast on `/`, `/blog/`, `/projects/`, `/library/` with a pinned clock, the theme and footer band for each hour phase, a saved choice winning over the clock, an open page moving to night when the hour turns, the no-JavaScript fallback, and the empty blog state.
+- `tests/theme-toggle.spec.js`: theme icon contrast on `/`, `/blog/`, `/projects/`, `/library/`, the theme following the device setting, a saved choice winning over it, the no-JavaScript fallback, and the empty blog state.
 - `tests/projects.spec.js`: live links, Code links on public cards, no GitHub link on Lorémon or the wedding card, homepage preview.
 - `tests/library.spec.js`: three tabs, Books selected by default, old `#reading` and `#watching` links, Goodreads rows, Letterboxd order and watched dates, YouTube empty state and playlist link, arrow keys between tabs. Cover requests are answered with a 1x1 PNG so the tests never depend on Goodreads, Letterboxd, or YouTube.
 - `tests/home-and-meta.spec.js`: the Lately strip and its tab links, preview image tags and PNG size on each page, the homepage JSON-LD, robots.txt, the sitemap, and lazy covers with the broken-cover fallback.

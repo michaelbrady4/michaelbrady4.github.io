@@ -8,7 +8,7 @@ Do not put an em dash in copy, UI text, docs, or commit messages. Use a period, 
 
 ## Design
 
-Match the current site. Geist and Geist Mono, the Dawn color tokens in `src/styles/global.css` used flat (the orb is the only gradient), hairline rows instead of floating cards, and the existing light-arriving motion, all of which must respect `prefers-reduced-motion`. Keep it clean, minimal, and handmade. Do not add background glows, gradient washes, or a second visual system, a stock illustration set, or a layout copied from another person's site.
+Match the current site. Geist, Geist Mono for labels, Source Serif 4 for ledes and prose, the paper-and-ink tokens in `src/styles/global.css` (white panels on a cream page, warm ink, one blue for action, the orb as the only gradient), and the existing motion, which must respect `prefers-reduced-motion`. Keep it clean, minimal, and handmade. Do not add background glows, gradient washes, another brand's logo or name, a second visual system, a stock illustration set, or a layout copied from another person's site.
 
 The header mark is the gradient orb (`public/favicon.svg`) plus the name. Do not put a large M monogram or a photo in the header.
 

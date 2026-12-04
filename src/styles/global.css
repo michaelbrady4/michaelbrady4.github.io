@@ -17,101 +17,102 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Source Serif 4, self-hosted, for editorial ledes and blog prose. SIL Open Font License, see public/fonts/OFL-source-serif-4.txt. */
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url("/fonts/source-serif-4-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /*
- * Dawn palette: dawn blue #263E70, dusty blue #596F9F, lavender #A29FC5, soft rose #E4B3C1, pale peach #FFD5AE.
- * Colors are used flat. The only gradient on the site is the orb (public/favicon.svg).
- * Light mode is morning. Dark mode is pre-dawn.
+ * Paper and ink. Four colors in roughly these proportions: white panels (most of the page),
+ * a cream page, warm ink for text and the primary control, and one blue for action.
+ * Light mode is ink on paper. Dark mode is the inverse.
  */
 :root {
   color-scheme: light;
-  --bg: #fbf6f1;
-  --surface: #fffcf9;
-  --surface-hover: #ffffff;
-  --ink: #1b2740;
-  --ink-soft: #33456b;
-  --muted: #4a5f8f;
-  --line: rgba(38, 62, 112, 0.14);
-  --line-strong: rgba(38, 62, 112, 0.26);
-  --accent: #263e70;
-  --mark: #e4b3c1;
-  --tint: #f6e7e6;
-  --first-light: #a29fc5;
-  --horizon: #ffd5ae;
-  --horizon-ink: #1b2740;
-  --star: #a8506b;
-  --theme-color: #fbf6f1;
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --surface-hover: #fbfbfa;
+  --ink: #37352f;
+  --ink-soft: #55534e;
+  --muted: #6b6a65;
+  --line: rgba(55, 53, 47, 0.09);
+  --line-strong: rgba(55, 53, 47, 0.18);
+  --accent: #0075de;
+  --link: #0066c2;
+  --mark: #0075de;
+  --tint: #f1f1ef;
+  --frame: #37352f;
+  --first-light: #b9b8b3;
+  --star: #37352f;
+  --code: #c9372c;
+  --code-bg: rgba(135, 131, 120, 0.15);
+  --theme-color: #f7f6f3;
   --measure: 58rem;
   --prose: 40rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-wipe: cubic-bezier(0.65, 0, 0.35, 1);
   --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --radius-block: 4px;
+  --radius-button: 6px;
+  --radius-panel: 12px;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
-  --text-base: 1.0625rem;
+  --text-base: 1rem;
   --text-lg: 1.25rem;
   --text-xl: clamp(1.85rem, 3vw, 2.4rem);
-  --text-2xl: clamp(2.45rem, 4vw, 3.15rem);
+  --text-2xl: clamp(2.6rem, 5vw, 4rem);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0d1322;
-  --surface: #151d33;
-  --surface-hover: #1c2640;
-  --ink: #f5ede6;
-  --ink-soft: #d6d2e4;
-  --muted: #aeb6cc;
-  --line: rgba(245, 237, 230, 0.12);
-  --line-strong: rgba(245, 237, 230, 0.24);
-  --accent: #ffd5ae;
-  --mark: #ffd5ae;
-  --tint: #151d33;
-  --first-light: #596f9f;
-  --horizon: #263e70;
-  --horizon-ink: #f5ede6;
-  --star: #e4b3c1;
-  --theme-color: #0d1322;
+  --bg: #191919;
+  --surface: #202020;
+  --surface-hover: #252525;
+  --ink: #ebebea;
+  --ink-soft: #cdccca;
+  --muted: #9b9a97;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --accent: #2383e2;
+  --link: #529cca;
+  --mark: #529cca;
+  --tint: #2a2a2a;
+  --frame: #ebebea;
+  --first-light: #5a5a58;
+  --star: #ebebea;
+  --code: #ff7369;
+  --code-bg: rgba(255, 255, 255, 0.08);
+  --theme-color: #191919;
 }
 
-/* Without JavaScript there is no data-theme, so the device setting decides. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #0d1322;
-    --surface: #151d33;
-    --surface-hover: #1c2640;
-    --ink: #f5ede6;
-    --ink-soft: #d6d2e4;
-    --muted: #aeb6cc;
-    --line: rgba(245, 237, 230, 0.12);
-    --line-strong: rgba(245, 237, 230, 0.24);
-    --accent: #ffd5ae;
-    --mark: #ffd5ae;
-    --tint: #151d33;
-    --first-light: #596f9f;
-    --horizon: #263e70;
-    --horizon-ink: #f5ede6;
-    --star: #e4b3c1;
-    --theme-color: #0d1322;
+    --bg: #191919;
+    --surface: #202020;
+    --surface-hover: #252525;
+    --ink: #ebebea;
+    --ink-soft: #cdccca;
+    --muted: #9b9a97;
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.18);
+    --accent: #2383e2;
+    --link: #529cca;
+    --mark: #529cca;
+    --tint: #2a2a2a;
+    --frame: #ebebea;
+    --first-light: #5a5a58;
+    --star: #ebebea;
+    --code: #ff7369;
+    --code-bg: rgba(255, 255, 255, 0.08);
+    --theme-color: #191919;
   }
-}
-
-/*
- * The footer band follows the visitor's local hour (data-sky, set in BaseLayout.astro).
- * A phase only recolors the band when it belongs to the active theme, so a saved
- * theme choice never pairs a dark page with a daytime band.
- */
-[data-theme="light"][data-sky="afternoon"] {
-  --horizon: #a29fc5;
-}
-
-[data-theme="light"][data-sky="evening"] {
-  --horizon: #e4b3c1;
-}
-
-[data-theme="dark"][data-sky="dawn"] {
-  --horizon: #e4b3c1;
-  --horizon-ink: #1b2740;
 }
 
 *,
@@ -154,7 +155,7 @@ a {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--mark) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
   color: var(--ink);
 }
 
@@ -188,6 +189,48 @@ h3 {
 
 .site-main {
   flex: 1 0 auto;
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+/*
+ * Panels. White blocks on the cream page, like sheets on a desk. The intro is framed in ink.
+ * A panel can open with a row of two mono labels, one on each side.
+ */
+.intro,
+.lately,
+.project-preview,
+.page,
+.post {
+  min-width: 0;
+  padding: clamp(1.25rem, 3.2vw, 2rem);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin: 0 0 1.1rem;
+  color: var(--muted);
+}
+
+.panel-head > * {
+  margin: 0;
+}
+
+.panel-head .draw-link {
+  min-height: 0;
+}
+
+.panel-head .draw-link::after {
+  bottom: -0.3rem;
 }
 
 .site-header {
@@ -214,7 +257,7 @@ h3 {
   white-space: nowrap;
 }
 
-/* The orb sits on a horizon: it can lift above its box but is clipped below it. */
+/* The orb can lift above its box but is clipped below it, so it can rise into place. */
 .brand-orb {
   display: block;
   flex: none;
@@ -323,9 +366,9 @@ h3 {
   height: 2.75rem;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-button);
+  background: var(--surface);
   color: var(--ink);
   cursor: pointer;
   transition: border-color 180ms ease, background-color 180ms ease;
@@ -370,10 +413,15 @@ h3 {
 
 .intro {
   display: grid;
-  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
-  gap: clamp(1.75rem, 4vw, 3.75rem);
+  grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
   align-items: start;
-  padding: 3.4rem 0 1.25rem;
+  border: 2px solid var(--frame);
+}
+
+.intro .panel-head {
+  grid-column: 1 / -1;
+  margin-bottom: 0.25rem;
 }
 
 .portrait-wrap {
@@ -388,17 +436,17 @@ h3 {
   object-fit: cover;
   object-position: center center;
   border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
+  border-radius: 10px;
+  background: var(--bg);
 }
 
 .intro h1,
 .page-title,
 .post-header h1 {
   margin: 0;
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
 }
 
 .intro h1 {
@@ -444,9 +492,9 @@ h3 {
   width: 2.75rem;
   height: 2.75rem;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-button);
+  background: var(--bg);
   color: var(--ink);
   text-decoration: none;
   cursor: pointer;
@@ -521,18 +569,27 @@ h3 {
   transform: none;
 }
 
-.page {
-  padding-top: 3.15rem;
-  padding-bottom: 1rem;
+.page-title {
+  font-size: clamp(2.3rem, 4.5vw, 3.4rem);
 }
 
-.page-title {
-  font-size: clamp(2rem, 3.5vw, 2.6rem);
+/* Editorial serif, used for ledes and blog prose. */
+.lede,
+.library-lede {
+  max-width: 36rem;
+  margin: 0.7rem 0 0;
+  color: var(--ink-soft);
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 450;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  text-wrap: pretty;
 }
 
 /*
  * Rows. Lists are flat, split by hairlines. On hover a tint fills each row from the bottom,
- * like the sky lightening, and the title steps in.
+ * like a highlight being drawn, and the title steps in.
  */
 .post-list,
 .project-list,
@@ -541,7 +598,6 @@ h3 {
   gap: 0;
   padding: 0;
   list-style: none;
-  border-bottom: 1px solid var(--line);
 }
 
 .post-list {
@@ -658,27 +714,23 @@ h3 {
 }
 
 .empty {
-  margin: 1.6rem 0 0;
-  padding: 1.25rem 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  margin: 1.4rem 0 0;
+  padding: 1.1rem 1.2rem;
+  border-radius: 10px;
+  background: var(--bg);
   color: var(--ink-soft);
   font-size: 1rem;
   line-height: 1.6;
 }
 
 .empty a {
-  color: var(--accent);
-  text-decoration-color: var(--mark);
+  color: var(--link);
+  text-decoration-color: currentColor;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
 }
 
-.project-preview {
-  margin-top: 0.5rem;
-  padding: 1.75rem 0 2rem;
-  border-top: 1px solid var(--line);
-}
+
 
 .project-preview-head {
   display: flex;
@@ -693,16 +745,11 @@ h3 {
 }
 
 .project-preview-head a {
-  color: var(--accent);
+  color: var(--link);
 }
 
-.lately {
-  margin-top: 0.5rem;
-  padding: 1.6rem 0 1.4rem;
-  border-top: 1px solid var(--line);
-}
 
-.lately-title,
+
 .lately-label {
   margin: 0;
   color: var(--muted);
@@ -718,7 +765,7 @@ h3 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   gap: 0 1.25rem;
-  margin: 0.9rem 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -743,8 +790,8 @@ h3 {
   flex: none;
   width: 2.1rem;
   height: 2.1rem;
-  border: 1px solid var(--line);
-  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-button);
   background: var(--bg);
   color: var(--ink-soft);
 }
@@ -782,7 +829,7 @@ h3 {
 }
 
 .project-list {
-  margin: 1.15rem 0 0;
+  margin: 0;
 }
 
 .page .project-list {
@@ -811,19 +858,22 @@ h3 {
   line-height: 1.3;
 }
 
+/* Tag: a full pill on the page color. */
 .project-private {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
   flex: none;
-  margin: 0.15rem 0 0;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.72rem;
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.8rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: -0.005em;
   line-height: 1;
-  text-transform: uppercase;
 }
 
 .project-private svg {
@@ -856,7 +906,7 @@ h3 {
 }
 
 .project-visit {
-  color: var(--accent);
+  color: var(--link);
 }
 
 .project-visit svg {
@@ -881,9 +931,7 @@ h3 {
 }
 
 .post {
-  width: min(var(--prose), 100%);
-  padding-top: 2.85rem;
-  padding-bottom: 1rem;
+  width: min(calc(var(--prose) + 4rem), 100%);
 }
 
 .back-link {
@@ -923,8 +971,9 @@ h3 {
 
 .prose {
   margin-top: 1.5rem;
-  font-size: 1.05rem;
-  line-height: 1.75;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.7;
 }
 
 .prose > * + * {
@@ -952,20 +1001,20 @@ h3 {
 }
 
 .prose a {
-  color: var(--accent);
-  text-decoration-thickness: 2px;
-  text-decoration-color: var(--mark);
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
   text-underline-offset: 0.2em;
   transition: text-decoration-color 240ms ease;
 }
 
 .prose a:hover,
 .prose a:focus-visible {
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--link);
 }
 
 .prose a:visited {
-  color: var(--accent);
+  color: var(--link);
 }
 
 .prose strong {
@@ -999,6 +1048,7 @@ h3 {
 }
 
 .prose code {
+  color: var(--code);
   font-family: var(--mono);
   font-size: 0.86em;
   letter-spacing: 0;
@@ -1006,8 +1056,8 @@ h3 {
 
 .prose :not(pre) > code {
   padding: 0.12em 0.38em;
-  border-radius: 5px;
-  background: var(--tint);
+  border-radius: var(--radius-block);
+  background: var(--code-bg);
 }
 
 .prose pre {
@@ -1016,12 +1066,13 @@ h3 {
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: var(--surface);
+  background: var(--bg);
   line-height: 1.6;
 }
 
 .prose pre code {
   padding: 0;
+  color: inherit;
   background: none;
   font-size: 0.84rem;
 }
@@ -1056,17 +1107,11 @@ h3 {
   }
 }
 
-/* The horizon: a flat band whose color follows the visitor's local hour. */
+/* Footer: the name in bold on the left, a mono label on the right, on the page color. */
 .site-footer {
   width: 100%;
-  margin-top: 3rem;
-  background: var(--horizon);
-  color: var(--horizon-ink);
-  font-size: 0.8125rem;
-  letter-spacing: 0.01em;
-  transition:
-    background-color 900ms var(--ease-wipe),
-    color 900ms var(--ease-wipe);
+  margin-top: 2.5rem;
+  color: var(--ink);
 }
 
 .site-footer-inner {
@@ -1076,27 +1121,17 @@ h3 {
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
   margin: 0 auto;
-  padding: 1.7rem 0 2rem;
+  padding: 1.6rem 0 2.2rem;
 }
 
-[data-sky="night"] .horizon-label::after {
-  content: "Night, your time";
+.site-footer-name {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
-[data-sky="dawn"] .horizon-label::after {
-  content: "Dawn, your time";
-}
-
-[data-sky="morning"] .horizon-label::after {
-  content: "Morning, your time";
-}
-
-[data-sky="afternoon"] .horizon-label::after {
-  content: "Afternoon, your time";
-}
-
-[data-sky="evening"] .horizon-label::after {
-  content: "Evening, your time";
+.site-footer .label {
+  color: var(--muted);
 }
 
 :focus {
@@ -1130,8 +1165,7 @@ h3 {
 @media (max-width: 800px) {
   .intro {
     grid-template-columns: 1fr;
-    gap: 1.35rem;
-    padding-top: 2.1rem;
+    gap: 1.25rem;
   }
 
   .portrait-wrap {
@@ -1194,8 +1228,8 @@ h3 {
 
 /*
  * Motion. Everything below runs only without a reduced-motion preference.
- * The theme is light arriving: content rises and warms from lavender to ink,
- * a new theme rises from the bottom edge, and the orb rises once over its horizon.
+ * Content rises in and settles from a pale gray to ink, a new theme rises from the
+ * bottom edge, and the orb rises once over the header line.
  */
 @media (prefers-reduced-motion: no-preference) {
   /* Page changes: the header and footer stay still while the page content rises in. */
@@ -1243,15 +1277,11 @@ h3 {
     }
   }
 
-  /* Theme switch: the new theme rises from the bottom edge with a flat horizon line. */
+  /* Theme switch: the new theme rises from the bottom edge with a straight edge. */
   :root.theme-sunrise .site-header,
   :root.theme-sunrise .site-main,
   :root.theme-sunrise .site-footer {
     view-transition-name: none;
-  }
-
-  :root.theme-sunrise .site-footer {
-    transition: none;
   }
 
   :root.theme-sunrise::view-transition-old(root) {
@@ -1273,7 +1303,7 @@ h3 {
     }
   }
 
-  /* First light: content rises and warms from lavender to its own color. */
+  /* First light: content rises and settles from a pale gray to its own color. */
   @keyframes first-light {
     from {
       opacity: 0;
@@ -1299,7 +1329,7 @@ h3 {
     opacity: 0;
   }
 
-  /* The orb rises over its horizon on the first page of a visit. */
+  /* The orb rises into place on the first page of a visit. */
   @keyframes orb-rise {
     from {
       transform: translateY(100%);
@@ -1359,15 +1389,6 @@ h3 {
       clip-path: inset(0 0 0 0);
     }
   }
-}
-
-.library-lede {
-  max-width: 36rem;
-  margin: 0.75rem 0 0;
-  color: var(--ink-soft);
-  font-size: 1.05rem;
-  line-height: 1.6;
-  text-wrap: pretty;
 }
 
 /* Three equal tabs on a hairline. The mark slides under the active one. */
@@ -1477,7 +1498,7 @@ h3 {
 }
 
 .library-section-head a {
-  color: var(--accent);
+  color: var(--link);
   font-size: 0.92rem;
   font-weight: 500;
   letter-spacing: -0.011em;
@@ -1586,8 +1607,8 @@ h3 {
   aspect-ratio: 2 / 3;
   object-fit: cover;
   border: 1px solid var(--line);
-  border-radius: 7px;
-  background: color-mix(in srgb, var(--ink) 5%, var(--surface));
+  border-radius: var(--radius-block);
+  background: var(--bg);
 }
 
 .library-title-line {
@@ -1663,21 +1684,23 @@ h3 {
   font-size: 0.95rem;
   line-height: 1.5;
   text-decoration-line: underline;
-  text-decoration-thickness: 2px;
-  text-decoration-color: var(--mark);
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--line-strong);
   text-underline-offset: 0.2em;
+  transition: text-decoration-color 240ms ease;
 }
 
 .library-snippet:hover,
 .library-snippet:focus-visible {
   color: var(--ink);
+  text-decoration-color: var(--mark);
 }
 
 .library-empty {
   margin-top: 1.15rem;
-  padding: 1.35rem 0 1.3rem;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  padding: 1.2rem 1.25rem;
+  border-radius: 10px;
+  background: var(--bg);
 }
 
 .library-empty-mark {

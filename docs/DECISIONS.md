@@ -14,17 +14,17 @@ The site is a static Astro project deployed by GitHub Actions to GitHub Pages (`
 
 Pull request #4 (`1c1eb0b`) restyled the site. Geist is self-hosted. The page background uses two soft radial gradients. Motion is a short rise and a small hover lift, and it stops under `prefers-reduced-motion`. The aim recorded in that work is a quiet, sharp personal site: clean, minimal, and handmade, rather than a generic generated layout.
 
-## 2026-12-04: Dawn palette, used flat
+## 2026-12-04: Paper and ink, after trying Dawn
 
-Michael brought a Dawn color study (dawn blue, dusty blue, lavender, soft rose, pale peach) and asked for a full palette redo in both themes. A first preview used the gradient everywhere: background glows, card bars, underlines. He said it looked too AI-made, mostly because of the gradients. The site now uses the colors flat. The orb is the only gradient. Lists are hairline rows instead of floating cards, and small labels use Geist Mono to echo the mono type in the color study. Light mode is morning and dark mode is pre-dawn. Lavender and peach fail as text on the light page, so they are only used for fills, underlines, and the footer band there. This replaces the 2026-11-26 soft gradients.
+Michael asked for a full palette redo. The first attempt used his Dawn color study (dawn blue, dusty blue, lavender, soft rose, pale peach). Used as gradients it looked too AI-made. Used flat it was closer, but after seeing it on his own machine he did not like the palette. He then shared a brand-system reference with four colors: white, cream `#F7F6F3`, warm ink `#37352F`, and blue `#0075DE`, with white panels on a cream page, mono uppercase labels, a radius scale, and a serif for editorial text. The site now follows that system. It takes the palette, proportions, and type roles only: no other brand's logo, name, or wordmark, and the header is still the orb and Michael's name. The reference's sans is Inter. The site keeps Geist, which is close and already self-hosted. Its serif role uses Source Serif 4, which is free. `#0075DE` is just under 4.5:1 on cream and the hover gray, so link text uses `#0066C2`. The bright blue stays for underlines and the tab mark.
 
-## 2026-12-04: Theme follows the visitor's local time
+## 2026-12-04: Theme follows the device again, not the clock
 
-Michael asked for the theme to follow the visitor's clock. A saved choice still wins. Otherwise night and dawn are dark, and morning, afternoon, and evening are light. This replaces following the device setting when nothing is saved, which now only applies without JavaScript. The hours are fixed because real sunrise needs a location, and asking for one would be a permission prompt on a personal site. The footer band shows the phase. Its color only changes within the active theme, so a saved dark choice at noon keeps the night band.
+The Dawn attempt also made the theme follow the visitor's local hour, with a footer band whose color changed through the day. Michael asked to remove it. The theme is back to a saved choice or the device setting, and the footer is a plain line with the name and the year.
 
-## 2026-12-04: Nine motions, all about light arriving
+## 2026-12-04: Motions kept from the Dawn preview
 
-Michael approved nine motions from a preview canvas: first light reveal, sunrise theme switch, orb rise, drawn underline, row tint fill, page content rise, library tab mark and panel rise, horizon band ease, and the moonset and sunrise theme button. The blurred, drifting background blobs from the first preview were dropped with the gradients. The sunrise switch uses a same-document view transition. The page change now gives the main content its own view transition name, so it can move while the header and footer stay still. Everything stops under `prefers-reduced-motion`.
+Michael approved the motions from a preview canvas and kept them when the palette changed: first light reveal, rising theme switch, orb rise, drawn underline, row tint fill, page content rise, library tab mark and panel rise, and the moonset and sunrise theme button. The ninth, a footer band that eased between colors through the day, went away with the time-of-day theme. The theme switch uses a same-document view transition. The page change gives the main content its own view transition name, so it can move while the header and footer stay still. Everything stops under `prefers-reduced-motion`.
 
 ## 2026-11-26: Header is the gradient orb and the name
 
@@ -34,7 +34,7 @@ The merged commit message for #4 records this sequence, all inside that one pull
 2. The portrait was removed so the header was the name alone.
 3. A small gradient orb was placed beside the name.
 
-The orb is `public/favicon.svg` (sand into blue-gray at the time, recolored to the Dawn palette on 2026-12-04). `src/components/SiteHeader.astro` shows that image and `site.name`. It does not show a large M, and it does not show a photo. The portrait stays on the homepage only (`src/pages/index.astro`, `src/assets/michael.jpg`). The mark is meant to be distinct from jackraines.blog, which had been a reference point for a monogram-style header.
+The orb is `public/favicon.svg` (sand into blue-gray at the time, recolored to white, cream, blue, and ink on 2026-12-04). `src/components/SiteHeader.astro` shows that image and `site.name`. It does not show a large M, and it does not show a photo. The portrait stays on the homepage only (`src/pages/index.astro`, `src/assets/michael.jpg`). The mark is meant to be distinct from jackraines.blog, which had been a reference point for a monogram-style header.
 
 ## 2026-11-26: Project cards, with a private variant
 

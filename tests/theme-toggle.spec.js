@@ -1,11 +1,5 @@
 import { expect, test } from '@playwright/test';
 
-// The theme follows the visitor's local hour, so every test pins the clock and time zone.
-test.use({ timezoneId: 'UTC' });
-
-const DAY = '2026-06-01T10:00:00Z';
-const NIGHT = '2026-06-01T22:00:00Z';
-
 async function iconState(page) {
   return page.locator('#theme-toggle').evaluate(async (button) => {
     // Let the moonset and sunrise finish before reading which icon is showing.
@@ -81,16 +75,16 @@ async function expectVisibleIcon(page) {
   expect(state.contrast, JSON.stringify(state)).toBeGreaterThan(4.5);
 }
 
-async function fresh(page, path, time) {
-  await page.clock.setFixedTime(new Date(time));
+async function fresh(page, path, scheme) {
+  await page.emulateMedia({ colorScheme: scheme });
   await page.goto(path);
   await page.evaluate(() => localStorage.removeItem('theme'));
   await page.reload();
 }
 
-test('toggle icon stays visible starting from a daytime theme', async ({ page }) => {
+test('toggle icon stays visible from a light preference', async ({ page }) => {
   for (const path of ['/blog/', '/projects/', '/library/', '/']) {
-    await fresh(page, path, DAY);
+    await fresh(page, path, 'light');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     await expectVisibleIcon(page);
     await page.getByRole('button', { name: /theme/ }).click();
@@ -102,9 +96,9 @@ test('toggle icon stays visible starting from a daytime theme', async ({ page })
   }
 });
 
-test('toggle icon stays visible starting from a night theme', async ({ page }) => {
+test('toggle icon stays visible from a dark preference', async ({ page }) => {
   for (const path of ['/blog/', '/projects/', '/library/', '/']) {
-    await fresh(page, path, NIGHT);
+    await fresh(page, path, 'dark');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await expectVisibleIcon(page);
     await page.getByRole('button', { name: /theme/ }).click();
@@ -124,48 +118,23 @@ test('blog shows an empty state when there are no posts', async ({ page }) => {
   await expect(page.locator('.post-list')).toHaveCount(0);
 });
 
-test('with no saved choice the theme and footer band follow the local hour', async ({ page }) => {
-  const cases = [
-    ['2026-06-01T03:00:00Z', 'night', 'dark', 'rgb(38, 62, 112)'],
-    ['2026-06-01T06:00:00Z', 'dawn', 'dark', 'rgb(228, 179, 193)'],
-    ['2026-06-01T09:00:00Z', 'morning', 'light', 'rgb(255, 213, 174)'],
-    ['2026-06-01T14:00:00Z', 'afternoon', 'light', 'rgb(162, 159, 197)'],
-    ['2026-06-01T18:30:00Z', 'evening', 'light', 'rgb(228, 179, 193)'],
-    ['2026-06-01T21:00:00Z', 'night', 'dark', 'rgb(38, 62, 112)'],
-  ];
-  for (const [time, sky, theme, band] of cases) {
-    await fresh(page, '/', time);
-    const html = page.locator('html');
-    await expect(html, time).toHaveAttribute('data-sky', sky);
-    await expect(html, time).toHaveAttribute('data-theme', theme);
-    await expect(page.locator('.site-footer'), time).toHaveCSS('background-color', band);
-    await expect(page.locator('meta[name="theme-color"]'), time).toHaveAttribute(
-      'content',
-      theme === 'dark' ? '#0d1322' : '#fbf6f1',
-    );
-  }
+test('with no saved choice the theme follows the device setting', async ({ page }) => {
+  await fresh(page, '/', 'light');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(247, 246, 243)');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f7f6f3');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(25, 25, 25)');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#191919');
 });
 
-test('a saved theme choice wins over the clock', async ({ page }) => {
-  await fresh(page, '/', DAY);
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+test('a saved theme choice wins over the device setting', async ({ page }) => {
+  await fresh(page, '/', 'light');
   await page.getByRole('button', { name: /theme/ }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  // Dark page in the afternoon keeps the dark band rather than a daytime color.
-  await expect(page.locator('.site-footer')).toHaveCSS('background-color', 'rgb(38, 62, 112)');
+  await page.emulateMedia({ colorScheme: 'light' });
   await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(page.locator('html')).toHaveAttribute('data-sky', 'morning');
-});
-
-test('an open page moves to the night theme when the hour turns', async ({ page }) => {
-  await page.clock.install({ time: new Date('2026-06-01T19:59:00Z') });
-  await page.goto('/');
-  await page.evaluate(() => localStorage.removeItem('theme'));
-  await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await page.clock.runFor(2 * 60 * 1000);
-  await expect(page.locator('html')).toHaveAttribute('data-sky', 'night');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
@@ -173,6 +142,6 @@ test('without JavaScript the device setting picks the theme', async ({ browser }
   const context = await browser.newContext({ javaScriptEnabled: false, colorScheme: 'dark' });
   const page = await context.newPage();
   await page.goto('/');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(13, 19, 34)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(25, 25, 25)');
   await context.close();
 });

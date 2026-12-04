@@ -76,8 +76,8 @@ const blogActive = pathname.startsWith('/blog');
 <script is:inline>
   (function () {
     var button = document.getElementById('theme-toggle');
-    var dawn = window.dawn;
-    if (!button || !dawn) return;
+    var site = window.siteTheme;
+    if (!button || !site) return;
 
     var root = document.documentElement;
     var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -97,13 +97,13 @@ const blogActive = pathname.startsWith('/blog');
       }
       button.setAttribute('aria-label', label(next));
       var update = function () {
-        dawn.apply(next);
+        site.apply(next);
       };
       if (!document.startViewTransition || motion.matches) {
         update();
         return;
       }
-      // Sunrise: the new theme rises from the bottom edge (see .theme-sunrise in global.css).
+      // The new theme rises from the bottom edge (see .theme-sunrise in global.css).
       root.classList.add('theme-sunrise');
       var transition = document.startViewTransition(update);
       transition.finished.then(
@@ -122,18 +122,13 @@ const blogActive = pathname.startsWith('/blog');
       setTheme(theme === 'dark' ? 'light' : 'dark', true);
     });
 
-    // Follow the visitor's clock while the page stays open. A saved choice always wins.
-    function tick() {
-      var phase = dawn.phase(new Date());
-      if (root.getAttribute('data-sky') !== phase) root.setAttribute('data-sky', phase);
-      if (dawn.stored()) return;
-      var wanted = dawn.phaseTheme(phase);
-      if (wanted !== theme) setTheme(wanted, false);
+    // With no saved choice, follow the device setting when it changes.
+    var media = window.matchMedia('(prefers-color-scheme: dark)');
+    if (media.addEventListener) {
+      media.addEventListener('change', function () {
+        if (site.stored()) return;
+        setTheme(site.system(), false);
+      });
     }
-
-    window.setInterval(tick, 60000);
-    document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'visible') tick();
-    });
   })();
 </script>

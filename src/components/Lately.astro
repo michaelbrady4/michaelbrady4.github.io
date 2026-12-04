@@ -59,7 +59,10 @@ if (video) {
 {
   items.length > 0 && (
     <section class="lately" aria-labelledby="lately-title">
-      <h2 id="lately-title" class="lately-title reveal">Lately</h2>
+      <div class="panel-head reveal">
+        <h2 id="lately-title" class="label">Lately</h2>
+        <a class="mono-link draw-link" href="/library/">Library</a>
+      </div>
       <ul class="lately-list">
         {items.map((item) => (
           <li data-reveal>
