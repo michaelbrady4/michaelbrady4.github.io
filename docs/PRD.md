@@ -21,7 +21,7 @@ The homepage bio is the public introduction. It is three short paragraphs in `sr
 **How it is fulfilled.**
 
 - Type: self-hosted Geist (`public/fonts/geist-latin-wght-normal.woff2`) for text and display, Geist Mono (`public/fonts/geist-mono-latin-wght-normal.woff2`) for small uppercase labels, dates, counts, and code, and Source Serif 4 (`public/fonts/source-serif-4-latin-wght-normal.woff2`) for page ledes and blog prose. Display headings are 700 weight at -0.04em. All three are applied in `src/styles/global.css`.
-- Palette: four colors. White `#FFFFFF` panels, cream `#F7F6F3` page, warm ink `#37352F` for text and the hero frame, and blue `#0075DE` for action (links use `#0066C2` so they pass 4.5:1 on every surface). Dark mode is the inverse: `#191919` page, `#202020` panels, `#EBEBEA` ink, `#529CCA` links. Inline code is red (`#C9372C`, `#FF7369` in dark). There are no gradients on the page. The orb gradient only appears in the favicon and social preview images.
+- Palette: four colors. White `#FFFFFF` panels, cream `#F7F6F3` page, warm ink `#37352F` for text and the hero frame, and blue `#0075DE` for action (links use `#0066C2` so they pass 4.5:1 on every surface). Dark mode is the inverse: `#191919` page, `#202020` panels, `#EBEBEA` ink, `#529CCA` links. Inline code is red (`#C9372C`, `#FF7369` in dark). There are no gradients on the page. The orb gradient only appears in the social preview images.
 - Layout: each homepage section and each page sits in a white panel with a hairline border and 12px corners. The homepage intro panel is framed in ink. A panel can open with a row of two mono labels. Lists inside panels are rows split by hairlines.
 - Radius scale: 4px blocks (covers, inline code), 6px buttons, 10 to 12px callouts and panels, full pills for tags (Private).
 - Motion, all off under `prefers-reduced-motion: reduce`:
@@ -52,11 +52,11 @@ The homepage bio is the public introduction. It is three short paragraphs in `sr
 
 ### Header mark
 
-**Requirement.** The header brand is the name alone, linking home. It is deliberately distinct from jackraines.blog: no large M monogram, and no photo avatar in the header. The orb was removed from the header on 2026-12-04.
+**Requirement.** The header brand is the name alone, linking home. It is deliberately distinct from jackraines.blog: no large M monogram, and no photo avatar in the header. The orb was removed from the header and from the favicon on 2026-12-04.
 
 **Status.** Shipped, 2026-11-26, pull request #4.
 
-**How it is fulfilled.** `src/components/SiteHeader.astro` shows `{site.name}`, which links home. `public/favicon.svg` is still the orb, a radial gradient from a white highlight through cream `#F7F6F3` and blue `#0075DE` to warm ink `#37352F` at the rim, used as the browser tab icon and on the social preview images. The portrait is only on the homepage (`src/assets/michael.jpg` in `src/pages/index.astro`). The sequence inside #4 (monogram, then photo crop, then name only, then orb) and the later removal of the orb are recorded in [DECISIONS.md](DECISIONS.md).
+**How it is fulfilled.** `src/components/SiteHeader.astro` shows `{site.name}`, which links home. `public/favicon.svg` is a rounded 32x32 tile in warm ink `#37352F` with "MB" in white Geist SemiBold, drawn as paths so it does not depend on an installed font. The orb, a radial gradient from a white highlight through cream `#F7F6F3` and blue `#0075DE` to warm ink `#37352F` at the rim, is now only on the social preview images (`src/lib/og.ts`). The portrait is only on the homepage (`src/assets/michael.jpg` in `src/pages/index.astro`). The sequence inside #4 (monogram, then photo crop, then name only, then orb) and the later removal of the orb from the header and the favicon are recorded in [DECISIONS.md](DECISIONS.md).
 
 ### Projects
 
@@ -178,7 +178,8 @@ Other ideas belong in this section only after Michael asks for them. Do not trea
 
 ### 2026-12-04
 
-- Header orb removed. The header brand is now the name alone. The orb-rise motion went with it. The favicon and social preview images keep the orb.
+- Favicon orb removed. The browser tab icon is now a small "MB" tile in warm ink with white Geist letters. The social preview images keep the orb.
+- Header orb removed. The header brand is now the name alone. The orb-rise motion went with it. The favicon and social preview images kept the orb at first.
 - Valentine 2026 project description now says "my fiancée" instead of a first name. Michael asked for the change.
 - Restyle to paper and ink, from a brand-system reference Michael shared. White panels on a cream page, warm ink, one blue for action, an ink-framed intro, mono label rows, pill tags, and Source Serif 4 for ledes and blog prose. Geist Mono added for labels. Eight new motions replace the rise, lift, and crossfade. Orb favicon and social preview images recolored. A Dawn palette and a theme that followed the visitor's local time were built first on the same branch and dropped before merge.
 - Bio: dropped "and I still like knowing how things work under the hood" from the first paragraph and removed the paragraph about why some software clicks. Added a closing paragraph inviting people in the DC area interested in AI, tech, startups, health, or fitness to reach out. Michael asked for the change.
