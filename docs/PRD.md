@@ -8,7 +8,7 @@ This is Michael Brady's personal site: [https://michaelbrady4.github.io](https:/
 
 Michael is an AI product manager at C3 AI (`src/site.ts`). The site is a personal brand for a move into consumer AI, aimed at people in San Francisco and New York. It should show the work, the taste, and the writing, in his voice.
 
-The homepage bio is the public introduction. It is three short paragraphs in `src/site.ts`: the C3 AI role and agentic products with a data science and engineering background, an interest in why some software clicks with people, and degrees from the University of Colorado Boulder and Hood College. The first paragraph is also the default meta description.
+The homepage bio is the public introduction. It is three short paragraphs in `src/site.ts`: the C3 AI role and agentic products with a data science and engineering background, degrees from the University of Colorado Boulder and Hood College, and an invitation to people in the DC area interested in AI, tech, startups, health, or fitness to reach out for a chat. The first paragraph is also the default meta description.
 
 ## Requirements
 
@@ -180,6 +180,7 @@ Other ideas belong in this section only after Michael asks for them. Do not trea
 ### 2026-12-04
 
 - Restyle to paper and ink, from a brand-system reference Michael shared. White panels on a cream page, warm ink, one blue for action, an ink-framed intro, mono label rows, pill tags, and Source Serif 4 for ledes and blog prose. Geist Mono added for labels. Eight new motions replace the rise, lift, and crossfade. Orb favicon and social preview images recolored. A Dawn palette and a theme that followed the visitor's local time were built first on the same branch and dropped before merge.
+- Bio: dropped "and I still like knowing how things work under the hood" from the first paragraph and removed the paragraph about why some software clicks. Added a closing paragraph inviting people in the DC area interested in AI, tech, startups, health, or fitness to reach out. Michael asked for the change.
 
 ### 2026-11-27
 

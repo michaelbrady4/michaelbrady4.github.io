@@ -97,3 +97,7 @@ Astro 7 starts `astro preview` in the background when it detects a coding agent.
 ## 2026-11-26: Reading is the default library tab
 
 After From X was removed, `/library/` opens on Reading (`data-tab="reading"` in `src/pages/library/index.astro`). Watching and YouTube stay one hash away (`#watching`, `#youtube`). Superseded on 2026-11-27: the tabs are now Books, Movies, and YouTube, and Books is the default.
+
+## 2026-12-04: Bio ends with an invitation to chat
+
+Michael asked to cut the line about liking how things work under the hood and the paragraph about why some software clicks, and to close the bio with a call to reach out if you are in the DC area and interested in AI, tech, startups, health, or fitness. The bio stays three paragraphs: role, education, invitation. This replaces the software focus from the 2026-11-27 "Shorter bio" entry.
