@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { largerCover, parseGoodreadsRss, parseGoodreadsWidget } from './goodreads.mjs';
-import { parseLetterboxdRss, sortFilms } from './letterboxd.mjs';
+import { mergeFilms, parseLetterboxdRss, sortFilms } from './letterboxd.mjs';
 import { filmKey, parseCsv, parseLetterboxdExport } from './letterboxd-export.mjs';
 
 const widget = String.raw`  var widget_code = '  <div class=\"gr_custom_each_container_read\">\n          <div class=\"gr_custom_book_container_read\">\n            <a title=\"Example\" href=\"https://www.goodreads.com/review/show/123?utm_source=custom_widget\"><img alt=\"Example\" src=\"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1l/1._SX98_.jpg\" /><\/a>\n          <\/div>\n          <div class=\"gr_custom_rating_read\">\n            <span><img src=\"https://s.gr-assets.com/images/layout/gr_flat_red_star_active.png\" /><img src=\"https://s.gr-assets.com/images/layout/gr_flat_red_star_active.png\" /><img src=\"https://s.gr-assets.com/images/layout/gr_flat_red_star_inactive.png\" /><\/span>\n          <\/div>\n          <div class=\"gr_custom_title_read\">\n            <a href=\"https://www.goodreads.com/review/show/123?utm_source=custom_widget&amp;utm_medium=api\">Example Book<\/a>\n          <\/div>\n          <div class=\"gr_custom_author_read\">\n            by <a href=\"https://www.goodreads.com/author/show/1.Ada\">Ada Lovelace<\/a>\n          <\/div>\n          <div class=\"gr_custom_review_read\">\n            ★★ A short note.\n          <\/div>\n      <\/div>\n'
@@ -105,6 +105,27 @@ test('sorts films by watched date, newest first, and uses pubDate when watched d
   assert.deepEqual(
     tied.map((film) => film.title),
     ['Evening', 'Morning'],
+  );
+});
+
+test('keeps diary films that have left the RSS and updates ones still in it', () => {
+  const previous = [
+    { id: 'a', title: 'Old', watchedDate: '2025-01-01', rating: 3 },
+    { id: 'b', title: 'Edited', watchedDate: '2026-01-01', rating: 2 },
+  ];
+  const fresh = [
+    { id: 'b', title: 'Edited', watchedDate: '2026-01-01', rating: 4 },
+    { id: 'c', title: 'New', watchedDate: '2026-02-01' },
+  ];
+  const films = mergeFilms(fresh, previous);
+  assert.deepEqual(
+    films.map((film) => film.id),
+    ['c', 'b', 'a'],
+  );
+  assert.equal(films[1].rating, 4);
+  assert.deepEqual(
+    mergeFilms(fresh).map((film) => film.id),
+    ['c', 'b'],
   );
 });
 

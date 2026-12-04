@@ -42,7 +42,7 @@ async function readPrevious(name) {
 async function syncFeeds() {
   const [reading, watching] = await Promise.all([
     readPrevious('reading.json').then(fetchGoodreads),
-    fetchLetterboxd(),
+    readPrevious('watching.json').then(fetchLetterboxd),
   ]);
   const readingWrote = await writeIfChanged(resolve(dataDir, 'reading.json'), reading);
   const watchingWrote = await writeIfChanged(resolve(dataDir, 'watching.json'), watching);
