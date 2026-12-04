@@ -101,5 +101,182 @@
       "reviewUrl": "https://www.goodreads.com/review/show/4454368464"
     }
   ],
-  "fetchedAt": "2026-12-02T04:29:52.122Z"
+  "wantToRead": [
+    {
+      "id": "8890317787",
+      "title": "Red Rising",
+      "author": "Pierce Brown",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1492457407l/34873380._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/8890317787"
+    },
+    {
+      "id": "8310662928",
+      "title": "Unhinged Habits: A Counterintuitive Guide for Humans to Have More by Doing Less",
+      "author": "Jonathan Goodman",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1757625840l/229098150._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/8310662928"
+    },
+    {
+      "id": "7432692514",
+      "title": "The Technological Republic: Hard Power, Soft Belief, and the Future of the West",
+      "author": "Alexander C. Karp",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1721682200l/213618136._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/7432692514"
+    },
+    {
+      "id": "7083278918",
+      "title": "Steve Jobs",
+      "author": "Walter Isaacson",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1511288482l/11084145._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/7083278918"
+    },
+    {
+      "id": "7083277276",
+      "title": "Dracula",
+      "author": "Bram Stoker",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1387151694l/17245._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/7083277276"
+    },
+    {
+      "id": "5280882575",
+      "title": "Cracking the PM Interview: How to Land a Product Manager Job in Technology",
+      "author": "Gayle Laakmann McDowell",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1631289726l/19243347._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/5280882575"
+    },
+    {
+      "id": "4471924975",
+      "title": "The Ride of a Lifetime: Lessons Learned from 15 Years as CEO of the Walt Disney Company",
+      "author": "Robert Iger",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1556036622l/44525305._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/4471924975"
+    },
+    {
+      "id": "4471919497",
+      "title": "Nemesis",
+      "author": "Isaac Asimov",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1336582027l/302625._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/4471919497"
+    },
+    {
+      "id": "4471917233",
+      "title": "Prometheus Rising",
+      "author": "Robert Anton Wilson",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1327901815l/28597._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/4471917233"
+    },
+    {
+      "id": "4471911658",
+      "title": "Zero to One: Notes on Startups, or How to Build the Future",
+      "author": "Peter Thiel",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1630663027l/18050143._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/4471911658"
+    },
+    {
+      "id": "4471911124",
+      "title": "The Foundation Trilogy",
+      "author": "Isaac Asimov",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1316412178l/46654._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/4471911124"
+    },
+    {
+      "id": "4471909735",
+      "title": "Superintelligence: Paths, Dangers, Strategies",
+      "author": "Nick Bostrom",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1400884046l/20527133._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/4471909735"
+    },
+    {
+      "id": "4471906438",
+      "title": "The Winds of Winter",
+      "author": "George R.R. Martin",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1465341854l/12111823._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/4471906438"
+    },
+    {
+      "id": "4471906104",
+      "title": "A Dance with Dragons",
+      "author": "George R.R. Martin",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1753059444l/10664113._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/4471906104"
+    },
+    {
+      "id": "4471905892",
+      "title": "A Feast for Crows",
+      "author": "George R.R. Martin",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1661026821l/13497._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/4471905892"
+    },
+    {
+      "id": "4471905580",
+      "title": "A Storm of Swords",
+      "author": "George R.R. Martin",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1571318786l/62291._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/4471905580"
+    },
+    {
+      "id": "4471905362",
+      "title": "A Clash of Kings",
+      "author": "George R.R. Martin",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1567840212l/10572._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/4471905362"
+    },
+    {
+      "id": "4471903430",
+      "title": "The 48 Laws of Power",
+      "author": "Robert Greene",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1694722764l/1303._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/4471903430"
+    },
+    {
+      "id": "4471902578",
+      "title": "A Promised Land",
+      "author": "Barack Obama",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1600357110l/55361205._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/4471902578"
+    },
+    {
+      "id": "4471902092",
+      "title": "Competing in the Age of AI: Strategy and Leadership When Algorithms and Networks Run the World",
+      "author": "Marco Iansiti",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1691184873l/43907405._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/4471902092"
+    },
+    {
+      "id": "4471901348",
+      "title": "Where Wizards Stay Up Late: The Origins of the Internet",
+      "author": "Katie Hafner",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1405259838l/281818._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/4471901348"
+    },
+    {
+      "id": "4357146090",
+      "title": "Chapterhouse: Dune",
+      "author": "Frank Herbert",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1564029233l/44439416._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/4357146090"
+    },
+    {
+      "id": "4357146066",
+      "title": "Heretics of Dune",
+      "author": "Frank Herbert",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1564027750l/44492287._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/4357146066"
+    },
+    {
+      "id": "4357145984",
+      "title": "God Emperor of Dune",
+      "author": "Frank Herbert",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1564025916l/44439415._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/4357145984"
+    },
+    {
+      "id": "4357145957",
+      "title": "Children of Dune",
+      "author": "Frank Herbert",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1564783201l/44492286._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/4357145957"
+    }
+  ],
+  "fetchedAt": "2026-12-04T02:48:06.172Z"
 }

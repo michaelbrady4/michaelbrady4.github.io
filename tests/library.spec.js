@@ -1,5 +1,6 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { filmKey, parseLetterboxdExport } from '../scripts/library/letterboxd-export.mjs';
 
 function readJson(name) {
   return JSON.parse(readFileSync(new URL(`../src/data/library/${name}`, import.meta.url), 'utf8'));
@@ -170,4 +171,59 @@ test('old #reading and #watching links open the renamed tabs', async ({ page }) 
   await page.goto('/library/#reading');
   await expect(page.getByRole('tab', { name: /^Books/ })).toHaveAttribute('aria-selected', 'true');
   await expect(page).toHaveURL(/#books$/);
+});
+
+test('want to read is collapsed under Read and opens to show the shelf', async ({ page }) => {
+  const wantToRead = reading.wantToRead ?? [];
+  test.skip(wantToRead.length === 0, 'No Want to Read books in reading.json');
+  await page.goto('/library/');
+  const more = page.locator('#panel-books details.library-more');
+  await expect(more).toHaveCount(1);
+  await expect(more).not.toHaveAttribute('open', '');
+  const summary = more.locator('summary');
+  await expect(summary).toContainText('Want to read');
+  await expect(summary).toContainText(String(wantToRead.length));
+  const tiles = more.locator('.library-tile');
+  await expect(tiles.first()).toBeHidden();
+
+  await summary.click();
+  await expect(more).toHaveAttribute('open', '');
+  await expect(tiles).toHaveCount(wantToRead.length);
+  const first = wantToRead[0];
+  const tile = tiles.first();
+  await expect(tile).toBeVisible();
+  await expect(tile).toHaveAttribute('href', first.reviewUrl);
+  await expect(tile.locator('.library-tile-title')).toHaveText(first.title);
+
+  // The Books tab count is the books on the read and currently-reading shelves.
+  await expect(page.getByRole('tab', { name: /^Books/ }).locator('.library-count')).toHaveText(
+    String(reading.currentlyReading.length + reading.read.length),
+  );
+});
+
+test('movies add every film from the Letterboxd export, collapsed under the diary', async ({ page }) => {
+  const exportFile = (name) => {
+    const url = new URL(`../src/data/library/letterboxd/${name}`, import.meta.url);
+    return existsSync(url) ? readFileSync(url, 'utf8') : '';
+  };
+  const recent = new Set(watching.films.map((film) => filmKey(film.title, film.year)));
+  const also = parseLetterboxdExport({ watched: exportFile('watched.csv'), ratings: exportFile('ratings.csv') }).filter(
+    (film) => !recent.has(filmKey(film.title, film.year)),
+  );
+  await page.goto('/library/#movies');
+  await expect(page.getByRole('tab', { name: /^Movies/ }).locator('.library-count')).toHaveText(
+    String(watching.films.length + also.length),
+  );
+  const more = page.locator('#panel-movies details.library-more');
+  if (also.length === 0) {
+    await expect(more).toHaveCount(0);
+    return;
+  }
+  await expect(more).not.toHaveAttribute('open', '');
+  await expect(more.locator('summary')).toContainText('Also watched');
+  await more.locator('summary').click();
+  const rows = more.locator('.library-compact-row');
+  await expect(rows).toHaveCount(also.length);
+  expect(await rows.locator('.library-compact-title').allTextContents()).toEqual(also.map((film) => film.title));
+  await expect(rows.first()).toHaveAttribute('href', also[0].url);
 });

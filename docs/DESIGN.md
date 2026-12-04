@@ -103,6 +103,9 @@ Reuse these before writing new CSS. Each lives in `global.css`, and most have an
 | Stars | `StarRating.astro` | Masked stars in `--star`. Supports half stars. Always has an `aria-label`. |
 | Empty state | `.empty`, `.library-empty` | A soft `--bg` block with plain words and a link. Never a fake row. |
 | Tabs | `.library-tabs`, `.library-tab` | Equal tabs on a hairline with a sliding `--mark` bar. Full keyboard support. |
+| Collapsed section | `details.library-more` | A native `details` on a hairline, closed by default. The summary is a mono label, a `.library-count`, and a chevron. Use it for a shelf that will grow. |
+| Cover grid | `.library-grid` with `.library-tile` | Auto-fill grid of covers with the title and author below. Want to Read uses it. |
+| Compact list | `.library-compact` with `.library-compact-row` | Hairline rows of title, year, and stars, with no image. For long lists with no posters, such as Also watched. |
 | Prose | `.prose` | Serif body for blog posts, with styled headings, lists, quotes, and code. |
 | Icons | Inline SVG, stroke `currentColor` | Sized in rem (0.85rem to 1.15rem), `--muted` at rest, `--ink` on hover. No icon fonts, no icon sets from another brand. |
 
@@ -112,7 +115,7 @@ If you need something new, build it from these parts: hairline rows, mono labels
 
 - **The header is the name alone** in Geist 600. No orb, no large M monogram, no photo.
 - **The favicon** (`public/favicon.svg`) is a 32x32 tile in warm ink `#37352f` with a 7px radius and "MB" in white Geist SemiBold, drawn as a path.
-- **The orb is retired.** Do not use it anywhere new. Social preview images (`src/lib/og.ts`) still draw it on main today. A pending library change replaces it there with the MB tile.
+- **The orb is retired.** Do not use it anywhere new. Social preview images (`src/lib/og.ts`) draw the MB tile from `public/favicon.svg` next to the name.
 - **The portrait** appears only in the homepage intro.
 - No other brand's logo, name, or wordmark anywhere on the site.
 

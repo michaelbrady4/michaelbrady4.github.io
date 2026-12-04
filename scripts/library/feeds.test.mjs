@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { largerCover, parseGoodreadsRss, parseGoodreadsWidget } from './goodreads.mjs';
-import { parseLetterboxdRss, sortFilms } from './letterboxd.mjs';
+import { mergeFilms, parseLetterboxdRss, sortFilms } from './letterboxd.mjs';
+import { filmKey, parseCsv, parseLetterboxdExport } from './letterboxd-export.mjs';
 
 const widget = String.raw`  var widget_code = '  <div class=\"gr_custom_each_container_read\">\n          <div class=\"gr_custom_book_container_read\">\n            <a title=\"Example\" href=\"https://www.goodreads.com/review/show/123?utm_source=custom_widget\"><img alt=\"Example\" src=\"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1l/1._SX98_.jpg\" /><\/a>\n          <\/div>\n          <div class=\"gr_custom_rating_read\">\n            <span><img src=\"https://s.gr-assets.com/images/layout/gr_flat_red_star_active.png\" /><img src=\"https://s.gr-assets.com/images/layout/gr_flat_red_star_active.png\" /><img src=\"https://s.gr-assets.com/images/layout/gr_flat_red_star_inactive.png\" /><\/span>\n          <\/div>\n          <div class=\"gr_custom_title_read\">\n            <a href=\"https://www.goodreads.com/review/show/123?utm_source=custom_widget&amp;utm_medium=api\">Example Book<\/a>\n          <\/div>\n          <div class=\"gr_custom_author_read\">\n            by <a href=\"https://www.goodreads.com/author/show/1.Ada\">Ada Lovelace<\/a>\n          <\/div>\n          <div class=\"gr_custom_review_read\">\n            ★★ A short note.\n          <\/div>\n      <\/div>\n'
   var widget_div = document.getElementById('gr_custom_widget_read')
@@ -105,4 +106,61 @@ test('sorts films by watched date, newest first, and uses pubDate when watched d
     tied.map((film) => film.title),
     ['Evening', 'Morning'],
   );
+});
+
+test('keeps diary films that have left the RSS and updates ones still in it', () => {
+  const previous = [
+    { id: 'a', title: 'Old', watchedDate: '2025-01-01', rating: 3 },
+    { id: 'b', title: 'Edited', watchedDate: '2026-01-01', rating: 2 },
+  ];
+  const fresh = [
+    { id: 'b', title: 'Edited', watchedDate: '2026-01-01', rating: 4 },
+    { id: 'c', title: 'New', watchedDate: '2026-02-01' },
+  ];
+  const films = mergeFilms(fresh, previous);
+  assert.deepEqual(
+    films.map((film) => film.id),
+    ['c', 'b', 'a'],
+  );
+  assert.equal(films[1].rating, 4);
+  assert.deepEqual(
+    mergeFilms(fresh).map((film) => film.id),
+    ['c', 'b'],
+  );
+});
+
+test('parses quoted CSV fields', () => {
+  assert.deepEqual(parseCsv('\uFEFFa,b\r\n"x, y","say ""hi"""\n\n'), [
+    ['a', 'b'],
+    ['x, y', 'say "hi"'],
+  ]);
+});
+
+test('reads every watched film from the Letterboxd export, with ratings', () => {
+  const watched = [
+    'Date,Name,Year,Letterboxd URI',
+    '2024-01-02,"Glass Onion: A Knives Out Mystery",2022,https://boxd.it/aaaa',
+    '2026-03-20,F1,2025,https://boxd.it/bbbb',
+    '2024-01-02,Dune,2021,https://boxd.it/cccc',
+    '2024-01-02,Dune,2021,https://boxd.it/cccc',
+    '2024-01-03,Off Site,2020,https://evil.example/x',
+    '2024-01-04,No Year,,https://boxd.it/dddd',
+  ].join('\n');
+  const ratings = [
+    'Date,Name,Year,Letterboxd URI,Rating',
+    '2026-03-20,F1,2025,https://boxd.it/bbbb,3.5',
+    '2024-01-02,Dune,2021,https://boxd.it/other,4',
+    '2024-01-02,Bad,2021,https://boxd.it/eeee,9',
+  ].join('\n');
+  const films = parseLetterboxdExport({ watched, ratings });
+  assert.deepEqual(
+    films.map((film) => film.title),
+    ['F1', 'No Year', 'Dune', 'Glass Onion: A Knives Out Mystery'],
+  );
+  assert.deepEqual(films[0], { title: 'F1', year: 2025, rating: 3.5, url: 'https://boxd.it/bbbb', added: '2026-03-20' });
+  assert.equal(films[1].year, undefined);
+  assert.equal(films[2].rating, 4);
+  assert.equal(films[3].rating, undefined);
+  assert.equal(filmKey(' F1 ', 2025), 'f1|2025');
+  assert.deepEqual(parseLetterboxdExport(), []);
 });

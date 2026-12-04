@@ -22,9 +22,25 @@ Michael asked for a full palette redo. The first attempt used his Dawn color stu
 
 Michael liked the paper-and-ink palette, the type, and the motion, and asked for docs that keep future changes in sync across the whole site. `docs/DESIGN.md` records the tokens with their light and dark values, the three type roles, layout and radius rules, the shared components, every motion with its easing and timing, accessibility rules, copy rules, a recipe for a new page, and a checklist for any visual change. AGENTS.md points to it. `src/styles/global.css` stays the source of truth, and DESIGN.md is fixed in the same pull request when they disagree.
 
+## 2026-12-04: Letterboxd export is a one-time backfill, the diary keeps the shelf current
+
+Michael did not want to download CSVs to keep Movies up to date. The nightly job now keeps every diary entry it has seen (`mergeFilms` in `scripts/library/letterboxd.mjs`) instead of replacing the shelf with the latest feed, so diary films no longer fall off. His export of 4 Dec 2026 (`watched.csv`, `ratings.csv`, 122 films) was committed once to cover the films watched before the diary. The rest of the export, including the profile, comments, likes, and watchlist files, was not kept. New films need a diary entry to reach the site without another export. A diary entry deleted on Letterboxd stays until it is removed from `watching.json` by hand.
+
+## 2026-12-04: Full film list comes from the Letterboxd export
+
+Michael asked why the Movies tab did not show every film he had watched. The Letterboxd RSS feed only has diary entries: it returned 8 films, while his profile lists 122. The full list is on `letterboxd.com/michaelb4/films/`, and a scraper for it was built and tried first, but Letterboxd answered with a Cloudflare 403 from the sandbox after a few requests and from GitHub Actions on the first request. A scraper that fails every night is not worth keeping, so it was dropped before merge. The library reads Letterboxd's own data export instead, which Michael adds by hand to `src/data/library/letterboxd/`. It is free and complete, but it has no posters, so those films show as a compact list of title, year, and rating. The list is collapsed under the diary so the tab stays short.
+
+## 2026-12-04: Want to Read shelf, collapsed
+
+Michael asked to show his Goodreads Want to Read shelf under Read, collapsed because it will grow. The sync reads the `to-read` shelf through the same widget fallback as the other shelves. The section is a native `details` element, closed by default, with the count in the summary and a grid of covers inside. It does not count toward the Books tab number, which stays books read or in progress.
+
+## 2026-12-04: Social preview images drop the orb
+
+Michael asked to remove the orb from the preview images too. `src/lib/og.ts` now draws the favicon's MB tile next to the name and has no gradient. The tile is read from `public/favicon.svg` at build time, so the two cannot drift.
+
 ## 2026-12-04: Favicon is an MB tile
 
-Michael asked to remove the orb from the favicon too. `public/favicon.svg` is now a 32x32 tile in warm ink `#37352F` with a 7px corner radius and "MB" in white. The letters are Geist SemiBold outlines converted to one SVG path, so the icon looks the same whether or not the visitor has Geist installed. One fixed tile works on light and dark browser chrome, so there is no dark variant. It is two small initials in the tab, not a large M monogram in the header, so the header rule still holds. The orb now appears only on the social preview images drawn by `src/lib/og.ts`.
+Michael asked to remove the orb from the favicon too. `public/favicon.svg` is now a 32x32 tile in warm ink `#37352F` with a 7px corner radius and "MB" in white. The letters are Geist SemiBold outlines converted to one SVG path, so the icon looks the same whether or not the visitor has Geist installed. One fixed tile works on light and dark browser chrome, so there is no dark variant. It is two small initials in the tab, not a large M monogram in the header, so the header rule still holds. The orb stayed on the social preview images until the next change.
 
 ## 2026-12-04: Header is the name alone
 

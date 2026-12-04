@@ -87,7 +87,19 @@ export function parseLetterboxdRss(xml) {
   return sortFilms(films).map(({ publishedAt, ...film }) => film);
 }
 
-export async function fetchLetterboxd() {
+/**
+ * The RSS only holds the most recent diary entries. Keep every entry seen before,
+ * so older films do not drop off the shelf. A fresh entry replaces the stored one
+ * with the same id, which picks up edits to the rating or review.
+ */
+export function mergeFilms(fresh, previous = []) {
+  const byId = new Map();
+  for (const film of previous ?? []) if (film?.id) byId.set(film.id, film);
+  for (const film of fresh) byId.set(film.id, film);
+  return sortFilms([...byId.values()]);
+}
+
+export async function fetchLetterboxd(previous = null) {
   const identity = await resolveLetterboxd();
   const response = await fetch(identity.feedUrl, {
     headers: {
@@ -104,9 +116,10 @@ export async function fetchLetterboxd() {
   if (films.length === 0) {
     throw new Error('Letterboxd RSS returned no films. Refusing to wipe the shelf.');
   }
+  const kept = previous?.username === identity.username ? previous.films : [];
   return {
     username: identity.username,
     profileUrl: identity.profileUrl,
-    films,
+    films: mergeFilms(films, kept),
   };
 }
