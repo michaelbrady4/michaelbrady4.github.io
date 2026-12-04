@@ -8,9 +8,9 @@ export const site = {
   role: 'AI Product Manager at C3 AI',
   email: 'mb.bradymike@gmail.com',
   bio: [
-    'I’m a product manager at C3 AI, where I work on agentic AI products. Before product, I spent my time in data science and software engineering, and I still like knowing how things work under the hood.',
-    'I’m always trying new software, and I pay attention to why some of it just clicks. Most of the time it comes down to a few small decisions that make it feel right to use.',
+    'I’m a product manager at C3 AI, where I work on agentic AI products. Before product, I spent my time in data science and software engineering.',
     'I have a master’s in Computer Science from CU Boulder, and bachelor’s degrees in Computer Science and Business Administration from Hood College.',
+    'If you’re in the DC area and interested in AI, tech, startups, health, or fitness, reach out. I’m always up for a chat.',
   ],
   links: {
     x: 'https://x.com/brady__michael',
