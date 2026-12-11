@@ -8,17 +8,19 @@
       "year": 2024,
       "rating": 3,
       "url": "https://letterboxd.com/film/gladiator-ii/",
-      "loggedAt": "2026-12-11T16:27:46.445Z"
+      "loggedAt": "2026-12-11T16:27:46.445Z",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/4/8/6/9/7/8/486978-gladiator-ii-0-600-0-900-crop.jpg?v=0fb2edf525"
     },
     {
-      "id": "letterboxd-activity-gladiator-2000",
+      "id": "letterboxd-review-1624835285",
       "title": "Gladiator",
       "year": 2000,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/9/5/2/51952-gladiator-2000-0-600-0-900-crop.jpg?v=0071a74571",
       "rating": 4.5,
       "review": "Don’t know why it took me so long to see this classic",
       "url": "https://letterboxd.com/michaelb4/film/gladiator-2000/",
       "watchedDate": "2026-12-10",
-      "loggedAt": "2026-12-11T02:36:13.053Z"
+      "loggedAt": "2026-12-11T02:36:13.000Z"
     },
     {
       "id": "letterboxd-activity-kingsman-the-secret-service",
@@ -26,7 +28,8 @@
       "year": 2014,
       "rating": 2.5,
       "url": "https://letterboxd.com/film/kingsman-the-secret-service/",
-      "loggedAt": "2026-12-10T19:42:14.407Z"
+      "loggedAt": "2026-12-10T19:42:14.407Z",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/8/2/0/0/148200-kingsman-the-secret-service-0-600-0-900-crop.jpg?v=cd49b739cf"
     },
     {
       "id": "letterboxd-activity-the-hunger-games-mockingjay-part-2",
@@ -34,7 +37,8 @@
       "year": 2015,
       "rating": 1,
       "url": "https://letterboxd.com/film/the-hunger-games-mockingjay-part-2/",
-      "loggedAt": "2026-12-10T19:21:51.378Z"
+      "loggedAt": "2026-12-10T19:21:51.378Z",
+      "poster": "https://a.ltrbxd.com/resized/sm/upload/tq/6c/uw/7r/nN4cEJMHJHbJBsp3vvvhtNWLGqg-0-600-0-900-crop.jpg?v=2b65a152e1"
     },
     {
       "id": "letterboxd-activity-the-hunger-games-mockingjay-part-1",
@@ -42,7 +46,8 @@
       "year": 2014,
       "rating": 1,
       "url": "https://letterboxd.com/film/the-hunger-games-mockingjay-part-1/",
-      "loggedAt": "2026-12-10T19:21:43.592Z"
+      "loggedAt": "2026-12-10T19:21:43.592Z",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/1/9/9/1/101991-the-hunger-games-mockingjay-part-1-0-600-0-900-crop.jpg?v=2909b52c8c"
     },
     {
       "id": "letterboxd-activity-the-hunger-games-catching-fire",
@@ -50,7 +55,8 @@
       "year": 2013,
       "rating": 3,
       "url": "https://letterboxd.com/film/the-hunger-games-catching-fire/",
-      "loggedAt": "2026-12-10T19:21:32.346Z"
+      "loggedAt": "2026-12-10T19:21:32.346Z",
+      "poster": "https://a.ltrbxd.com/resized/sm/upload/0a/6m/bl/rt/esWEsDI83IYqUBGSN69hb4A1Vfu-0-600-0-900-crop.jpg?v=a9ecd05d8f"
     },
     {
       "id": "letterboxd-activity-the-hunger-games",
@@ -58,7 +64,8 @@
       "year": 2012,
       "rating": 3,
       "url": "https://letterboxd.com/film/the-hunger-games/",
-      "loggedAt": "2026-12-10T19:21:17.161Z"
+      "loggedAt": "2026-12-10T19:21:17.161Z",
+      "poster": "https://a.ltrbxd.com/resized/sm/upload/x3/tw/wu/z4/vAkjFEm76Lu5hSevquxPgQ91OtI-0-600-0-900-crop.jpg?v=f4bfaf16df"
     },
     {
       "id": "letterboxd-review-1613900854",
@@ -68,7 +75,8 @@
       "rating": 4.5,
       "review": "Ending was very sad but felt like it was the right thing to do",
       "url": "https://letterboxd.com/michaelb4/film/club-kid/",
-      "watchedDate": "2026-12-02"
+      "watchedDate": "2026-12-02",
+      "loggedAt": "2026-12-03T16:27:58.000Z"
     },
     {
       "id": "letterboxd-review-1599210214",
@@ -78,7 +86,8 @@
       "rating": 5,
       "review": "Best documentary I’ve seen",
       "url": "https://letterboxd.com/michaelb4/film/you-can-see-everything/",
-      "watchedDate": "2026-11-22"
+      "watchedDate": "2026-11-22",
+      "loggedAt": "2026-11-23T04:35:58.000Z"
     },
     {
       "id": "letterboxd-review-1599211291",
@@ -88,7 +97,8 @@
       "rating": 1.5,
       "review": "Didn’t enjoy it and really didn’t like the ending",
       "url": "https://letterboxd.com/michaelb4/film/primetime-2026/",
-      "watchedDate": "2026-10-22"
+      "watchedDate": "2026-10-22",
+      "loggedAt": "2026-11-23T04:37:01.000Z"
     },
     {
       "id": "letterboxd-review-1624355842",
@@ -98,7 +108,8 @@
       "rating": 4.5,
       "review": "Best sci fi movie I’ve seen in a long time",
       "url": "https://letterboxd.com/michaelb4/film/project-hail-mary/",
-      "watchedDate": "2026-08-28"
+      "watchedDate": "2026-08-28",
+      "loggedAt": "2026-12-10T19:41:27.000Z"
     },
     {
       "id": "letterboxd-watch-1286630551",
@@ -107,7 +118,8 @@
       "poster": "https://a.ltrbxd.com/resized/film-poster/9/1/9/5/2/91952-jobs-0-600-0-900-crop.jpg?v=602b5e438d",
       "rating": 3,
       "url": "https://letterboxd.com/michaelb4/film/jobs/",
-      "watchedDate": "2026-04-19"
+      "watchedDate": "2026-04-19",
+      "loggedAt": "2026-04-19T21:29:19.000Z"
     },
     {
       "id": "letterboxd-review-1252678996",
@@ -117,7 +129,8 @@
       "rating": 3,
       "review": "Everything I look for in a biopic",
       "url": "https://letterboxd.com/michaelb4/film/blackberry-2023/",
-      "watchedDate": "2026-03-24"
+      "watchedDate": "2026-03-24",
+      "loggedAt": "2026-03-25T05:04:12.000Z"
     },
     {
       "id": "letterboxd-review-1247209190",
@@ -127,7 +140,8 @@
       "rating": 2.5,
       "review": "Felt like a great way to send off Tommy Shelby",
       "url": "https://letterboxd.com/michaelb4/film/peaky-blinders-the-immortal-man/",
-      "watchedDate": "2026-03-21"
+      "watchedDate": "2026-03-21",
+      "loggedAt": "2026-03-21T14:10:41.000Z"
     },
     {
       "id": "letterboxd-review-1246073023",
@@ -137,7 +151,8 @@
       "rating": 3.5,
       "review": "Sonny was a standout character, and the performance behind him carried real weight Soundtrack was MVP of the movie though.",
       "url": "https://letterboxd.com/michaelb4/film/f1/",
-      "watchedDate": "2026-03-20"
+      "watchedDate": "2026-03-20",
+      "loggedAt": "2026-03-20T17:53:32.000Z"
     },
     {
       "id": "letterboxd-review-711594336",
@@ -147,8 +162,9 @@
       "rating": 2.5,
       "review": "Lost me in the middle but tied it together at the end",
       "url": "https://letterboxd.com/michaelb4/film/the-kings-man/",
-      "watchedDate": "2024-11-09"
+      "watchedDate": "2024-11-09",
+      "loggedAt": "2024-11-09T17:46:42.000Z"
     }
   ],
-  "fetchedAt": "2026-12-11T00:12:26.799Z"
+  "fetchedAt": "2026-12-11T20:23:47.827Z"
 }
