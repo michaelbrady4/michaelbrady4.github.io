@@ -557,8 +557,7 @@ h3 {
 }
 
 /* Editorial serif, used for ledes and blog prose. */
-.lede,
-.library-lede {
+.lede {
   max-width: 36rem;
   margin: 0.7rem 0 0;
   color: var(--ink-soft);

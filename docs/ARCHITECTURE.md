@@ -56,7 +56,7 @@ tests/                           Playwright
 
 `StarRating.astro` draws 0 to 5 stars, including halves, for books and films. Pass `as="span"` when the stars sit inside inline content such as a link.
 
-`Lately.astro` is the homepage strip between the bio and Selected projects. It reads the same JSON as `/library/`: the first currently reading book (or the latest read book), the first film in `watching.json`, and the first YouTube video when the playlist has one. Each card links to its library tab (`/library/#books`, `#movies`, `#youtube`). A shelf with no rows is left out, and the section is not rendered when all three are empty.
+`Lately.astro` is the homepage strip between the bio and Selected projects. It reads the same JSON as `/library/`: the first currently reading book (or the latest read book), the newest film in `watching.json` by `sortFilms`, and the first YouTube video when the playlist has one. Each card links to its library tab (`/library/#books`, `#movies`, `#youtube`). A shelf with no rows is left out, and the section is not rendered when all three are empty.
 
 ## Styling and theme
 
@@ -83,7 +83,7 @@ The body background is two soft radial gradients (`--glow-cool`, `--glow-warm`).
 Committed JSON, not a database:
 
 - `src/data/library/reading.json`: `source` is `widget` today. One currently reading book (The Hunger Games), 11 read books, and 25 in `wantToRead`. Profile `https://www.goodreads.com/user/show/143360526`.
-- `src/data/library/watching.json`: 8 diary films for Letterboxd user `michaelb4`, ordered by watched date, newest first (Club Kid on 2026-12-02, then You Can See Everything on 2026-11-22).
+- `src/data/library/watching.json`: films for Letterboxd user `michaelb4`, newest first. Diary entries come from the RSS. Rows with ids starting `letterboxd-activity-` were copied by hand from the activity page for films rated without a diary entry (Gladiator II on 2026-12-11, then Gladiator and five others on 2026-12-10).
 - `src/data/library/letterboxd/`: a one-time backfill from Letterboxd's data export of 4 Dec 2026 (`watched.csv` with 122 films, `ratings.csv` with 114 ratings, see the README there). The nightly job does not touch it. `src/pages/library/index.astro` reads it at build time with `import.meta.glob` and `parseLetterboxdExport()` from `scripts/library/letterboxd-export.mjs`, and lists the 114 films not in the diary.
 - `src/data/library/youtube.json`: playlist id `PLD8-d1TMwYyA`, title Website, `videos` is an empty array.
 
@@ -104,7 +104,7 @@ Library covers are hotlinked from Goodreads, Letterboxd, and YouTube with `loadi
 `scripts/library/update.mjs` calls:
 
 - `fetchGoodreads()` in `goodreads.mjs`. It requests `https://www.goodreads.com/review/list_rss/143360526?shelf=currently-reading` `shelf=read`, and `shelf=to-read`. If the body is not RSS, it loads the public widget at `https://www.goodreads.com/review/custom_widget/143360526.<shelf>`. `reading.json` records `source: "widget"` while RSS is unavailable. An empty result on currently-reading and read throws, so a failed fetch does not wipe the file. A failed to-read shelf keeps the last `wantToRead`.
-- `fetchLetterboxd()` in `letterboxd.mjs`. It follows `https://boxd.it/5EEPT` (redirects to `https://letterboxd.com/michaelb4/`) and reads `https://letterboxd.com/michaelb4/rss/`. `mergeFilms` adds the feed to the films already in `watching.json` by entry id, so entries that left the feed are kept and entries still in it are refreshed. `sortFilms` orders by `letterboxd:watchedDate`, newest first. A missing watched date uses `pubDate`. `publishedAt` is used only for sorting and is not written to JSON.
+- `fetchLetterboxd()` in `letterboxd.mjs`. It follows `https://boxd.it/5EEPT` (redirects to `https://letterboxd.com/michaelb4/`) and reads `https://letterboxd.com/michaelb4/rss/`. `mergeFilms` adds the feed to the films already in `watching.json` by entry id, so entries that left the feed are kept and entries still in it are refreshed. `mergeFilms` also drops a hand-added `letterboxd-activity-` row when a feed entry has the same title and year. `sortFilms` orders by `filmDay` (`watchedDate`, or the UTC day of `loggedAt`), newest first, then by `loggedAt`. `loggedAt` is the RSS `pubDate`, or the activity time for hand-added rows.
 - `fetchYouTubePlaylist()` in `youtube.mjs`, only when `playlistId` in `youtube.json` is non-empty. Feed URL: `https://www.youtube.com/feeds/videos.xml?playlist_id=PLD8-d1TMwYyA`. A blank id logs a skip and does not call YouTube. The script does not slice the feed. YouTube itself returns at most the latest 15 videos in that feed (see `docs/library-setup.md`).
 
 `sanitize-url.mjs` strips `utm_*`, `ref`, `s`, `r`, and `token`, and strips `t` unless it looks like a timestamp (`90`, `90s`, `1m30s`). Goodreads review links go through it.

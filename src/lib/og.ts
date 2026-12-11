@@ -21,7 +21,7 @@ export type OgCard = {
 export const staticCards: OgCard[] = [
   { slug: 'home', title: site.name, subtitle: site.role },
   { slug: 'projects', title: 'Projects', subtitle: 'Selected projects by Michael Brady.' },
-  { slug: 'library', title: 'Library', subtitle: 'Books, films, and videos I want to remember.' },
+  { slug: 'library', title: 'Library' },
   { slug: 'blog', title: 'Blog', subtitle: 'Notes and posts by Michael Brady.' },
 ];
 

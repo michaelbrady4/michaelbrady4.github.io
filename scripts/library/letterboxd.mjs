@@ -41,13 +41,22 @@ function timeOrZero(value) {
   return Number.isFinite(time) ? time : 0;
 }
 
-/** Newest watched date first. A missing watched date uses the RSS pubDate. */
+/** The day a film counts as watched: its diary date, or the day it was logged. */
+export function filmDay(film) {
+  if (film?.watchedDate) return film.watchedDate;
+  return typeof film?.loggedAt === 'string' ? film.loggedAt.slice(0, 10) : '';
+}
+
+/**
+ * Newest first. A diary entry sorts by its watched date. A film rated or marked watched
+ * without a diary entry sorts by the day it was logged. On the same day, the one logged
+ * later comes first.
+ */
 export function sortFilms(films) {
   return [...films].sort((a, b) => {
-    const aKey = a.watchedDate ? timeOrZero(`${a.watchedDate}T00:00:00Z`) : (a.publishedAt ?? 0);
-    const bKey = b.watchedDate ? timeOrZero(`${b.watchedDate}T00:00:00Z`) : (b.publishedAt ?? 0);
-    if (bKey !== aKey) return bKey - aKey;
-    return (b.publishedAt ?? 0) - (a.publishedAt ?? 0);
+    const byDay = filmDay(b).localeCompare(filmDay(a));
+    if (byDay !== 0) return byDay;
+    return timeOrZero(b.loggedAt) - timeOrZero(a.loggedAt);
   });
 }
 
@@ -65,6 +74,7 @@ export function parseLetterboxdRss(xml) {
       const review = cleanReview(description.replace(/<img[^>]*>/gi, ' '));
       const guid = tag(item, 'guid') || url;
       const watched = tag(item, 'letterboxd:watchedDate');
+      const published = timeOrZero(tag(item, 'pubDate'));
       const film = {
         id: guid,
         title,
@@ -74,28 +84,40 @@ export function parseLetterboxdRss(xml) {
         review,
         url,
         watchedDate: /^\d{4}-\d{2}-\d{2}$/.test(watched) ? watched : null,
-        publishedAt: timeOrZero(tag(item, 'pubDate')),
+        loggedAt: published ? new Date(published).toISOString() : null,
       };
       if (film.year == null) delete film.year;
       if (!film.poster) delete film.poster;
       if (film.rating == null) delete film.rating;
       if (!film.review) delete film.review;
       if (!film.watchedDate) delete film.watchedDate;
+      if (!film.loggedAt) delete film.loggedAt;
       return film;
     })
     .filter(Boolean);
-  return sortFilms(films).map(({ publishedAt, ...film }) => film);
+  return sortFilms(films);
+}
+
+function keyOf(film) {
+  return `${String(film?.title ?? '').trim().toLowerCase()}|${film?.year ?? ''}`;
 }
 
 /**
  * The RSS only holds the most recent diary entries. Keep every entry seen before,
  * so older films do not drop off the shelf. A fresh entry replaces the stored one
- * with the same id, which picks up edits to the rating or review.
+ * with the same id, which picks up edits to the rating or review. It also replaces a
+ * stored film with the same title and year, so a film added by hand from the
+ * Letterboxd activity page gives way to its diary entry once one is logged.
  */
 export function mergeFilms(fresh, previous = []) {
   const byId = new Map();
   for (const film of previous ?? []) if (film?.id) byId.set(film.id, film);
-  for (const film of fresh) byId.set(film.id, film);
+  for (const film of fresh) {
+    for (const [id, kept] of byId) {
+      if (id !== film.id && id.startsWith('letterboxd-activity-') && keyOf(kept) === keyOf(film)) byId.delete(id);
+    }
+    byId.set(film.id, film);
+  }
   return sortFilms([...byId.values()]);
 }
 

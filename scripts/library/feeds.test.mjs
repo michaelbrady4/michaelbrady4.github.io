@@ -96,15 +96,45 @@ test('sorts films by watched date, newest first, and uses pubDate when watched d
   assert.equal(films[0].watchedDate, '2026-11-22');
   assert.equal(films[1].watchedDate, undefined);
   assert.equal(films[2].watchedDate, '2026-01-02');
-  assert.equal('publishedAt' in films[0], false);
+  assert.equal(films[0].loggedAt, '2026-01-01T12:00:00.000Z');
 
   const tied = sortFilms([
-    { title: 'Morning', watchedDate: '2026-05-01', publishedAt: Date.parse('2026-05-01T08:00:00Z') },
-    { title: 'Evening', watchedDate: '2026-05-01', publishedAt: Date.parse('2026-05-01T20:00:00Z') },
+    { title: 'Morning', watchedDate: '2026-05-01', loggedAt: '2026-05-01T08:00:00.000Z' },
+    { title: 'Evening', watchedDate: '2026-05-01', loggedAt: '2026-05-01T20:00:00.000Z' },
   ]);
   assert.deepEqual(
     tied.map((film) => film.title),
     ['Evening', 'Morning'],
+  );
+});
+
+test('puts films rated without a diary entry among diary films by the day they were logged', () => {
+  const films = sortFilms([
+    { title: 'Diary, last week', watchedDate: '2026-12-02' },
+    { title: 'Rated only, yesterday', loggedAt: '2026-12-10T19:21:17.161Z' },
+    { title: 'Diary, yesterday, logged late', watchedDate: '2026-12-10', loggedAt: '2026-12-11T02:36:13.053Z' },
+    { title: 'Rated only, today', loggedAt: '2026-12-11T16:27:46.445Z' },
+    { title: 'Undated' },
+  ]);
+  assert.deepEqual(
+    films.map((film) => film.title),
+    ['Rated only, today', 'Diary, yesterday, logged late', 'Rated only, yesterday', 'Diary, last week', 'Undated'],
+  );
+});
+
+test('a diary entry replaces a film added by hand from the activity page', () => {
+  const previous = [
+    { id: 'letterboxd-activity-kingsman', title: 'Kingsman', year: 2014, loggedAt: '2026-12-10T19:42:14.407Z' },
+    { id: 'letterboxd-review-9', title: 'Rewatched', year: 2000, watchedDate: '2025-01-01' },
+  ];
+  const fresh = [
+    { id: 'letterboxd-review-10', title: 'Kingsman', year: 2014, watchedDate: '2026-12-10', review: 'Fun' },
+    { id: 'letterboxd-review-11', title: 'Rewatched', year: 2000, watchedDate: '2026-06-01' },
+  ];
+  const films = mergeFilms(fresh, previous);
+  assert.deepEqual(
+    films.map((film) => film.id),
+    ['letterboxd-review-10', 'letterboxd-review-11', 'letterboxd-review-9'],
   );
 });
 
