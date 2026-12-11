@@ -1,4 +1,4 @@
-import { cleanReview, decodeHtml, safeUrl } from './text.mjs';
+import { cleanReview, decodeHtml, safeUrl, stripTags } from './text.mjs';
 
 const LINK_HOSTS = ['letterboxd.com', 'boxd.it'];
 const POSTER_HOSTS = ['ltrbxd.com'];
@@ -169,6 +169,111 @@ async function fetchFilmPage(url) {
   return response.text();
 }
 
+/**
+ * Rows from the public activity page (letterboxd.com/ajax/activity-pagination/<user>/)
+ * where a film was rated or marked watched without a diary entry. Diary rows are left
+ * out because the RSS already has them.
+ */
+export function parseLetterboxdActivity(html) {
+  const sections = String(html ?? '').split(/<section\b/i).slice(1);
+  const rows = [];
+  for (const section of sections) {
+    const open = section.slice(0, section.indexOf('>'));
+    if (!/activity-row/.test(open) || !/-basic/.test(open)) continue;
+    const summary = section.match(/<p class="activity-summary">([\s\S]*?)<\/p/i)?.[1] ?? '';
+    const target = summary.match(/<a href="\/film\/([a-z0-9-]+)\/"[^>]*class="target"[^>]*>([\s\S]*?)<\/a>/i);
+    if (!target) continue;
+    const verb = stripTags(summary.slice(0, summary.indexOf(target[0])).replace(/<a[\s\S]*?<\/a>/i, ''));
+    if (!/^(rated|watched|rewatched|logged)$/i.test(verb)) continue;
+    const half = Number(summary.match(/rated-(\d+)/)?.[1]);
+    const loggedAt = section.match(/<time[^>]*datetime="([^"]+)"/i)?.[1];
+    if (!loggedAt || !Number.isFinite(Date.parse(loggedAt))) continue;
+    const row = {
+      slug: target[1],
+      title: stripTags(target[2]),
+      rating: Number.isFinite(half) && half > 0 && half <= 10 ? half / 2 : null,
+      loggedAt: new Date(loggedAt).toISOString(),
+    };
+    if (row.rating == null) delete row.rating;
+    rows.push(row);
+  }
+  return rows;
+}
+
+/** Title and year from a film page's og:title, for example "Gladiator II (2024)". */
+export function detailsFromFilmPage(html) {
+  const title = decodeHtml(String(html ?? '').match(/<meta property="og:title" content="([^"]+)"/i)?.[1] ?? '');
+  const match = title.match(/^(.*)\s\((\d{4})\)$/);
+  if (!match) return null;
+  return { title: match[1].trim(), year: Number(match[2]), poster: posterFromFilmPage(html) };
+}
+
+function slugOf(film) {
+  return film?.url?.match(/^https:\/\/letterboxd\.com\/(?:[^/]+\/)?film\/([a-z0-9-]+)\/$/)?.[1] ?? null;
+}
+
+/**
+ * Add films from the activity page that are not on the shelf yet. Each new film needs its
+ * film page for the year, so a film whose page fails is skipped, never guessed.
+ */
+export async function addActivityFilms(films, rows, fetchPage = fetchFilmPage, limit = 10) {
+  const known = new Set(films.map(slugOf).filter(Boolean));
+  const added = [];
+  for (const row of rows) {
+    if (known.has(row.slug) || added.length >= limit) continue;
+    known.add(row.slug);
+    const url = `https://letterboxd.com/film/${row.slug}/`;
+    let details = null;
+    try {
+      details = detailsFromFilmPage(await fetchPage(url));
+    } catch (error) {
+      console.log(`Letterboxd film page for ${row.slug} failed (${error.message}). Skipping activity films this run.`);
+      break;
+    }
+    if (!details) continue;
+    const film = {
+      id: `letterboxd-activity-${row.slug}`,
+      title: details.title,
+      year: details.year,
+      poster: details.poster,
+      rating: row.rating,
+      url,
+      loggedAt: row.loggedAt,
+    };
+    if (!film.poster) delete film.poster;
+    if (film.rating == null) delete film.rating;
+    added.push(film);
+  }
+  return { films: sortFilms([...films, ...added]), added };
+}
+
+async function fetchActivity(username) {
+  const response = await fetch(`https://letterboxd.com/ajax/activity-pagination/${username}/`, {
+    headers: { Accept: 'text/html', 'User-Agent': UA },
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!response.ok) throw new Error(`status ${response.status}`);
+  return response.text();
+}
+
+/** Best effort: the RSS shelf stays as it is when the activity page cannot be read. */
+async function withActivity(username, films) {
+  let rows;
+  try {
+    rows = parseLetterboxdActivity(await fetchActivity(username));
+  } catch (error) {
+    console.log(`Letterboxd activity page failed (${error.message}). Using the diary only.`);
+    return films;
+  }
+  const result = await addActivityFilms(films, rows);
+  console.log(
+    `Letterboxd activity: ${rows.length} rated or watched rows, ${result.added.length} new films${
+      result.added.length ? ` (${result.added.map((film) => film.title).join(', ')})` : ''
+    }.`,
+  );
+  return result.films;
+}
+
 export async function fetchLetterboxd(previous = null) {
   const identity = await resolveLetterboxd();
   const response = await fetch(identity.feedUrl, {
@@ -190,6 +295,6 @@ export async function fetchLetterboxd(previous = null) {
   return {
     username: identity.username,
     profileUrl: identity.profileUrl,
-    films: await fillPosters(mergeFilms(films, kept)),
+    films: await withActivity(identity.username, await fillPosters(mergeFilms(films, kept))),
   };
 }

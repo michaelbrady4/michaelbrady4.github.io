@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { largerCover, parseGoodreadsRss, parseGoodreadsWidget } from './goodreads.mjs';
-import { fillPosters, mergeFilms, parseLetterboxdRss, posterFromFilmPage, sortFilms } from './letterboxd.mjs';
+import { addActivityFilms, detailsFromFilmPage, fillPosters, parseLetterboxdActivity, mergeFilms, parseLetterboxdRss, posterFromFilmPage, sortFilms } from './letterboxd.mjs';
 import { filmKey, parseCsv, parseLetterboxdExport } from './letterboxd-export.mjs';
 
 const widget = String.raw`  var widget_code = '  <div class=\"gr_custom_each_container_read\">\n          <div class=\"gr_custom_book_container_read\">\n            <a title=\"Example\" href=\"https://www.goodreads.com/review/show/123?utm_source=custom_widget\"><img alt=\"Example\" src=\"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1l/1._SX98_.jpg\" /><\/a>\n          <\/div>\n          <div class=\"gr_custom_rating_read\">\n            <span><img src=\"https://s.gr-assets.com/images/layout/gr_flat_red_star_active.png\" /><img src=\"https://s.gr-assets.com/images/layout/gr_flat_red_star_active.png\" /><img src=\"https://s.gr-assets.com/images/layout/gr_flat_red_star_inactive.png\" /><\/span>\n          <\/div>\n          <div class=\"gr_custom_title_read\">\n            <a href=\"https://www.goodreads.com/review/show/123?utm_source=custom_widget&amp;utm_medium=api\">Example Book<\/a>\n          <\/div>\n          <div class=\"gr_custom_author_read\">\n            by <a href=\"https://www.goodreads.com/author/show/1.Ada\">Ada Lovelace<\/a>\n          <\/div>\n          <div class=\"gr_custom_review_read\">\n            ★★ A short note.\n          <\/div>\n      <\/div>\n'
@@ -236,4 +236,42 @@ test('stops trying film pages after the first failure', async () => {
   assert.equal(calls, 1);
   assert.equal(films.length, 2);
   assert.equal(films[0].poster, undefined);
+});
+
+// Shaped like the real activity page on 11 Dec 2026, including Letterboxd's stray `</p">`.
+const activity = `
+<section data-activity-id="1" class="activity-row -basic"> <div class="table-activity-description"> <p class="activity-summary"> <a href="/michaelb4/" class="name"><strong>michaelb4</strong></a> <a href="/michaelb4/film/kingsman-the-secret-service/" class="target"> <span class="context"> watched and rated </span> Kingsman: The Secret Service </a> <span class="rating -tiny rated-5"> ★★½ </span> on Tuesday <span class="nobr">Nov 11, 2025</span> </p"> </div> <time datetime="2026-12-11T20:24:34.720Z" class="time timeago">on 2026-12-12</time> </section>
+<section data-activity-id="2" class="activity-row -basic"> <div class="table-activity-description"> <p class="activity-summary"> <a href="/michaelb4/" class="name"><strong>michaelb4</strong></a> rated <a href="/film/gladiator-ii/" class="target">Gladiator II</a> <span class="rating -tiny rated-6"> ★★★ </span> </p"> </div> <time datetime="2026-12-11T16:27:46.445Z" class="time timeago">on 2026-12-12</time> </section>
+<section data-activity-id="3" class="activity-row -review activity-my-review"> <p class="activity-summary"> <a href="/michaelb4/" class="name"><strong>michaelb4</strong></a> rated <a href="/film/gladiator-2000/" class="target">Gladiator</a></p> <time datetime="2026-12-11T02:36:13.053Z"></time></section>
+<section data-activity-id="4" class="activity-row -basic"> <p class="activity-summary"> <a href="/michaelb4/" class="name"><strong>michaelb4</strong></a> added <a href="/film/dune/" class="target">Dune</a> to their watchlist</p> <time datetime="2026-12-09T10:00:00.000Z"></time></section>
+`;
+
+test('reads rated films from the activity page and skips diary, review, and watchlist rows', () => {
+  assert.deepEqual(parseLetterboxdActivity(activity), [
+    { slug: 'gladiator-ii', title: 'Gladiator II', rating: 3, loggedAt: '2026-12-11T16:27:46.445Z' },
+  ]);
+});
+
+test('adds activity films with the year and poster from the film page, once', async () => {
+  const page = `<meta property="og:title" content="Gladiator II (2024)" /><script type="application/ld+json">{"image":"https://a.ltrbxd.com/resized/g2.jpg"}</script>`;
+  assert.deepEqual(detailsFromFilmPage(page), { title: 'Gladiator II', year: 2024, poster: 'https://a.ltrbxd.com/resized/g2.jpg' });
+  const rows = parseLetterboxdActivity(activity);
+  const shelf = [{ id: 'old', title: 'Club Kid', year: 2026, url: 'https://letterboxd.com/michaelb4/film/club-kid/', watchedDate: '2026-12-02' }];
+  const { films, added } = await addActivityFilms(shelf, rows, async () => page);
+  assert.equal(added.length, 1);
+  assert.deepEqual(films[0], {
+    id: 'letterboxd-activity-gladiator-ii',
+    title: 'Gladiator II',
+    year: 2024,
+    poster: 'https://a.ltrbxd.com/resized/g2.jpg',
+    rating: 3,
+    url: 'https://letterboxd.com/film/gladiator-ii/',
+    loggedAt: '2026-12-11T16:27:46.445Z',
+  });
+  const again = await addActivityFilms(films, rows, async () => page);
+  assert.equal(again.added.length, 0);
+  const failed = await addActivityFilms(shelf, rows, async () => {
+    throw new Error('status 403');
+  });
+  assert.equal(failed.added.length, 0);
 });
