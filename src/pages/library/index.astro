@@ -6,6 +6,7 @@ import youtube from '../../data/library/youtube.json';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate } from '../../lib/dates';
 import { filmKey, parseLetterboxdExport } from '../../../scripts/library/letterboxd-export.mjs';
+import { filmDay, sortFilms } from '../../../scripts/library/letterboxd.mjs';
 
 interface YoutubeVideo {
   id: string;
@@ -38,12 +39,14 @@ const exportFiles = import.meta.glob('../../data/library/letterboxd/*.csv', {
 }) as Record<string, string>;
 const exportFile = (name: string) =>
   Object.entries(exportFiles).find(([path]) => path.endsWith(`/${name}`))?.[1] ?? '';
-const recentKeys = new Set(watching.films.map((film) => filmKey(film.title, film.year)));
+// Diary entries and films rated without a diary entry, newest first.
+const films = sortFilms(watching.films) as typeof watching.films;
+const recentKeys = new Set(films.map((film) => filmKey(film.title, film.year)));
 const alsoWatched = parseLetterboxdExport({
   watched: exportFile('watched.csv'),
   ratings: exportFile('ratings.csv'),
 }).filter((film) => !recentKeys.has(filmKey(film.title, film.year)));
-const watchingCount = watching.films.length + alsoWatched.length;
+const watchingCount = films.length + alsoWatched.length;
 
 const tabs = [
   { id: 'books', label: 'Books', count: readingCount },
@@ -83,7 +86,6 @@ function added(value: string) {
     </script>
     <header class="page-heading reveal">
       <h1 class="page-title">Library</h1>
-      <p class="library-lede">Books, films, and videos I want to remember.</p>
     </header>
     <div class="library-tabs" role="tablist" aria-label="Library sections">
       {
@@ -283,7 +285,7 @@ function added(value: string) {
     <section class="library-panel" id="panel-movies" data-panel="movies" role="tabpanel" aria-labelledby="tab-movies">
       <h2 class="library-panel-title">Movies</h2>
       {
-        watching.films.length === 0 ? (
+        films.length === 0 ? (
           <div class="library-empty">
             <h2>Nothing logged yet.</h2>
             <p>
@@ -300,7 +302,7 @@ function added(value: string) {
             </div>
             <h2 class="library-kicker">Recent films</h2>
             <ul class="library-list">
-              {watching.films.map((film) => (
+              {films.map((film) => (
                 <li data-reveal>
                   <article class="library-row is-film">
                     <a class="library-media" href={film.url} tabindex="-1" aria-hidden="true" target="_blank" rel="noopener noreferrer">
@@ -319,7 +321,7 @@ function added(value: string) {
                         </h3>
                         {film.year ? <span class="library-year">{film.year}</span> : null}
                       </div>
-                      {film.watchedDate && <p class="library-by">{watched(film.watchedDate)}</p>}
+                      {filmDay(film) && <p class="library-by">{watched(filmDay(film))}</p>}
                       {film.rating ? <StarRating value={film.rating} /> : null}
                       {film.review && (
                         <a class="library-snippet" href={film.url} target="_blank" rel="noopener noreferrer">

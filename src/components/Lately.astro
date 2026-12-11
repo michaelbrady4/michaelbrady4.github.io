@@ -8,6 +8,7 @@ import watching from '../data/library/watching.json';
 import youtube from '../data/library/youtube.json';
 import StarRating from './StarRating.astro';
 import { formatDate } from '../lib/dates';
+import { filmDay, sortFilms } from '../../scripts/library/letterboxd.mjs';
 
 type Item = {
   label: string;
@@ -19,7 +20,7 @@ type Item = {
 };
 
 const book = reading.currentlyReading[0] ?? reading.read[0];
-const film = watching.films[0] as (typeof watching.films)[number] | undefined;
+const film = sortFilms(watching.films)[0] as (typeof watching.films)[number] | undefined;
 const video = (youtube.videos as { title: string; channel?: string }[])[0];
 
 const items: Item[] = [];
@@ -38,7 +39,7 @@ if (film) {
   items.push({
     label: 'Last watched',
     title: film.title,
-    meta: film.watchedDate ? formatDate(new Date(`${film.watchedDate}T00:00:00Z`)) : undefined,
+    meta: filmDay(film) ? formatDate(new Date(`${filmDay(film)}T00:00:00Z`)) : undefined,
     rating: film.rating,
     href: '/library/#movies',
     icon: 'film',

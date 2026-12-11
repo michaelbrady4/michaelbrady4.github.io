@@ -26,7 +26,7 @@ test.beforeEach(async ({ page }) => {
 test('library is in the nav and the three shelves are tabs', async ({ page }) => {
   await page.goto('/library/');
   await expect(page.getByRole('heading', { level: 1, name: 'Library' })).toBeVisible();
-  await expect(page.getByText('Books, films, and videos I want to remember.')).toBeVisible();
+  await expect(page.getByText('Books, films, and videos I want to remember.')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Library', exact: true })).toHaveAttribute('aria-current', 'page');
 
   const tabs = page.getByRole('tab');
@@ -38,7 +38,7 @@ test('library is in the nav and the three shelves are tabs', async ({ page }) =>
   await expect(page.getByRole('tab', { name: /From X/ })).toHaveCount(0);
 
   const chrome = await page
-    .locator('h1, .library-lede, .library-tabs, .library-kicker, .library-empty')
+    .locator('h1, .library-tabs, .library-kicker, .library-empty')
     .evaluateAll((nodes) => nodes.map((node) => node.textContent).join('\n'));
   expect(chrome).not.toContain('\u2014');
 });
@@ -88,8 +88,9 @@ test('watching shelf shows the Letterboxd diary', async ({ page }) => {
 
   const titles = (await page.locator('#panel-movies h3').allTextContents()).map((title) => title.trim());
   expect(titles).toEqual(watching.films.map((film) => film.title));
-  const watched = watching.films.map((film) => film.watchedDate).filter(Boolean);
-  expect(watched).toEqual([...watched].sort((a, b) => b.localeCompare(a)));
+  // Diary films by watched date, rated-only films by the day they were logged, newest first.
+  const days = watching.films.map((film) => film.watchedDate ?? film.loggedAt?.slice(0, 10)).filter(Boolean);
+  expect(days).toEqual([...days].sort((a, b) => b.localeCompare(a)));
 
   for (const film of watching.films) {
     const card = page.locator('.library-row', {
@@ -97,13 +98,14 @@ test('watching shelf shows the Letterboxd diary', async ({ page }) => {
     });
     await expect(card.getByRole('link', { name: film.title, exact: true })).toHaveAttribute('href', film.url);
     if (film.year) await expect(card.getByText(String(film.year), { exact: true })).toBeVisible();
-    if (film.watchedDate) {
+    const day = film.watchedDate ?? film.loggedAt?.slice(0, 10);
+    if (day) {
       const label = new Intl.DateTimeFormat('en-US', {
         month: 'short',
         day: 'numeric',
         year: 'numeric',
         timeZone: 'UTC',
-      }).format(new Date(`${film.watchedDate}T00:00:00Z`));
+      }).format(new Date(`${day}T00:00:00Z`));
       await expect(card.getByText(label, { exact: true })).toBeVisible();
     }
     if (film.poster) await expect(card.locator('img')).toHaveAttribute('src', film.poster);
@@ -152,7 +154,7 @@ test('youtube shelf follows the playlist file', async ({ page }) => {
 test('arrow keys move between shelves', async ({ page }) => {
   await page.goto('/library/');
   await page.getByRole('tab', { name: /^Books/ }).focus();
-  await expect(page.getByRole('heading', { name: 'Currently reading' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: reading.currentlyReading.length ? 'Currently reading' : 'Read', exact: true })).toBeVisible();
   await page.keyboard.press('ArrowRight');
   await expect(page.getByRole('tab', { name: /^Movies/ })).toBeFocused();
   await expect(page.getByRole('heading', { name: 'Recent films' })).toBeVisible();
