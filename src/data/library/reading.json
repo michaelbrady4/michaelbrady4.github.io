@@ -1,16 +1,17 @@
 {
   "profileUrl": "https://www.goodreads.com/user/show/143360526",
   "source": "widget",
-  "currentlyReading": [
+  "currentlyReading": [],
+  "read": [
     {
       "id": "9127838710",
       "title": "The Hunger Games",
       "author": "Suzanne Collins",
       "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1592234598l/49494289._SY475_.jpg",
+      "rating": 5,
+      "review": "Classic. One of the only few books that has ever gotten me addicted to reading",
       "reviewUrl": "https://www.goodreads.com/review/show/9127838710"
-    }
-  ],
-  "read": [
+    },
     {
       "id": "8939842183",
       "title": "Young Money: A Field Guide to Wealth and Purpose in Your Twenties",
@@ -278,5 +279,5 @@
       "reviewUrl": "https://www.goodreads.com/review/show/4357145957"
     }
   ],
-  "fetchedAt": "2026-12-04T02:48:06.172Z"
+  "fetchedAt": "2026-12-11T00:12:26.798Z"
 }

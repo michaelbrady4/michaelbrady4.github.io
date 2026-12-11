@@ -33,6 +33,16 @@
       "watchedDate": "2026-10-22"
     },
     {
+      "id": "letterboxd-review-1624355842",
+      "title": "Project Hail Mary",
+      "year": 2026,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/6/1/1/2/8/8/611288-project-hail-mary-0-600-0-900-crop.jpg?v=ac31b6ec03",
+      "rating": 4.5,
+      "review": "Best sci fi movie I’ve seen in a long time",
+      "url": "https://letterboxd.com/michaelb4/film/project-hail-mary/",
+      "watchedDate": "2026-08-28"
+    },
+    {
       "id": "letterboxd-watch-1286630551",
       "title": "Jobs",
       "year": 2013,
@@ -82,5 +92,5 @@
       "watchedDate": "2024-11-09"
     }
   ],
-  "fetchedAt": "2026-12-04T02:49:25.544Z"
+  "fetchedAt": "2026-12-11T00:12:26.799Z"
 }
