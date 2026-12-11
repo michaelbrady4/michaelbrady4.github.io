@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { largerCover, parseGoodreadsRss, parseGoodreadsWidget } from './goodreads.mjs';
-import { mergeFilms, parseLetterboxdRss, sortFilms } from './letterboxd.mjs';
+import { fillPosters, mergeFilms, parseLetterboxdRss, posterFromFilmPage, sortFilms } from './letterboxd.mjs';
 import { filmKey, parseCsv, parseLetterboxdExport } from './letterboxd-export.mjs';
 
 const widget = String.raw`  var widget_code = '  <div class=\"gr_custom_each_container_read\">\n          <div class=\"gr_custom_book_container_read\">\n            <a title=\"Example\" href=\"https://www.goodreads.com/review/show/123?utm_source=custom_widget\"><img alt=\"Example\" src=\"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1l/1._SX98_.jpg\" /><\/a>\n          <\/div>\n          <div class=\"gr_custom_rating_read\">\n            <span><img src=\"https://s.gr-assets.com/images/layout/gr_flat_red_star_active.png\" /><img src=\"https://s.gr-assets.com/images/layout/gr_flat_red_star_active.png\" /><img src=\"https://s.gr-assets.com/images/layout/gr_flat_red_star_inactive.png\" /><\/span>\n          <\/div>\n          <div class=\"gr_custom_title_read\">\n            <a href=\"https://www.goodreads.com/review/show/123?utm_source=custom_widget&amp;utm_medium=api\">Example Book<\/a>\n          <\/div>\n          <div class=\"gr_custom_author_read\">\n            by <a href=\"https://www.goodreads.com/author/show/1.Ada\">Ada Lovelace<\/a>\n          <\/div>\n          <div class=\"gr_custom_review_read\">\n            ★★ A short note.\n          <\/div>\n      <\/div>\n'
@@ -193,4 +193,47 @@ test('reads every watched film from the Letterboxd export, with ratings', () => 
   assert.equal(films[3].rating, undefined);
   assert.equal(filmKey(' F1 ', 2025), 'f1|2025');
   assert.deepEqual(parseLetterboxdExport(), []);
+});
+
+test('reads a poster from a Letterboxd film page and only fills films without one', async () => {
+  const page = `<html><script type="application/ld+json">
+/* <![CDATA[ */
+{"image":"https://a.ltrbxd.com/resized/film-poster/kingsman-0-600-0-900-crop.jpg","name":"Kingsman"}
+/* ]]> */
+</script></html>`;
+  assert.equal(posterFromFilmPage(page), 'https://a.ltrbxd.com/resized/film-poster/kingsman-0-600-0-900-crop.jpg');
+  assert.equal(posterFromFilmPage(page.replace('a.ltrbxd.com', 'evil.example')), null);
+
+  const asked = [];
+  const films = await fillPosters(
+    [
+      { id: 'a', title: 'Kingsman', url: 'https://letterboxd.com/film/kingsman-the-secret-service/' },
+      { id: 'b', title: 'Has one', url: 'https://letterboxd.com/film/has-one/', poster: 'https://a.ltrbxd.com/x.jpg' },
+      { id: 'c', title: 'Diary', url: 'https://letterboxd.com/michaelb4/film/diary/' },
+    ],
+    async (url) => {
+      asked.push(url);
+      return page;
+    },
+  );
+  assert.deepEqual(asked, ['https://letterboxd.com/film/kingsman-the-secret-service/']);
+  assert.match(films[0].poster, /kingsman/);
+  assert.equal(films[2].poster, undefined);
+});
+
+test('stops trying film pages after the first failure', async () => {
+  let calls = 0;
+  const films = await fillPosters(
+    [
+      { id: 'a', title: 'One', url: 'https://letterboxd.com/film/one/' },
+      { id: 'b', title: 'Two', url: 'https://letterboxd.com/film/two/' },
+    ],
+    async () => {
+      calls += 1;
+      throw new Error('status 403');
+    },
+  );
+  assert.equal(calls, 1);
+  assert.equal(films.length, 2);
+  assert.equal(films[0].poster, undefined);
 });

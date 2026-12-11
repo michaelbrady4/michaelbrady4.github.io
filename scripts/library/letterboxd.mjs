@@ -121,6 +121,54 @@ export function mergeFilms(fresh, previous = []) {
   return sortFilms([...byId.values()]);
 }
 
+/** The poster in a Letterboxd film page's JSON-LD block, on the ltrbxd image host. */
+export function posterFromFilmPage(html) {
+  const block = String(html ?? '').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1];
+  if (!block) return null;
+  try {
+    const data = JSON.parse(block.replace(/\/\*[\s\S]*?\*\//g, '').trim());
+    return safeUrl(data?.image, POSTER_HOSTS);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Films added by hand from the activity page have no poster. Try their public film
+ * pages once a night. Letterboxd may answer automated requests with a Cloudflare 403,
+ * so the first failure stops the attempt and the films keep the plain tile.
+ */
+export async function fillPosters(films, fetchPage = fetchFilmPage, limit = 10) {
+  let tries = 0;
+  const filled = [];
+  for (const film of films) {
+    const slug = film.url?.match(/^https:\/\/letterboxd\.com\/film\/([a-z0-9-]+)\/$/)?.[1];
+    if (film.poster || !slug || tries >= limit) {
+      filled.push(film);
+      continue;
+    }
+    tries += 1;
+    let poster = null;
+    try {
+      poster = posterFromFilmPage(await fetchPage(film.url));
+    } catch (error) {
+      console.log(`Letterboxd film page for ${slug} failed (${error.message}). Skipping posters this run.`);
+      tries = limit;
+    }
+    filled.push(poster ? { ...film, poster } : film);
+  }
+  return filled;
+}
+
+async function fetchFilmPage(url) {
+  const response = await fetch(url, {
+    headers: { Accept: 'text/html', 'User-Agent': UA },
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!response.ok) throw new Error(`status ${response.status}`);
+  return response.text();
+}
+
 export async function fetchLetterboxd(previous = null) {
   const identity = await resolveLetterboxd();
   const response = await fetch(identity.feedUrl, {
@@ -142,6 +190,6 @@ export async function fetchLetterboxd(previous = null) {
   return {
     username: identity.username,
     profileUrl: identity.profileUrl,
-    films: mergeFilms(films, kept),
+    films: await fillPosters(mergeFilms(films, kept)),
   };
 }
