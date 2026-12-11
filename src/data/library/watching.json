@@ -23,15 +23,6 @@
       "loggedAt": "2026-12-11T02:36:13.000Z"
     },
     {
-      "id": "letterboxd-activity-kingsman-the-secret-service",
-      "title": "Kingsman: The Secret Service",
-      "year": 2014,
-      "rating": 2.5,
-      "url": "https://letterboxd.com/film/kingsman-the-secret-service/",
-      "loggedAt": "2026-12-10T19:42:14.407Z",
-      "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/8/2/0/0/148200-kingsman-the-secret-service-0-600-0-900-crop.jpg?v=cd49b739cf"
-    },
-    {
       "id": "letterboxd-activity-the-hunger-games-mockingjay-part-2",
       "title": "The Hunger Games: Mockingjay – Part 2",
       "year": 2015,
@@ -155,6 +146,16 @@
       "loggedAt": "2026-03-20T17:53:32.000Z"
     },
     {
+      "id": "letterboxd-watch-1625690471",
+      "title": "Kingsman: The Secret Service",
+      "year": 2014,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/8/2/0/0/148200-kingsman-the-secret-service-0-600-0-900-crop.jpg?v=cd49b739cf",
+      "rating": 2.5,
+      "url": "https://letterboxd.com/michaelb4/film/kingsman-the-secret-service/",
+      "watchedDate": "2025-11-11",
+      "loggedAt": "2026-12-11T20:24:34.000Z"
+    },
+    {
       "id": "letterboxd-review-711594336",
       "title": "The King's Man",
       "year": 2021,
@@ -166,5 +167,5 @@
       "loggedAt": "2024-11-09T17:46:42.000Z"
     }
   ],
-  "fetchedAt": "2026-12-11T20:23:47.827Z"
+  "fetchedAt": "2026-12-11T20:27:05.735Z"
 }
