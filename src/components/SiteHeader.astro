@@ -102,17 +102,21 @@ const blogActive = pathname.startsWith('/blog');
         update();
         return;
       }
-      // The new theme rises from the bottom edge (see .theme-sunrise in global.css).
-      root.classList.add('theme-sunrise');
+      // The new theme grows as a circle from the button until it covers the page
+      // (see .theme-reveal in global.css).
+      var box = button.getBoundingClientRect();
+      var x = box.left + box.width / 2;
+      var y = box.top + box.height / 2;
+      var r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      root.style.setProperty('--reveal-x', x + 'px');
+      root.style.setProperty('--reveal-y', y + 'px');
+      root.style.setProperty('--reveal-r', r + 'px');
+      root.classList.add('theme-reveal');
+      var done = function () {
+        root.classList.remove('theme-reveal');
+      };
       var transition = document.startViewTransition(update);
-      transition.finished.then(
-        function () {
-          root.classList.remove('theme-sunrise');
-        },
-        function () {
-          root.classList.remove('theme-sunrise');
-        },
-      );
+      transition.finished.then(done, done);
     }
 
     button.setAttribute('aria-label', label(theme));

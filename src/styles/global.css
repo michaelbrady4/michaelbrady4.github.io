@@ -1196,22 +1196,26 @@ h3 {
     row-gap: 0.15rem;
   }
 
+  /* The theme button joins the name on the top line, and the links get the full row below. */
   .nav-end {
-    flex: 1 1 100%;
-    justify-content: space-between;
-    margin-left: 0;
+    display: contents;
+  }
+
+  .theme-toggle {
+    order: 1;
   }
 
   .site-nav ul {
-    flex: 1;
+    order: 2;
+    flex: 1 1 100%;
     justify-content: space-between;
   }
 }
 
 /*
  * Motion. Everything below runs only without a reduced-motion preference.
- * Content rises in and settles from a pale gray to ink, and a new theme rises from the
- * bottom edge.
+ * Content rises in and settles from a pale gray to ink, and a new theme grows as a circle
+ * from the theme button.
  */
 @media (prefers-reduced-motion: no-preference) {
   /* Page changes: the header and footer stay still while the page content rises in. */
@@ -1259,29 +1263,29 @@ h3 {
     }
   }
 
-  /* Theme switch: the new theme rises from the bottom edge with a straight edge. */
-  :root.theme-sunrise .site-header,
-  :root.theme-sunrise .site-main,
-  :root.theme-sunrise .site-footer {
+  /* Theme switch: the new theme grows as a circle from the theme button. */
+  :root.theme-reveal .site-header,
+  :root.theme-reveal .site-main,
+  :root.theme-reveal .site-footer {
     view-transition-name: none;
   }
 
-  :root.theme-sunrise::view-transition-old(root) {
+  :root.theme-reveal::view-transition-old(root) {
     animation: none;
     mix-blend-mode: normal;
   }
 
-  :root.theme-sunrise::view-transition-new(root) {
-    animation: sunrise 780ms var(--ease-wipe) both;
+  :root.theme-reveal::view-transition-new(root) {
+    animation: theme-reveal 720ms var(--ease-wipe) both;
     mix-blend-mode: normal;
   }
 
-  @keyframes sunrise {
+  @keyframes theme-reveal {
     from {
-      clip-path: inset(100% 0 0 0);
+      clip-path: circle(0 at var(--reveal-x, 100%) var(--reveal-y, 0));
     }
     to {
-      clip-path: inset(0 0 0 0);
+      clip-path: circle(var(--reveal-r, 150vmax) at var(--reveal-x, 100%) var(--reveal-y, 0));
     }
   }
 

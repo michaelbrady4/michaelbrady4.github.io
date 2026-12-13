@@ -26,13 +26,13 @@ The homepage bio is the public introduction. It is three short paragraphs in `sr
 - Radius scale: 4px blocks (covers, inline code), 6px buttons, 10 to 12px callouts and panels, full pills for tags (Private).
 - Motion, all off under `prefers-reduced-motion: reduce`:
   1. First light: content rises in and settles from a pale gray to its own color (`.reveal`).
-  2. Theme switch: the new theme rises from the bottom edge (a view transition with the `theme-sunrise` class).
+  2. Theme switch: the new theme grows as a circle from the theme button until it covers the page (a view transition with the `theme-reveal` class).
   3. Link underline: a blue line draws in from the left and leaves to the right.
   4. Rows: a gray tint fills from the bottom and the title steps in 4px.
   5. Page change: the page content rises in under a still header and footer (cross-document view transitions).
   6. Library tabs: the mark slides under the active tab and the panel rises in.
   7. Theme button: the moon sets below the rim as the sun rises, and back.
-- Theme: `data-theme` of `light` or `dark`. A saved choice (`localStorage` key `theme`) wins. Otherwise the device setting decides, and an open page follows it when it changes. The control is the button in `src/components/SiteHeader.astro`. Test: `tests/theme-toggle.spec.js`.
+- Theme: `data-theme` of `light` or `dark`. A saved choice (`localStorage` key `theme`) wins. Otherwise the device setting decides, and an open page follows it when it changes. The control is the button in `src/components/SiteHeader.astro`. On screens 760px wide or less it sits on the same line as the name, and the nav links take the row below. Test: `tests/theme-toggle.spec.js`.
 
 ### Clean, minimal, handmade
 
