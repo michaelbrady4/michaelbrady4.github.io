@@ -3,13 +3,55 @@
   "profileUrl": "https://letterboxd.com/michaelb4/",
   "films": [
     {
-      "id": "letterboxd-activity-gladiator-ii",
+      "id": "letterboxd-review-1627899444",
+      "title": "X2",
+      "year": 2003,
+      "poster": "https://a.ltrbxd.com/resized/sm/upload/lt/cd/xz/vb/xmen2-poster-0-600-0-900-crop.jpg?v=141895ae80",
+      "rating": 0.5,
+      "review": "Felt like I was missing lore on people that just was never explained",
+      "url": "https://letterboxd.com/michaelb4/film/x2/",
+      "watchedDate": "2026-12-12",
+      "loggedAt": "2026-12-13T03:47:29.000Z"
+    },
+    {
+      "id": "letterboxd-watch-1627903162",
       "title": "Gladiator II",
       "year": 2024,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/4/8/6/9/7/8/486978-gladiator-ii-0-600-0-900-crop.jpg?v=0fb2edf525",
       "rating": 3,
-      "url": "https://letterboxd.com/film/gladiator-ii/",
-      "loggedAt": "2026-12-11T16:27:46.445Z",
-      "poster": "https://a.ltrbxd.com/resized/film-poster/4/8/6/9/7/8/486978-gladiator-ii-0-600-0-900-crop.jpg?v=0fb2edf525"
+      "url": "https://letterboxd.com/michaelb4/film/gladiator-ii/",
+      "watchedDate": "2026-12-11",
+      "loggedAt": "2026-12-13T03:50:18.000Z"
+    },
+    {
+      "id": "letterboxd-watch-1627898438",
+      "title": "X-Men",
+      "year": 2000,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/2/7/7/2/3/27723-x-men-0-600-0-900-crop.jpg?v=fce66dceb6",
+      "rating": 1,
+      "url": "https://letterboxd.com/michaelb4/film/x-men/",
+      "watchedDate": "2026-12-11",
+      "loggedAt": "2026-12-13T03:46:46.000Z"
+    },
+    {
+      "id": "letterboxd-watch-1627902510",
+      "title": "The Hunger Games: Mockingjay – Part 2",
+      "year": 2015,
+      "poster": "https://a.ltrbxd.com/resized/sm/upload/tq/6c/uw/7r/nN4cEJMHJHbJBsp3vvvhtNWLGqg-0-600-0-900-crop.jpg?v=2b65a152e1",
+      "rating": 1,
+      "url": "https://letterboxd.com/michaelb4/film/the-hunger-games-mockingjay-part-2/",
+      "watchedDate": "2026-12-10",
+      "loggedAt": "2026-12-13T03:49:47.000Z"
+    },
+    {
+      "id": "letterboxd-watch-1627902281",
+      "title": "The Hunger Games: Mockingjay – Part 1",
+      "year": 2014,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/1/9/9/1/101991-the-hunger-games-mockingjay-part-1-0-600-0-900-crop.jpg?v=2909b52c8c",
+      "rating": 1,
+      "url": "https://letterboxd.com/michaelb4/film/the-hunger-games-mockingjay-part-1/",
+      "watchedDate": "2026-12-10",
+      "loggedAt": "2026-12-13T03:49:36.000Z"
     },
     {
       "id": "letterboxd-review-1624835285",
@@ -23,40 +65,24 @@
       "loggedAt": "2026-12-11T02:36:13.000Z"
     },
     {
-      "id": "letterboxd-activity-the-hunger-games-mockingjay-part-2",
-      "title": "The Hunger Games: Mockingjay – Part 2",
-      "year": 2015,
-      "rating": 1,
-      "url": "https://letterboxd.com/film/the-hunger-games-mockingjay-part-2/",
-      "loggedAt": "2026-12-10T19:21:51.378Z",
-      "poster": "https://a.ltrbxd.com/resized/sm/upload/tq/6c/uw/7r/nN4cEJMHJHbJBsp3vvvhtNWLGqg-0-600-0-900-crop.jpg?v=2b65a152e1"
-    },
-    {
-      "id": "letterboxd-activity-the-hunger-games-mockingjay-part-1",
-      "title": "The Hunger Games: Mockingjay – Part 1",
-      "year": 2014,
-      "rating": 1,
-      "url": "https://letterboxd.com/film/the-hunger-games-mockingjay-part-1/",
-      "loggedAt": "2026-12-10T19:21:43.592Z",
-      "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/1/9/9/1/101991-the-hunger-games-mockingjay-part-1-0-600-0-900-crop.jpg?v=2909b52c8c"
-    },
-    {
-      "id": "letterboxd-activity-the-hunger-games-catching-fire",
+      "id": "letterboxd-watch-1627902014",
       "title": "The Hunger Games: Catching Fire",
       "year": 2013,
+      "poster": "https://a.ltrbxd.com/resized/sm/upload/0a/6m/bl/rt/esWEsDI83IYqUBGSN69hb4A1Vfu-0-600-0-900-crop.jpg?v=a9ecd05d8f",
       "rating": 3,
-      "url": "https://letterboxd.com/film/the-hunger-games-catching-fire/",
-      "loggedAt": "2026-12-10T19:21:32.346Z",
-      "poster": "https://a.ltrbxd.com/resized/sm/upload/0a/6m/bl/rt/esWEsDI83IYqUBGSN69hb4A1Vfu-0-600-0-900-crop.jpg?v=a9ecd05d8f"
+      "url": "https://letterboxd.com/michaelb4/film/the-hunger-games-catching-fire/",
+      "watchedDate": "2026-12-09",
+      "loggedAt": "2026-12-13T03:49:24.000Z"
     },
     {
-      "id": "letterboxd-activity-the-hunger-games",
+      "id": "letterboxd-watch-1627901785",
       "title": "The Hunger Games",
       "year": 2012,
+      "poster": "https://a.ltrbxd.com/resized/sm/upload/x3/tw/wu/z4/vAkjFEm76Lu5hSevquxPgQ91OtI-0-600-0-900-crop.jpg?v=f4bfaf16df",
       "rating": 3,
-      "url": "https://letterboxd.com/film/the-hunger-games/",
-      "loggedAt": "2026-12-10T19:21:17.161Z",
-      "poster": "https://a.ltrbxd.com/resized/sm/upload/x3/tw/wu/z4/vAkjFEm76Lu5hSevquxPgQ91OtI-0-600-0-900-crop.jpg?v=f4bfaf16df"
+      "url": "https://letterboxd.com/michaelb4/film/the-hunger-games/",
+      "watchedDate": "2026-12-09",
+      "loggedAt": "2026-12-13T03:49:15.000Z"
     },
     {
       "id": "letterboxd-review-1613900854",
@@ -177,5 +203,5 @@
       "loggedAt": "2024-11-09T17:46:42.000Z"
     }
   ],
-  "fetchedAt": "2026-12-11T21:48:59.399Z"
+  "fetchedAt": "2026-12-13T03:53:11.021Z"
 }

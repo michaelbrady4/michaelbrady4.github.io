@@ -104,6 +104,41 @@
   ],
   "wantToRead": [
     {
+      "id": "9176494619",
+      "title": "The Ballad of Songbirds and Snakes",
+      "author": "Suzanne Collins",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1593892032l/51901147._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9176494619"
+    },
+    {
+      "id": "9176493589",
+      "title": "Sunrise on the Reaping",
+      "author": "Suzanne Collins",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1729085500l/214331246._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9176493589"
+    },
+    {
+      "id": "9176493099",
+      "title": "Mockingjay",
+      "author": "Suzanne Collins",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1586722918l/7260188._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9176493099"
+    },
+    {
+      "id": "9176492664",
+      "title": "Catching Fire",
+      "author": "Suzanne Collins",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1586722941l/6148028._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9176492664"
+    },
+    {
+      "id": "9176486250",
+      "title": "The Infinity Machine: Demis Hassabis, DeepMind, and the Quest for Superintelligence",
+      "author": "Sebastian Mallaby",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1759148143l/241434373._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9176486250"
+    },
+    {
       "id": "8890317787",
       "title": "Red Rising",
       "author": "Pierce Brown",
@@ -279,5 +314,5 @@
       "reviewUrl": "https://www.goodreads.com/review/show/4357145957"
     }
   ],
-  "fetchedAt": "2026-12-11T00:12:26.798Z"
+  "fetchedAt": "2026-12-13T03:53:11.020Z"
 }
