@@ -1,0 +1,23 @@
+# Temporary probe, removed before merge.
+name: Probe Goodreads
+on:
+  push:
+    branches: [claude/project-thread-n0qzsv]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+          for s in currently-reading read; do
+            curl -s -A "$UA" -o rss-$s.xml -w "rss $s %{http_code}\n" "https://www.goodreads.com/review/list_rss/143360526?shelf=$s"
+            grep -c '<item>' rss-$s.xml || true
+          done
+          grep -n -B2 -A40 'Messiah' rss-read.xml | head -90 || true
+          curl -s -A "$UA" -o w.js -w "widget %{http_code}\n" "https://www.goodreads.com/review/custom_widget/143360526.currently-reading?shelf=currently-reading&num_books=100&widget_id=cr"
+          head -c 1500 w.js; echo
+          curl -sL -A "$UA" -o prof.html -w "profile %{http_code}\n" "https://www.goodreads.com/user/show/143360526"
+          wc -c prof.html
+          grep -n -i -B3 -A60 'currently.reading' prof.html | head -200 || true
