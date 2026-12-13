@@ -10,7 +10,7 @@ The library page has three shelves.
 
 None of these need a secret. Nothing on the page is made up.
 
-A GitHub Action named **Update library** runs every night at 7:15 UTC. You can also run it by hand from the Actions tab. It commits `reading.json`, `watching.json`, and `youtube.json` when they change, then starts **Deploy to GitHub Pages** so the live site shows the new data. It leaves `youtube.json` alone when the playlist id is blank.
+A GitHub Action named **Update library** runs every 3 hours, at 17 minutes past the hour from 00:17 UTC. GitHub often starts scheduled runs late. You can also run it by hand from the Actions tab. It commits `reading.json`, `watching.json`, and `youtube.json` when they change, then starts **Deploy to GitHub Pages** so the live site shows the new data. It leaves `youtube.json` alone when the playlist id is blank.
 
 The job only keeps links and images on the hosts each service really uses (Goodreads and gr-assets, Letterboxd and ltrbxd, YouTube). Anything else in a feed is dropped.
 

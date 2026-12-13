@@ -151,3 +151,7 @@ Michael asked to cut the line about liking how things work under the hood and th
 ## 2026-12-13: Theme switch grows from the button, and the button joins the name on mobile
 
 Michael asked for the theme animation to match a post on X (a theme switch demo). The post could not be loaded from the build environment, so the switch was changed to the common form of that effect: the new theme grows as a circle from the center of the theme button until it covers the viewport (`theme-reveal`, 720ms, `--ease-wipe`). It replaces the sunrise wipe. Reduced motion still switches instantly. Michael also asked for the button to sit higher on mobile, in line with the name, so at 760px and below `.nav-end` uses `display: contents`, the button takes the top row beside the name, and the links fill the row below.
+
+## 2026-12-13: Library sync every 3 hours instead of nightly
+
+Michael started rereading Dune Messiah and the site still showed it under Last read the next afternoon. The Goodreads fetch was fine: run by hand from Actions on 13 Dec it returned Dune Messiah as currently reading. The problem was timing. The 7:15 UTC schedule started between 15:58 and 00:31 UTC from 4 to 12 Dec, skipped 10 Dec, and had not started by 20:40 UTC on 13 Dec. The cron now runs every 3 hours, so a delayed or dropped run costs hours instead of a day. A run with no data change makes no commit and no deploy.
