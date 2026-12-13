@@ -1,7 +1,16 @@
 {
   "profileUrl": "https://www.goodreads.com/user/show/143360526",
   "source": "widget",
-  "currentlyReading": [],
+  "currentlyReading": [
+    {
+      "id": "4357145813",
+      "title": "Dune Messiah",
+      "author": "Frank Herbert",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1577043824l/44492285._SY475_.jpg",
+      "rating": 2,
+      "reviewUrl": "https://www.goodreads.com/review/show/4357145813"
+    }
+  ],
   "read": [
     {
       "id": "9127838710",
@@ -52,14 +61,6 @@
       "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1442726934l/4865._SY475_.jpg",
       "rating": 1,
       "reviewUrl": "https://www.goodreads.com/review/show/4454364686"
-    },
-    {
-      "id": "4357145813",
-      "title": "Dune Messiah",
-      "author": "Frank Herbert",
-      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1577043824l/44492285._SY475_.jpg",
-      "rating": 2,
-      "reviewUrl": "https://www.goodreads.com/review/show/4357145813"
     },
     {
       "id": "4471905114",
@@ -314,5 +315,5 @@
       "reviewUrl": "https://www.goodreads.com/review/show/4357145957"
     }
   ],
-  "fetchedAt": "2026-12-13T03:53:11.020Z"
+  "fetchedAt": "2026-12-13T22:52:36.515Z"
 }
