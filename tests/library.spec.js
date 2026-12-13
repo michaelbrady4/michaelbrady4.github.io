@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { filmKey, parseLetterboxdExport } from '../scripts/library/letterboxd-export.mjs';
+import { parseLetterboxdExport } from '../scripts/library/letterboxd-export.mjs';
+import { shelveFilms } from '../scripts/library/letterboxd.mjs';
 
 function readJson(name) {
   return JSON.parse(readFileSync(new URL(`../src/data/library/${name}`, import.meta.url), 'utf8'));
@@ -9,6 +10,15 @@ function readJson(name) {
 const reading = readJson('reading.json');
 const watching = readJson('watching.json');
 const youtube = readJson('youtube.json');
+
+function exportFile(name) {
+  const url = new URL(`../src/data/library/letterboxd/${name}`, import.meta.url);
+  return existsSync(url) ? readFileSync(url, 'utf8') : '';
+}
+const shelf = shelveFilms(
+  watching.films,
+  parseLetterboxdExport({ watched: exportFile('watched.csv'), ratings: exportFile('ratings.csv') }),
+);
 
 // Covers come from Goodreads, Letterboxd, and YouTube. Serve a 1x1 PNG so the tests
 // never depend on those hosts, and the broken-cover fallback does not replace the img.
@@ -84,15 +94,16 @@ test('watching shelf shows the Letterboxd diary', async ({ page }) => {
   await page.getByRole('tab', { name: /^Movies/ }).click();
   await expect(page).toHaveURL(/#movies$/);
   await expect(page.getByRole('link', { name: 'Letterboxd profile' })).toHaveAttribute('href', watching.profileUrl);
-  await expect(page.getByRole('heading', { name: 'Recent films' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: `Films in ${shelf.year}` })).toBeVisible();
 
+  // Only films from the year of the newest watch get cards, newest first.
   const titles = (await page.locator('#panel-movies h3').allTextContents()).map((title) => title.trim());
-  expect(titles).toEqual(watching.films.map((film) => film.title));
-  // Diary films by watched date, rated-only films by the day they were logged, newest first.
-  const days = watching.films.map((film) => film.watchedDate ?? film.loggedAt?.slice(0, 10)).filter(Boolean);
+  expect(titles).toEqual(shelf.current.map((film) => film.title));
+  const days = shelf.current.map((film) => film.watchedDate ?? film.loggedAt?.slice(0, 10));
+  expect(days.every((day) => day.startsWith(shelf.year))).toBe(true);
   expect(days).toEqual([...days].sort((a, b) => b.localeCompare(a)));
 
-  for (const film of watching.films) {
+  for (const film of shelf.current) {
     const card = page.locator('.library-row', {
       has: page.getByRole('heading', { name: film.title, exact: true }),
     });
@@ -157,7 +168,7 @@ test('arrow keys move between shelves', async ({ page }) => {
   await expect(page.getByRole('heading', { name: reading.currentlyReading.length ? 'Currently reading' : 'Read', exact: true })).toBeVisible();
   await page.keyboard.press('ArrowRight');
   await expect(page.getByRole('tab', { name: /^Movies/ })).toBeFocused();
-  await expect(page.getByRole('heading', { name: 'Recent films' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: `Films in ${shelf.year}` })).toBeVisible();
   await page.keyboard.press('ArrowRight');
   await expect(page.getByRole('tab', { name: /^YouTube/ })).toBeFocused();
   if (!youtube.videos?.length) {
@@ -203,18 +214,11 @@ test('want to read is collapsed under Read and opens to show the shelf', async (
   );
 });
 
-test('movies add every film from the Letterboxd export, collapsed under the diary', async ({ page }) => {
-  const exportFile = (name) => {
-    const url = new URL(`../src/data/library/letterboxd/${name}`, import.meta.url);
-    return existsSync(url) ? readFileSync(url, 'utf8') : '';
-  };
-  const recent = new Set(watching.films.map((film) => filmKey(film.title, film.year)));
-  const also = parseLetterboxdExport({ watched: exportFile('watched.csv'), ratings: exportFile('ratings.csv') }).filter(
-    (film) => !recent.has(filmKey(film.title, film.year)),
-  );
+test('older diary films and the Letterboxd export are collapsed under this year', async ({ page }) => {
+  const also = shelf.earlier;
   await page.goto('/library/#movies');
   await expect(page.getByRole('tab', { name: /^Movies/ }).locator('.library-count')).toHaveText(
-    String(watching.films.length + also.length),
+    String(shelf.current.length + also.length),
   );
   const more = page.locator('#panel-movies details.library-more');
   if (also.length === 0) {
@@ -222,10 +226,14 @@ test('movies add every film from the Letterboxd export, collapsed under the diar
     return;
   }
   await expect(more).not.toHaveAttribute('open', '');
-  await expect(more.locator('summary')).toContainText('Also watched');
+  await expect(more.locator('summary')).toContainText(`Before ${shelf.year}`);
   await more.locator('summary').click();
   const rows = more.locator('.library-compact-row');
   await expect(rows).toHaveCount(also.length);
   expect(await rows.locator('.library-compact-title').allTextContents()).toEqual(also.map((film) => film.title));
   await expect(rows.first()).toHaveAttribute('href', also[0].url);
+  // Older diary films are in the list, not in a card.
+  for (const film of watching.films.filter((film) => !shelf.current.includes(film))) {
+    await expect(more.locator('.library-compact-title', { hasText: film.title }).first()).toBeVisible();
+  }
 });
