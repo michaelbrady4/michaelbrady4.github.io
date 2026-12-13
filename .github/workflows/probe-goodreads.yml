@@ -9,15 +9,16 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.23.4
       - run: |
-          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
-          for s in currently-reading read; do
-            curl -s -A "$UA" -o rss-$s.xml -w "rss $s %{http_code}\n" "https://www.goodreads.com/review/list_rss/143360526?shelf=$s"
-            grep -c '<item>' rss-$s.xml || true
-          done
-          grep -n -B2 -A40 'Messiah' rss-read.xml | head -90 || true
-          curl -s -A "$UA" -o w.js -w "widget %{http_code}\n" "https://www.goodreads.com/review/custom_widget/143360526.currently-reading?shelf=currently-reading&num_books=100&widget_id=cr"
-          head -c 1500 w.js; echo
-          curl -sL -A "$UA" -o prof.html -w "profile %{http_code}\n" "https://www.goodreads.com/user/show/143360526"
-          wc -c prof.html
-          grep -n -i -B3 -A60 'currently.reading' prof.html | head -200 || true
+          node --input-type=module -e "
+          import { fetchGoodreads } from './scripts/library/goodreads.mjs';
+          const r = await fetchGoodreads();
+          console.log('current', JSON.stringify(r.currentlyReading));
+          console.log('read', r.read.map(b => b.title).join(' | '));
+          "
