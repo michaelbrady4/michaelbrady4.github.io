@@ -13,7 +13,9 @@ name: Update library
 
 on:
   schedule:
-    - cron: "15 7 * * *"
+    # 08:07 UTC is 3:07 AM Eastern in winter (4:07 AM in summer). Off the hour on purpose.
+    # GitHub often starts scheduled runs hours late and sometimes skips one.
+    - cron: "7 8 * * *"
   workflow_dispatch:
 
 permissions:
