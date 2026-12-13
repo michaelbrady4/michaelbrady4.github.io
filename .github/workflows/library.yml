@@ -1,4 +1,4 @@
-# Library sync (every 3 hours) for Goodreads, Letterboxd, and YouTube.
+# Nightly library sync for Goodreads, Letterboxd, and YouTube.
 # None of these need secrets. YouTube runs only when youtube.json has a playlist id.
 # See docs/library-setup.md.
 #
@@ -13,10 +13,9 @@ name: Update library
 
 on:
   schedule:
-    # GitHub starts scheduled runs late, often 9 to 17 hours, and sometimes skips one.
-    # Running every 3 hours keeps the site within a few hours of Goodreads and Letterboxd.
-    # Each run commits only when the data changed.
-    - cron: "17 */3 * * *"
+    # 08:07 UTC is 3:07 AM Eastern in winter (4:07 AM in summer). Off the hour on purpose.
+    # GitHub often starts scheduled runs hours late and sometimes skips one.
+    - cron: "7 8 * * *"
   workflow_dispatch:
 
 permissions:
