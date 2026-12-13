@@ -90,7 +90,7 @@ Reuse these before writing new CSS. Each lives in `global.css`, and most have an
 
 | Pattern | Class or file | Notes |
 | --- | --- | --- |
-| Header | `SiteHeader.astro` | The brand is the name alone. Nav links plus the theme button. Nothing else goes in it. |
+| Header | `SiteHeader.astro` | The brand is the name alone. Nav links plus the theme button. Nothing else goes in it. On mobile the theme button sits on the name's line and the links fill the row below. |
 | Footer | `SiteFooter.astro` | Name on the left, a mono label on the right. |
 | Page heading | `<header class="page-heading reveal">` with `h1.page-title` and `p.lede` | Every top-level page starts this way. See `src/pages/projects/index.astro`. |
 | Panel head | `.panel-head` | A row of two mono labels or a label and a `.draw-link`, one on each side. |
@@ -126,9 +126,9 @@ Every animation lives inside `@media (prefers-reduced-motion: no-preference)` or
 Easing and timing:
 
 - `--ease` (`cubic-bezier(0.22, 1, 0.36, 1)`): for things that settle, such as rises, fills, and underlines.
-- `--ease-wipe` (`cubic-bezier(0.65, 0, 0.35, 1)`): for edges that sweep, such as the theme wipe, the tab mark, and the toggle icons.
+- `--ease-wipe` (`cubic-bezier(0.65, 0, 0.35, 1)`): for edges that sweep, such as the theme reveal, the tab mark, and the toggle icons.
 - Plain `ease` at 180ms to 240ms: for color and border changes.
-- Durations: 180 to 240ms for color, 380 to 460ms for hover fills, underlines, and the tab mark, 560 to 900ms for entrances and the theme wipe. Nothing longer than 900ms. Nothing loops.
+- Durations: 180 to 240ms for color, 380 to 460ms for hover fills, underlines, and the tab mark, 560 to 900ms for entrances and the theme reveal. Nothing longer than 900ms. Nothing loops.
 
 The motions, and where they belong:
 
@@ -140,7 +140,7 @@ The motions, and where they belong:
 | Row tint fill | `::before` in `--tint` scales up from the bottom, 380ms, and the title steps right 4px. | Every hoverable row. |
 | Arrow nudge | The arrow icon moves 2 to 3px in the direction it points. | "Go", "Back", and external-link icons. |
 | Page change | Cross-document view transition. Header and footer stay still. Main fades out in 160ms and rises in over 560ms. | Automatic on every navigation. Do not remove the `view-transition-name`s. |
-| Theme sunrise | Same-document view transition with the `theme-sunrise` class. The new theme wipes up from the bottom over 780ms. | The theme button only. |
+| Theme reveal | Same-document view transition with the `theme-reveal` class. The new theme grows as a circle from the center of the theme button until it covers the viewport, 720ms. | The theme button only. |
 | Moon and sun | The hidden icon waits below the button rim. The moon sets as the sun rises. | The theme button only. |
 | Tab mark and panel rise | The `--mark` bar slides under the active tab. The panel rises from a clipped edge (`panel-rise`). | Tabs and disclosure panels. |
 
@@ -148,7 +148,7 @@ Rules:
 
 - Animate only `transform`, `opacity`, `clip-path`, and colors. Do not animate layout properties like width, height, or margin.
 - Hover motion must have a matching `:focus-visible` or `:focus-within` state, so keyboard users see the same thing.
-- Use the existing keyframes (`first-light`, `panel-rise`, `page-in`, `sunrise`) before writing new ones.
+- Use the existing keyframes (`first-light`, `panel-rise`, `page-in`, `theme-reveal`) before writing new ones.
 - No parallax, no scroll-jacking, no cursor effects, no autoplaying media, no confetti.
 
 ## Accessibility

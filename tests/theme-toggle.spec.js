@@ -145,3 +145,15 @@ test('without JavaScript the device setting picks the theme', async ({ browser }
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(25, 25, 25)');
   await context.close();
 });
+
+test('on mobile the theme button sits on the same line as the name', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('/');
+  const brand = await page.locator('.brand').boundingBox();
+  const toggle = await page.locator('#theme-toggle').boundingBox();
+  const firstLink = await page.locator('.nav-link').first().boundingBox();
+  const brandMid = brand.y + brand.height / 2;
+  expect(Math.abs(toggle.y + toggle.height / 2 - brandMid)).toBeLessThan(4);
+  expect(toggle.x).toBeGreaterThan(brand.x + brand.width);
+  expect(firstLink.y).toBeGreaterThan(toggle.y + toggle.height - 1);
+});

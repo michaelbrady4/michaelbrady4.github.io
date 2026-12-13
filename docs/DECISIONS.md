@@ -147,3 +147,7 @@ After From X was removed, `/library/` opens on Reading (`data-tab="reading"` in 
 ## 2026-12-04: Bio ends with an invitation to chat
 
 Michael asked to cut the line about liking how things work under the hood and the paragraph about why some software clicks, and to close the bio with a call to reach out if you are in the DC area and interested in AI, tech, startups, health, or fitness. The bio stays three paragraphs: role, education, invitation. This replaces the software focus from the 2026-11-27 "Shorter bio" entry.
+
+## 2026-12-13: Theme switch grows from the button, and the button joins the name on mobile
+
+Michael asked for the theme animation to match a post on X (a theme switch demo). The post could not be loaded from the build environment, so the switch was changed to the common form of that effect: the new theme grows as a circle from the center of the theme button until it covers the viewport (`theme-reveal`, 720ms, `--ease-wipe`). It replaces the sunrise wipe. Reduced motion still switches instantly. Michael also asked for the button to sit higher on mobile, in line with the name, so at 760px and below `.nav-end` uses `display: contents`, the button takes the top row beside the name, and the links fill the row below.
