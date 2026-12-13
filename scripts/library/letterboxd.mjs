@@ -60,6 +60,29 @@ export function sortFilms(films) {
   });
 }
 
+/**
+ * The Movies tab: films from the year of the newest watch get full cards, and every older
+ * diary film joins the export films in the collapsed list, newest first.
+ */
+export function shelveFilms(films, exportFilms = []) {
+  const sorted = sortFilms(films);
+  const year = filmDay(sorted[0]).slice(0, 4);
+  const current = year ? sorted.filter((film) => filmDay(film).startsWith(year)) : sorted;
+  const older = sorted
+    .filter((film) => !current.includes(film))
+    .map((film) => {
+      const row = { title: film.title, year: film.year, rating: film.rating, url: film.url, added: filmDay(film) };
+      for (const key of Object.keys(row)) if (row[key] == null || row[key] === '') delete row[key];
+      return row;
+    });
+  const diaryKeys = new Set(sorted.map(keyOf));
+  const rest = exportFilms.filter((film) => !diaryKeys.has(keyOf(film)));
+  const earlier = [...older, ...rest].sort(
+    (a, b) => (b.added ?? '').localeCompare(a.added ?? '') || a.title.localeCompare(b.title),
+  );
+  return { year, current, earlier };
+}
+
 export function parseLetterboxdRss(xml) {
   const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((match) => match[1]);
   const films = items

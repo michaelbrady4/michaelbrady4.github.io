@@ -22,6 +22,10 @@ Michael asked for a full palette redo. The first attempt used his Dawn color stu
 
 Michael liked the paper-and-ink palette, the type, and the motion, and asked for docs that keep future changes in sync across the whole site. `docs/DESIGN.md` records the tokens with their light and dark values, the three type roles, layout and radius rules, the shared components, every motion with its easing and timing, accessibility rules, copy rules, a recipe for a new page, and a checklist for any visual change. AGENTS.md points to it. `src/styles/global.css` stays the source of truth, and DESIGN.md is fixed in the same pull request when they disagree.
 
+## 2026-12-13: Movies cards are this year only
+
+Michael asked for cards only for films watched in 2026, with everything older in the collapsible list. `shelveFilms` in `scripts/library/letterboxd.mjs` takes the year of the newest watch (not the build date, so the cards are never empty on 1 January), gives those films cards under "Films in <year>", and moves older diary films into the collapsed list, renamed "Before <year>", merged with the export films and sorted newest first. The Movies count is unchanged. The same day, his diary feed had 19 entries and he confirmed none were deleted. The activity-page reader tested on 11 Dec got a Cloudflare 403 from GitHub Actions and was not merged.
+
 ## 2026-12-11: Nightly job tries film pages for missing posters
 
 Michael asked why the newest films had no poster. The six films copied from the activity page had no poster URL, and Gladiator's diary entry had not reached a sync yet. `fillPosters` in `scripts/library/letterboxd.mjs` now reads the poster from the JSON-LD block of each `letterboxd.com/film/<slug>/` page, for up to 10 films a night that have none. Diary rows are skipped because the RSS brings their posters. Letterboxd has answered GitHub Actions with a Cloudflare 403 on profile pages before, and film pages could not be checked from this session, so the first failure stops the attempt for that night and logs it. Nothing else in the sync fails because of it.

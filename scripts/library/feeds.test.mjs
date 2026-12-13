@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { largerCover, parseGoodreadsRss, parseGoodreadsWidget } from './goodreads.mjs';
-import { fillPosters, mergeFilms, parseLetterboxdRss, posterFromFilmPage, sortFilms } from './letterboxd.mjs';
+import { fillPosters, shelveFilms, mergeFilms, parseLetterboxdRss, posterFromFilmPage, sortFilms } from './letterboxd.mjs';
 import { filmKey, parseCsv, parseLetterboxdExport } from './letterboxd-export.mjs';
 
 const widget = String.raw`  var widget_code = '  <div class=\"gr_custom_each_container_read\">\n          <div class=\"gr_custom_book_container_read\">\n            <a title=\"Example\" href=\"https://www.goodreads.com/review/show/123?utm_source=custom_widget\"><img alt=\"Example\" src=\"https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1l/1._SX98_.jpg\" /><\/a>\n          <\/div>\n          <div class=\"gr_custom_rating_read\">\n            <span><img src=\"https://s.gr-assets.com/images/layout/gr_flat_red_star_active.png\" /><img src=\"https://s.gr-assets.com/images/layout/gr_flat_red_star_active.png\" /><img src=\"https://s.gr-assets.com/images/layout/gr_flat_red_star_inactive.png\" /><\/span>\n          <\/div>\n          <div class=\"gr_custom_title_read\">\n            <a href=\"https://www.goodreads.com/review/show/123?utm_source=custom_widget&amp;utm_medium=api\">Example Book<\/a>\n          <\/div>\n          <div class=\"gr_custom_author_read\">\n            by <a href=\"https://www.goodreads.com/author/show/1.Ada\">Ada Lovelace<\/a>\n          <\/div>\n          <div class=\"gr_custom_review_read\">\n            ★★ A short note.\n          <\/div>\n      <\/div>\n'
@@ -236,4 +236,24 @@ test('stops trying film pages after the first failure', async () => {
   assert.equal(calls, 1);
   assert.equal(films.length, 2);
   assert.equal(films[0].poster, undefined);
+});
+
+test('gives this year its own cards and folds older diary films into the export list', () => {
+  const { year, current, earlier } = shelveFilms(
+    [
+      { title: 'Kingsman', year: 2014, rating: 2.5, url: 'https://letterboxd.com/michaelb4/film/kingsman/', watchedDate: '2025-11-11' },
+      { title: 'X2', year: 2003, url: 'https://letterboxd.com/michaelb4/film/x2/', watchedDate: '2026-12-12' },
+      { title: 'F1', year: 2025, url: 'https://letterboxd.com/michaelb4/film/f1/', watchedDate: '2026-03-20' },
+    ],
+    [
+      { title: 'Knives Out', year: 2019, url: 'https://boxd.it/a', added: '2023-01-15' },
+      { title: 'Kingsman', year: 2014, url: 'https://boxd.it/k', added: '2023-01-14' },
+    ],
+  );
+  assert.equal(year, '2026');
+  assert.deepEqual(current.map((film) => film.title), ['X2', 'F1']);
+  assert.deepEqual(earlier, [
+    { title: 'Kingsman', year: 2014, rating: 2.5, url: 'https://letterboxd.com/michaelb4/film/kingsman/', added: '2025-11-11' },
+    { title: 'Knives Out', year: 2019, url: 'https://boxd.it/a', added: '2023-01-15' },
+  ]);
 });

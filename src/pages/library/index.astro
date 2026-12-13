@@ -5,8 +5,8 @@ import watching from '../../data/library/watching.json';
 import youtube from '../../data/library/youtube.json';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate } from '../../lib/dates';
-import { filmKey, parseLetterboxdExport } from '../../../scripts/library/letterboxd-export.mjs';
-import { filmDay, sortFilms } from '../../../scripts/library/letterboxd.mjs';
+import { parseLetterboxdExport } from '../../../scripts/library/letterboxd-export.mjs';
+import { filmDay, shelveFilms } from '../../../scripts/library/letterboxd.mjs';
 
 interface YoutubeVideo {
   id: string;
@@ -39,13 +39,13 @@ const exportFiles = import.meta.glob('../../data/library/letterboxd/*.csv', {
 }) as Record<string, string>;
 const exportFile = (name: string) =>
   Object.entries(exportFiles).find(([path]) => path.endsWith(`/${name}`))?.[1] ?? '';
-// Diary entries and films rated without a diary entry, newest first.
-const films = sortFilms(watching.films) as typeof watching.films;
-const recentKeys = new Set(films.map((film) => filmKey(film.title, film.year)));
-const alsoWatched = parseLetterboxdExport({
-  watched: exportFile('watched.csv'),
-  ratings: exportFile('ratings.csv'),
-}).filter((film) => !recentKeys.has(filmKey(film.title, film.year)));
+// This year's films get cards. Older diary films and the export share the collapsed list.
+const shelf = shelveFilms(
+  watching.films,
+  parseLetterboxdExport({ watched: exportFile('watched.csv'), ratings: exportFile('ratings.csv') }),
+);
+const films = shelf.current as typeof watching.films;
+const alsoWatched = shelf.earlier as { title: string; year?: number; rating?: number; url: string }[];
 const watchingCount = films.length + alsoWatched.length;
 
 const tabs = [
@@ -285,7 +285,7 @@ function added(value: string) {
     <section class="library-panel" id="panel-movies" data-panel="movies" role="tabpanel" aria-labelledby="tab-movies">
       <h2 class="library-panel-title">Movies</h2>
       {
-        films.length === 0 ? (
+        watching.films.length === 0 ? (
           <div class="library-empty">
             <h2>Nothing logged yet.</h2>
             <p>
@@ -300,7 +300,7 @@ function added(value: string) {
               </a>
               {watching.fetchedAt && <time datetime={watching.fetchedAt}>Updated {updated(watching.fetchedAt)}</time>}
             </div>
-            <h2 class="library-kicker">Recent films</h2>
+            <h2 class="library-kicker">{shelf.year ? `Films in ${shelf.year}` : 'Recent films'}</h2>
             <ul class="library-list">
               {films.map((film) => (
                 <li data-reveal>
@@ -337,7 +337,7 @@ function added(value: string) {
               alsoWatched.length > 0 && (
                 <details class="library-more">
                   <summary>
-                    <span class="library-more-label">Also watched</span>
+                    <span class="library-more-label">{shelf.year ? `Before ${shelf.year}` : 'Also watched'}</span>
                     <span class="library-count">{alsoWatched.length}</span>
                     <span class="library-more-icon" aria-hidden="true"></span>
                   </summary>
