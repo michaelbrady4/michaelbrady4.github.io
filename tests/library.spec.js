@@ -8,9 +8,8 @@ function readJson(name) {
 
 const reading = readJson('reading.json');
 const watching = readJson('watching.json');
-const youtube = readJson('youtube.json');
 
-// Covers come from Goodreads, Letterboxd, and YouTube. Serve a 1x1 PNG so the tests
+// Covers come from Goodreads and Letterboxd. Serve a 1x1 PNG so the tests
 // never depend on those hosts, and the broken-cover fallback does not replace the img.
 const PIXEL = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
@@ -18,24 +17,25 @@ const PIXEL = Buffer.from(
 );
 
 test.beforeEach(async ({ page }) => {
-  await page.route(/(gr-assets|ltrbxd|ytimg)\.com/, (route) =>
+  await page.route(/(gr-assets|ltrbxd)\.com/, (route) =>
     route.fulfill({ status: 200, contentType: 'image/png', body: PIXEL }),
   );
 });
 
-test('library is in the nav and the three shelves are tabs', async ({ page }) => {
+test('library is in the nav and the two shelves are tabs', async ({ page }) => {
   await page.goto('/library/');
   await expect(page.getByRole('heading', { level: 1, name: 'Library' })).toBeVisible();
   await expect(page.getByText('Books, films, and videos I want to remember.')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Library', exact: true })).toHaveAttribute('aria-current', 'page');
 
   const tabs = page.getByRole('tab');
-  await expect(tabs).toHaveCount(3);
+  await expect(tabs).toHaveCount(2);
   await expect(tabs.nth(0)).toHaveText(/Books/);
   await expect(tabs.nth(1)).toHaveText(/Movies/);
-  await expect(tabs.nth(2)).toHaveText(/YouTube/);
   await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('tab', { name: /From X/ })).toHaveCount(0);
+  await expect(page.getByRole('tab', { name: /YouTube/ })).toHaveCount(0);
+  await expect(page.locator('#panel-youtube')).toHaveCount(0);
 
   const chrome = await page
     .locator('h1, .library-tabs, .library-kicker, .library-empty')
@@ -120,37 +120,6 @@ test('watching shelf shows the Letterboxd diary', async ({ page }) => {
   }
 });
 
-test('youtube shelf follows the playlist file', async ({ page }) => {
-  await page.goto('/library/#youtube');
-  await expect(page.getByRole('tab', { name: /^YouTube/ })).toHaveAttribute('aria-selected', 'true');
-
-  if (!youtube.videos?.length) {
-    await expect(page.getByRole('heading', { name: 'No videos yet.' })).toBeVisible();
-    if (youtube.playlistUrl) {
-      await expect(page.getByRole('link', { name: 'Open the playlist' })).toHaveAttribute('href', youtube.playlistUrl);
-      await expect(page.getByText('It does not have any videos yet.')).toBeVisible();
-    } else {
-      await expect(page.getByText('A YouTube playlist will show up here.')).toBeVisible();
-    }
-    await expect(page.locator('#panel-youtube a[href*="youtube.com/watch"]')).toHaveCount(0);
-    expect(youtube.playlistUrl || '').not.toContain('si=');
-    return;
-  }
-
-  if (youtube.playlistUrl) {
-    await expect(page.getByRole('link', { name: 'YouTube playlist' })).toHaveAttribute('href', youtube.playlistUrl);
-  }
-  for (const video of youtube.videos) {
-    const card = page.locator('.library-row', {
-      has: page.getByRole('heading', { name: video.title, exact: true }),
-    });
-    await expect(card.getByRole('link', { name: video.title, exact: true })).toHaveAttribute('href', video.url);
-    if (video.channel) await expect(card.getByText(video.channel, { exact: true })).toBeVisible();
-    if (video.thumbnail) await expect(card.locator('img')).toHaveAttribute('src', video.thumbnail);
-    if (video.addedAt) await expect(card.getByText(/^Added /)).toBeVisible();
-  }
-});
-
 test('arrow keys move between shelves', async ({ page }) => {
   await page.goto('/library/');
   await page.getByRole('tab', { name: /^Books/ }).focus();
@@ -159,10 +128,7 @@ test('arrow keys move between shelves', async ({ page }) => {
   await expect(page.getByRole('tab', { name: /^Movies/ })).toBeFocused();
   await expect(page.getByRole('heading', { name: 'Recent films' })).toBeVisible();
   await page.keyboard.press('ArrowRight');
-  await expect(page.getByRole('tab', { name: /^YouTube/ })).toBeFocused();
-  if (!youtube.videos?.length) {
-    await expect(page.getByRole('heading', { name: 'No videos yet.' })).toBeVisible();
-  }
+  await expect(page.getByRole('tab', { name: /^Books/ })).toBeFocused();
 });
 
 test('old #reading and #watching links open the renamed tabs', async ({ page }) => {
@@ -228,4 +194,9 @@ test('movies add every film from the Letterboxd export, collapsed under the diar
   await expect(rows).toHaveCount(also.length);
   expect(await rows.locator('.library-compact-title').allTextContents()).toEqual(also.map((film) => film.title));
   await expect(rows.first()).toHaveAttribute('href', also[0].url);
+});
+
+test('an old #youtube link opens Books', async ({ page }) => {
+  await page.goto('/library/#youtube');
+  await expect(page.getByRole('tab', { name: /^Books/ })).toHaveAttribute('aria-selected', 'true');
 });

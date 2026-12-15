@@ -1377,8 +1377,8 @@ h3 {
   content: "";
   position: absolute;
   bottom: -1px;
-  left: calc(var(--tab) * 100% / 3);
-  width: calc(100% / 3);
+  left: calc(var(--tab) * 100% / 2);
+  width: calc(100% / 2);
   height: 2px;
   background: var(--mark);
   transition: left 460ms var(--ease-wipe);
@@ -1386,10 +1386,6 @@ h3 {
 
 .library[data-tab="movies"] .library-tabs {
   --tab: 1;
-}
-
-.library[data-tab="youtube"] .library-tabs {
-  --tab: 2;
 }
 
 .library.is-tabbed .library-tabs {
@@ -1428,8 +1424,7 @@ h3 {
 }
 
 .library[data-tab="books"] .library-tab[data-tab-target="books"],
-.library[data-tab="movies"] .library-tab[data-tab-target="movies"],
-.library[data-tab="youtube"] .library-tab[data-tab-target="youtube"] {
+.library[data-tab="movies"] .library-tab[data-tab-target="movies"] {
   color: var(--ink);
 }
 
@@ -1438,8 +1433,7 @@ h3 {
 }
 
 .library.is-tabbed[data-tab="books"] [data-panel="books"],
-.library.is-tabbed[data-tab="movies"] [data-panel="movies"],
-.library.is-tabbed[data-tab="youtube"] [data-panel="youtube"] {
+.library.is-tabbed[data-tab="movies"] [data-panel="movies"] {
   display: block;
 }
 
@@ -1551,15 +1545,6 @@ h3 {
 
 .library-row.is-film {
   grid-template-columns: 4.15rem minmax(0, 1fr);
-}
-
-.library-row.is-video {
-  grid-template-columns: 8.75rem minmax(0, 1fr);
-}
-
-.library-row.is-video .library-media img,
-.library-row.is-video .library-media-fallback {
-  aspect-ratio: 16 / 9;
 }
 
 .library-row > div {
@@ -1876,10 +1861,6 @@ h3 {
     gap: 0.75rem;
     padding: 0.8rem 0;
   }
-
-  .library-row.is-video {
-    grid-template-columns: 6.6rem minmax(0, 1fr);
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1893,8 +1874,7 @@ h3 {
   }
 
   .library.is-tabbed[data-tab="books"] [data-panel="books"],
-  .library.is-tabbed[data-tab="movies"] [data-panel="movies"],
-  .library.is-tabbed[data-tab="youtube"] [data-panel="youtube"] {
+  .library.is-tabbed[data-tab="movies"] [data-panel="movies"] {
     animation: panel-rise 620ms var(--ease) backwards;
   }
 }

@@ -2,20 +2,10 @@
 import StarRating from '../../components/StarRating.astro';
 import reading from '../../data/library/reading.json';
 import watching from '../../data/library/watching.json';
-import youtube from '../../data/library/youtube.json';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate } from '../../lib/dates';
 import { filmKey, parseLetterboxdExport } from '../../../scripts/library/letterboxd-export.mjs';
 import { filmDay, sortFilms } from '../../../scripts/library/letterboxd.mjs';
-
-interface YoutubeVideo {
-  id: string;
-  title: string;
-  url: string;
-  channel?: string;
-  thumbnail?: string;
-  addedAt?: string;
-}
 
 interface Book {
   id: string;
@@ -26,7 +16,6 @@ interface Book {
 }
 
 
-const videos = youtube.videos as YoutubeVideo[];
 const wantToRead = ((reading as { wantToRead?: Book[] }).wantToRead ?? []) as Book[];
 const readingCount = reading.currentlyReading.length + reading.read.length;
 
@@ -51,7 +40,6 @@ const watchingCount = films.length + alsoWatched.length;
 const tabs = [
   { id: 'books', label: 'Books', count: readingCount },
   { id: 'movies', label: 'Movies', count: watchingCount },
-  { id: 'youtube', label: 'YouTube', count: videos.length },
 ];
 
 function updated(value: string | undefined) {
@@ -62,13 +50,9 @@ function watched(value: string) {
   return formatDate(new Date(`${value}T00:00:00Z`));
 }
 
-function added(value: string) {
-  const date = value.length === 10 ? `${value}T00:00:00Z` : value;
-  return formatDate(new Date(date));
-}
 ---
 
-<BaseLayout title="Library" description="Books, films, and videos from Michael Brady.">
+<BaseLayout title="Library" description="Books and films from Michael Brady.">
   <div class="page library" id="library" data-tab="books">
     <script is:inline>
       (function () {
@@ -78,7 +62,7 @@ function added(value: string) {
         var aliases = { reading: 'books', watching: 'movies' };
         var hash = (location.hash || '').replace('#', '');
         var name = aliases[hash] || hash;
-        var known = name === 'books' || name === 'movies' || name === 'youtube';
+        var known = name === 'books' || name === 'movies';
         if (known && name !== hash) history.replaceState(null, '', '#' + name);
         root.classList.add('is-tabbed');
         root.setAttribute('data-tab', known ? name : 'books');
@@ -360,66 +344,9 @@ function added(value: string) {
       }
     </section>
 
-    <section class="library-panel" id="panel-youtube" data-panel="youtube" role="tabpanel" aria-labelledby="tab-youtube">
-      <h2 class="library-panel-title">YouTube</h2>
-      {
-        videos.length === 0 ? (
-          <div class="library-empty">
-            <h2>No videos yet.</h2>
-            {
-              youtube.playlistUrl ? (
-                <p>
-                  <a class="draw-link" href={youtube.playlistUrl} target="_blank" rel="noopener noreferrer">Open the playlist</a>. It does not have any videos yet.
-                </p>
-              ) : (
-                <p>A YouTube playlist will show up here.</p>
-              )
-            }
-          </div>
-        ) : (
-          <>
-            <div class="library-section-head">
-              {
-                youtube.playlistUrl && (
-                  <a class="draw-link" href={youtube.playlistUrl} target="_blank" rel="noopener noreferrer">
-                    YouTube playlist
-                  </a>
-                )
-              }
-              {youtube.fetchedAt && <time datetime={youtube.fetchedAt}>Updated {updated(youtube.fetchedAt)}</time>}
-            </div>
-            <h2 class="library-kicker">Playlist</h2>
-            <ul class="library-list">
-              {videos.map((video) => (
-                <li data-reveal>
-                  <article class="library-row is-video">
-                    <a class="library-media" href={video.url} tabindex="-1" aria-hidden="true" target="_blank" rel="noopener noreferrer">
-                      {video.thumbnail ? (
-                        <img src={video.thumbnail} alt="" width="160" height="90" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
-                      ) : (
-                        <span class="library-media-fallback"></span>
-                      )}
-                    </a>
-                    <div>
-                      <h3>
-                        <a href={video.url} target="_blank" rel="noopener noreferrer">
-                          {video.title}
-                        </a>
-                      </h3>
-                      {video.channel && <p class="library-by">{video.channel}</p>}
-                      {video.addedAt && <p class="library-by">Added {added(video.addedAt)}</p>}
-                    </div>
-                  </article>
-                </li>
-              ))}
-            </ul>
-          </>
-        )
-      }
-    </section>
     <script is:inline>
       (function () {
-        // Covers come from Goodreads, Letterboxd, and YouTube. If one fails, show the plain tile.
+        // Covers come from Goodreads and Letterboxd. If one fails, show the plain tile.
         function fallback(img) {
           var tile = document.createElement('span');
           tile.className = 'library-media-fallback';

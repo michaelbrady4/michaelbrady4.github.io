@@ -2,17 +2,16 @@
 
 Product requirements, architecture, and past choices are in [PRD.md](PRD.md), [ARCHITECTURE.md](ARCHITECTURE.md), and [DECISIONS.md](DECISIONS.md). This file is only how the nightly library job is fed.
 
-The library page has three shelves.
+The library page has two shelves.
 
 - **Books** is your Goodreads shelf. Want to Read sits under Read, collapsed.
 - **Movies** is your recent Letterboxd diary, newest watch first, then every other film you marked watched, from your Letterboxd export, collapsed.
-- **YouTube** is a public playlist.
 
-None of these need a secret. Nothing on the page is made up.
+Neither needs a secret. Nothing on the page is made up.
 
-A GitHub Action named **Update library** runs every night at 7:15 UTC. You can also run it by hand from the Actions tab. It commits `reading.json`, `watching.json`, and `youtube.json` when they change, then starts **Deploy to GitHub Pages** so the live site shows the new data. It leaves `youtube.json` alone when the playlist id is blank.
+A GitHub Action named **Update library** runs every night at 7:15 UTC. You can also run it by hand from the Actions tab. It commits `reading.json` and `watching.json` when they change, then starts **Deploy to GitHub Pages** so the live site shows the new data.
 
-The job only keeps links and images on the hosts each service really uses (Goodreads and gr-assets, Letterboxd and ltrbxd, YouTube). Anything else in a feed is dropped.
+The job only keeps links and images on the hosts each service really uses (Goodreads and gr-assets, Letterboxd and ltrbxd). Anything else in a feed is dropped.
 
 If main is protected, allow GitHub Actions to update it, or the shelves will not refresh. In the repo, that setting is under **Settings → Rules → Rulesets** (or branch protection): permit the `github-actions` bot, or the Actions token, to bypass the rule.
 
@@ -33,35 +32,3 @@ Films marked watched before the diary, or without a diary entry, come from a one
 
 A line that only says "Watched on [date]" is Letterboxd's placeholder, so it is not shown as a review.
 
-## YouTube
-
-This shelf reads the free public playlist feed:
-
-`https://www.youtube.com/feeds/videos.xml?playlist_id=PLAYLIST_ID`
-
-The id is stored in `src/data/library/youtube.json`. It is `PLD8-d1TMwYyA`, taken from `https://www.youtube.com/playlist?list=PLD8-d1TMwYyA`. The `si` share token is not stored.
-
-On 26 Nov 2026 the feed returned HTTP 200 with a public Atom document. The playlist title is Website, the author is Michael Brady, and there are no `<entry>` elements. The playlist page says "No videos in this playlist yet." The tab stays empty until a video is added. The nightly job will pick videos up after that.
-
-To point the shelf at a different playlist:
-
-1. On YouTube, create a playlist and set its visibility to Public.
-2. Open the playlist. The address looks like `https://www.youtube.com/playlist?list=PLxxxxxxxxxxxx`.
-3. Copy the part after `list=`. You can also copy the whole playlist URL.
-4. Put that value in `playlistId` inside `src/data/library/youtube.json`:
-
-```json
-{
-  "playlistId": "PLxxxxxxxxxxxx",
-  "playlistUrl": "",
-  "videos": []
-}
-```
-
-5. Commit that file to main, or run **Update library** from the Actions tab.
-
-The next run fills in the videos. Each row shows the thumbnail, title, channel, and the date the video was added to the feed, and the title links to the video.
-
-YouTube's playlist feed returns the latest 15 videos. A longer playlist will not show older entries through this feed.
-
-If `playlistId` is blank or missing, the job logs a skip and does not call YouTube. A bad id fails the job, so the previous file is left as it was.

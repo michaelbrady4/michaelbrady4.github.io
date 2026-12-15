@@ -114,7 +114,7 @@ Letterboxd's RSS order is publish order, which put Primetime (watched 2026-10-22
 
 ## 2026-11-27: Library tabs are Books, Movies, and YouTube
 
-Michael renamed the tabs so all three name what is on the shelf, instead of two activities and a platform. He chose Movies over Films for the tab, and asked to keep "films" inside the tab ("Recent films") and in the page subtitle, matching Letterboxd. The YouTube tab stays visible while the playlist is empty. Tab ids and hashes became `books` and `movies`. `#reading` and `#watching` are aliases, so older links and the earlier homepage Lately links still land on the right tab. This replaces the 2026-11-26 entry below that made Reading the default: the default is now Books.
+Michael renamed the tabs so all three name what is on the shelf, instead of two activities and a platform. He chose Movies over Films for the tab, and asked to keep "films" inside the tab ("Recent films") and in the page subtitle, matching Letterboxd. The YouTube tab stays visible while the playlist is empty. Tab ids and hashes became `books` and `movies`. `#reading` and `#watching` are aliases, so older links and the earlier homepage Lately links still land on the right tab. This replaces the 2026-11-26 entry below that made Reading the default: the default is now Books. The YouTube tab was removed on 2026-12-15, see below.
 
 ## 2026-11-27: Shorter bio, less about AI assistants
 
@@ -155,3 +155,7 @@ Michael asked to cut the line about liking how things work under the hood and th
 ## 2026-12-13: Theme switch grows from the button, and the button joins the name on mobile
 
 Michael asked for the theme animation to match a post on X (a theme switch demo). The post could not be loaded from the build environment, so the switch was changed to the common form of that effect: the new theme grows as a circle from the center of the theme button until it covers the viewport (`theme-reveal`, 720ms, `--ease-wipe`). It replaces the sunrise wipe. Reduced motion still switches instantly. Michael also asked for the button to sit higher on mobile, in line with the name, so at 760px and below `.nav-end` uses `display: contents`, the button takes the top row beside the name, and the links fill the row below.
+
+## 2026-12-15: Library is Books and Movies only
+
+Michael asked to delete the YouTube section and keep Books and Movies as the only shelves. The Website playlist never had a video, so the tab only ever showed an empty state. The tab, `src/data/library/youtube.json`, `scripts/library/youtube.mjs` and its test, the YouTube step in the nightly job, and the homepage Lately video card were removed. An old `#youtube` link now opens Books. To bring videos back, restore those files from git history (last present at `7458868`).
