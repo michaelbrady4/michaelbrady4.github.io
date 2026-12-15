@@ -8,39 +8,19 @@ This is Michael Brady's personal site: [https://michaelbrady4.github.io](https:/
 
 Michael is an AI product manager at C3 AI (`src/site.ts`). The site is a personal brand for a move into consumer AI, aimed at people in San Francisco and New York. It should show the work, the taste, and the writing, in his voice.
 
-The homepage bio is the public introduction. It is three short paragraphs in `src/site.ts`: the C3 AI role and agentic products with a data science and engineering background, degrees from the University of Colorado Boulder and Hood College, and an invitation to people in the DC area interested in AI, tech, startups, health, or fitness to reach out for a chat. The first paragraph is also the default meta description.
+The homepage introduces him in two short pieces of copy from `src/site.ts`: the lede ("Product manager at C3 AI, working on agentic AI. Below is what I’m reading, watching and building.") and a caption next to the portrait (the DC area, a start in data science and software engineering before product, and an invitation to talk about AI, startups, health, or fitness). The longer bio in the same file is three short paragraphs: the C3 AI role and agentic products with a data science and engineering background, degrees from the University of Colorado Boulder and Hood College, and an invitation to people in the DC area to reach out. It is not shown on the page since 2026-12-15. Its first paragraph is the default meta description, and its facts back the homepage structured data.
 
 ## Requirements
 
-### Sleek, modern, technical look
+### Distinct, designed look: Visible grid
 
-**Requirement.** Crisp sans serif, a paper-and-ink palette, white panels on a cream page, motion that feels like things settling into place, and a light/dark toggle.
+**Requirement.** The site should look designed by one person and not like a generated template. It shows the layout grid on screen, uses big editorial type and Michael's own data (books, films, projects) as the visuals, and moves in ways that belong to each section. It has light and dark, and works with reduced motion.
 
-**Status.** Shipped, 2026-11-26, pull request #4. Restyled 2026-12-04 (paper and ink).
+**Status.** Shipped 2026-12-15, pull request #26. Michael approved the direction the same day from an interactive prototype.
 
-**How it is fulfilled.**
+**How it is fulfilled.** [docs/DESIGN.md](DESIGN.md) is the spec, and `src/styles/global.css` holds the exact values: a drawn 12-column grid with a Grid switch, Newsreader and Schibsted Grotesk (self-hosted), a cool gray page with one blue and a measurement red, square corners, hairline rows, a bookshelf of Goodreads spines, a row of Letterboxd ticket stubs, project rows with text links, and per-section motion. The theme button stays in the header next to the Grid switch. [docs/design/prototype/index.html](design/prototype/index.html) is the approved concept, kept for reference. Tests: `tests/home-and-meta.spec.js`, `tests/theme-toggle.spec.js`.
 
-- Type: self-hosted Geist (`public/fonts/geist-latin-wght-normal.woff2`) for text and display, Geist Mono (`public/fonts/geist-mono-latin-wght-normal.woff2`) for small uppercase labels, dates, counts, and code, and Source Serif 4 (`public/fonts/source-serif-4-latin-wght-normal.woff2`) for page ledes and blog prose. Display headings are 700 weight at -0.04em. All three are applied in `src/styles/global.css`.
-- Palette: four colors. White `#FFFFFF` panels, cream `#F7F6F3` page, warm ink `#37352F` for text and the hero frame, and blue `#0075DE` for action (links use `#0066C2` so they pass 4.5:1 on every surface). Dark mode is the inverse: `#191919` page, `#202020` panels, `#EBEBEA` ink, `#529CCA` links. Inline code is red (`#C9372C`, `#FF7369` in dark). There are no gradients on the page or in the social preview images.
-- Layout: each homepage section and each page sits in a white panel with a hairline border and 12px corners. The homepage intro panel is framed in ink. A panel can open with a row of two mono labels. Lists inside panels are rows split by hairlines.
-- Radius scale: 4px blocks (covers, inline code), 6px buttons, 10 to 12px callouts and panels, full pills for tags (Private).
-- Motion, all off under `prefers-reduced-motion: reduce`:
-  1. First light: content rises in and settles from a pale gray to its own color (`.reveal`).
-  2. Theme switch: the new theme grows as a circle from the theme button until it covers the page (a view transition with the `theme-reveal` class).
-  3. Link underline: a blue line draws in from the left and leaves to the right.
-  4. Rows: a gray tint fills from the bottom and the title steps in 4px.
-  5. Page change: the page content rises in under a still header and footer (cross-document view transitions).
-  6. Library tabs: the mark slides under the active tab and the panel rises in.
-  7. Theme button: the moon sets below the rim as the sun rises, and back.
-- Theme: `data-theme` of `light` or `dark`. A saved choice (`localStorage` key `theme`) wins. Otherwise the device setting decides, and an open page follows it when it changes. The control is the button in `src/components/SiteHeader.astro`. On screens 760px wide or less it sits on the same line as the name, and the nav links take the row below. Test: `tests/theme-toggle.spec.js`.
-
-### Clean, minimal, handmade
-
-**Requirement.** The site should look clean and minimal, and handmade. It should not look like a generic generated template.
-
-**Status.** Shipped as the direction of pull request #4. Ongoing: every later page (projects, library) reuses those tokens and row patterns instead of introducing a new visual system. The 2026-12-04 restyle dropped the background glows and gradient bars, which read as generated, and moved to flat white panels on a cream page.
-
-**How it is fulfilled.** One stylesheet (`src/styles/global.css`). Shared pieces: `BaseLayout.astro`, `SiteHeader.astro`, `ProjectCard.astro`, library rows in `src/pages/library/index.astro`. No component library and no illustration set.
+**Replaced.** "Sleek, modern, technical look" and "Clean, minimal, handmade" as built in pull request #4 and the 2026-12-04 paper-and-ink restyle (Geist, cream page, white panels, mono labels, first-light and scroll reveals, circle theme reveal) are OBE. Their details were removed from this file. See the 2026-12-15 entry in [DECISIONS.md](DECISIONS.md).
 
 ### No em dashes in copy
 
@@ -54,44 +34,44 @@ The homepage bio is the public introduction. It is three short paragraphs in `sr
 
 **Requirement.** The header brand is the name alone, linking home. It is deliberately distinct from jackraines.blog: no large M monogram, and no photo avatar in the header. The orb was removed from the header and from the favicon on 2026-12-04.
 
-**Status.** Shipped, 2026-11-26, pull request #4.
+**Status.** Shipped, 2026-11-26, pull request #4. Favicon redrawn 2026-12-15, pull request #26.
 
-**How it is fulfilled.** `src/components/SiteHeader.astro` shows `{site.name}`, which links home. `public/favicon.svg` is a rounded 32x32 tile in warm ink `#37352F` with "MB" in white Geist SemiBold, drawn as paths so it does not depend on an installed font. The social preview images (`src/lib/og.ts`) draw the same tile next to the name. The orb is gone from the site. The portrait is only on the homepage (`src/assets/michael.jpg` in `src/pages/index.astro`). The sequence inside #4 (monogram, then photo crop, then name only, then orb) and the later removal of the orb from the header and the favicon are recorded in [DECISIONS.md](DECISIONS.md).
+**How it is fulfilled.** `src/components/SiteHeader.astro` shows `{site.name}`, which links home. `public/favicon.svg` is a square 32x32 tile in blue `#0067e7` with "MB" in white Schibsted Grotesk SemiBold, drawn as paths so it does not depend on an installed font. The social preview images (`src/lib/og.ts`) draw the same tile next to the name. The orb is gone from the site. The portrait is only on the homepage (`src/assets/michael.jpg` in `src/pages/index.astro`), toned to grayscale. The sequence inside #4 (monogram, then photo crop, then name only, then orb), the later removal of the orb from the header and the favicon, and the switch from the rounded warm-ink tile to the blue square are recorded in [DECISIONS.md](DECISIONS.md).
 
 ### Projects
 
-**Requirement.** A Projects section and page. Every card has a short description and a live link. Private repos use a distinct card: a lock, the label Private, and no GitHub link. Public cards also have a Code link. Any card can also link to a post announcing the project (Post on X). The newest project goes first.
+**Requirement.** A Projects section and page. Every project is a row with a short description and a live link. Private repos have no GitHub link, and on the Projects page they say "Code is private" instead. Public rows also have a Code link. Any row can also link to a post announcing the project (Post on X). The newest project goes first.
 
 Current projects:
 
 | Name | Visibility | Live | Code | Post |
 | --- | --- | --- | --- | --- |
-| Taste Notes | private | https://taste-notes-nine.vercel.app | none on the card | https://x.com/brady__michael/status/2132630380025131499 |
+| Taste Notes | private | https://taste-notes-nine.vercel.app | none on the row | https://x.com/brady__michael/status/2132630380025131499 |
 | What We Watchin? | public | https://what-we-watchin.vercel.app | https://github.com/michaelbrady4/what-we-watchin | none |
-| Vinnie's Wheel | private | https://vinnies-wheel.vercel.app | none on the card | none |
-| Lorémon | private | https://loremon.vercel.app | none on the card | none |
+| Vinnie's Wheel | private | https://vinnies-wheel.vercel.app | none on the row | none |
+| Lorémon | private | https://loremon.vercel.app | none on the row | none |
 | Valentine 2026 | public | https://valentine-2026-green.vercel.app | https://github.com/michaelbrady4/valentine-2026 | none |
-| Wedding Website | private | https://byard-dacunto-wedding.vercel.app | none on the card | none |
+| Wedding Website | private | https://byard-dacunto-wedding.vercel.app | none on the row | none |
 
-**Status.** Shipped, 2026-11-26, pull request #4.
+**Status.** Shipped, 2026-11-26, pull request #4. Cards became rows on 2026-12-15, pull request #26.
 
-**How it is fulfilled.** Data: `src/projects.ts`. Card: `src/components/ProjectCard.astro` (`is-private`, lock SVG, "Private", Code link only when `visibility` is `public`, Post on X link only when `post` is set). Page: `src/pages/projects/index.astro`. Test: `tests/projects.spec.js`.
+**How it is fulfilled.** Data: `src/projects.ts`. Row: `src/components/ProjectRow.astro` (the name links to the live site; "Live site" always, "Code" only when `visibility` is `public`, "Post on X" only when `post` is set; `showPrivate` adds "Code is private" for private repos). Page: `src/pages/projects/index.astro`. Test: `tests/projects.spec.js`.
 
-### Homepage project preview
+### Homepage Building section
 
-**Requirement.** The homepage shows Selected projects, using the same cards, with a link to the full page.
+**Requirement.** The homepage lists every project under Building, as the same rows as the Projects page.
 
-**Status.** Shipped, 2026-11-26, pull request #4.
+**Status.** Shipped, 2026-11-26, pull request #4, as Selected projects. Became Building on 2026-12-15, pull request #26.
 
-**How it is fulfilled.** `src/pages/index.astro` section `.project-preview`, heading "Selected projects", link "All projects" to `/projects/`. The same `projects` array and `ProjectCard` (heading level 3).
+**How it is fulfilled.** `src/pages/index.astro` section `#building`, with the same `projects` array and `ProjectRow` (heading level 3). It shows every project, so there is no "All projects" link. The Projects page is in the nav. Test: `tests/projects.spec.js`.
 
-### Homepage Lately strip
+### Homepage Reading and Watching
 
-**Requirement.** The homepage shows what Michael is reading and watching right now, from the real library data, with a link into the library.
+**Requirement.** The homepage shows what Michael is reading and watching, from the real library data, with links into the library and to his profiles.
 
-**Status.** Shipped, 2026-11-27.
+**Status.** Shipped, 2026-11-27, as the Lately strip. Replaced on 2026-12-15, pull request #26, by the Reading shelf and the Watching stubs.
 
-**How it is fulfilled.** `src/components/Lately.astro`, placed between the bio and Selected projects in `src/pages/index.astro`. It shows the current book (or the latest read book) and the latest film with its rating and watched date. Each card links to its tab on `/library/`. A shelf with no rows is left out. Nothing is typed in by hand. Test: `tests/home-and-meta.spec.js`.
+**How it is fulfilled.** In `src/pages/index.astro`. Reading: the book being read, leaning at the left end and named in the note, then every book on the read shelf of `reading.json` as a spine, most recently read first. The sync fetches that shelf sorted by date read. A spine opens a card with the full title, author, Michael's rating, and his review when there is one. "All books" opens `/library/#books`, and "Goodreads" opens his profile. Watching: the last 12 films by `sortFilms`, as ticket stubs with the title, year, a rating bar, the watched date, and stars, each linking to its Letterboxd entry. "All films" opens `/library/#movies`, and "Letterboxd" opens his profile. With no books or no films, the section shows a one-line note instead. Nothing is typed in by hand. Test: `tests/home-and-meta.spec.js`.
 
 ### Social previews and search
 
@@ -99,7 +79,7 @@ Current projects:
 
 **Status.** Shipped, 2026-11-27.
 
-**How it is fulfilled.** Build-time 1200x630 PNGs at `/og/<page>.png`, drawn by `src/lib/og.ts` in the site's own style (a white panel framed in ink on cream, the MB tile from the favicon, Geist) and rendered with resvg. Every page and every blog post gets one. Tags are written in `src/layouts/BaseLayout.astro`. `@astrojs/sitemap` writes the sitemap, `public/robots.txt` points to it, and the homepage has a schema.org `Person` built from `src/site.ts`. No paid service. Test: `tests/home-and-meta.spec.js`.
+**How it is fulfilled.** Build-time 1200x630 PNGs at `/og/<page>.png`, drawn by `src/lib/og.ts` and rendered with resvg, in the Visible grid style: the gray page, the 12 drawn columns, the MB tile and the name, the title in Newsreader, and a red "1200 × 630" ruler. Every page and every blog post gets one. Tags are written in `src/layouts/BaseLayout.astro`. `@astrojs/sitemap` writes the sitemap, `public/robots.txt` points to it, and the homepage has a schema.org `Person` built from `src/site.ts`. No paid service. Test: `tests/home-and-meta.spec.js`.
 
 ### Library
 
@@ -117,7 +97,7 @@ Current projects:
 - Watching data: `src/data/library/watching.json` (16 films on 11 Dec 2026: 10 diary films and 6 rated without a diary entry, from the activity page). Fetch, merge, and sort: `scripts/library/letterboxd.mjs` (`mergeFilms`, `sortFilms`). The row shows `filmDay` (the watched date, or the UTC day of `loggedAt`) via `formatDate` in `src/lib/dates.ts`. Export: `src/data/library/letterboxd/*.csv`, read at build time by `scripts/library/letterboxd-export.mjs` (`parseLetterboxdExport`). The export has 122 films, 114 rated. 8 are in the diary, so "Also watched" lists 114 and the Movies number is 122. If the CSVs are removed, "Also watched" is hidden and the Movies number is the diary alone.
 - Tests: `tests/library.spec.js` and `scripts/library/*.test.mjs`.
 
-The page is distinct from jackraines.blog/library because that page is one chronological link list. This one is tabbed shelves with covers, ratings, and the site's card styling.
+The page is distinct from jackraines.blog/library because that page is one chronological link list. This one is tabbed shelves with covers, ratings, and the site's hairline rows.
 
 ### Nightly data update
 
@@ -141,7 +121,7 @@ The page is distinct from jackraines.blog/library because that page is one chron
 
 **Status.** Removed, 2026-11-26, pull request #6. It had shipped in pull request #5.
 
-**How it is fulfilled.** The current tree has no From X tab, no bookmark JSON, and no X OAuth scripts. `docs/library-setup.md` does not describe an X setup. The homepage profile icon to X remains (`src/site.ts` `links.x`). That is not the bookmarks API.
+**How it is fulfilled.** The current tree has no From X tab, no bookmark JSON, and no X OAuth scripts. `docs/library-setup.md` does not describe an X setup. The footer link to X remains (`src/site.ts` `links.x`). That is not the bookmarks API.
 
 ### Raindrop.io
 
@@ -177,6 +157,11 @@ Other ideas belong in this section only after Michael asks for them. Do not trea
 
 ### 2026-12-15
 
+- Site rebuilt in the Visible grid design, pull request #26. A 12-column grid is drawn on every page, with a Grid switch (and the G key) that hides it. Newsreader and Schibsted Grotesk replace Geist, Geist Mono, and Source Serif 4. The page is a cool gray with one blue and a measurement red, square corners, and hairline rows. The theme button stays next to the Grid switch, and the new theme grows out of it as a square. The favicon is a square blue MB tile, the social preview images are redrawn, and the portrait is toned to grayscale.
+- Homepage: a lede and a caption replace the bio on the page. A shelf of Goodreads spines (Reading) and a row of Letterboxd ticket stubs (Watching) replace the Lately strip. Building lists every project. The name, the grid, and the photo play a short intro when a visitor lands on the page. The copy email button is gone, and the X and LinkedIn links moved to the footer as text links.
+- The homepage shelf runs from the most recently read book on the left, with the book being read leaning at the left end. Michael asked for that order.
+- Projects, Library, Blog, and 404 use the same page pattern: the page name on the left and the content on the right. Project cards became rows, and private ones say "Code is private" on the Projects page.
+- Design system written down in `docs/DESIGN.md`, with the approved prototype in `docs/design/prototype/`. The paper-and-ink system is OBE and its fonts, styles, and components were removed.
 - Library: YouTube tab removed at Michael's request. The page has two shelves, Books and Movies. The YouTube data file, playlist fetcher, its tests, and its step in the nightly job are gone, and the homepage Lately strip no longer has a saved video card.
 
 ### 2026-12-04

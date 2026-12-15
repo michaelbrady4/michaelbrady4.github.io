@@ -10,8 +10,9 @@ Static site. Astro 7 compiles pages to HTML in `dist`. GitHub Pages serves that 
 - Node `>=22.23.4`. The deploy and library workflows pin `22.23.4` because Astro 7 refused an older 22.x patch.
 - TypeScript via `astro/tsconfigs/strict` (`tsconfig.json`)
 - Playwright `^1.64.1` for browser tests. `playwright.config.js` uses Chrome (`channel: 'chrome'`), `baseURL` `http://127.0.0.1:4321`, and a web server command of `npm run build && npm run preview -- --ignore-lock`. Astro 7 moves `astro preview` to the background when it detects a coding agent, which made Playwright report that the server exited early. `--ignore-lock` turns that off.
-- Self-hosted Geist Sans and Geist Mono: `public/fonts/geist-latin-wght-normal.woff2` and `public/fonts/geist-mono-latin-wght-normal.woff2` (from `@fontsource-variable/geist-mono` 5.3.0, latin subset, copied in, not installed), SIL Open Font License in `public/fonts/OFL.txt`
-- Self-hosted Source Serif 4: `public/fonts/source-serif-4-latin-wght-normal.woff2` (from `@fontsource-variable/source-serif-4` 5.3.1, latin subset, copied in, not installed), SIL Open Font License in `public/fonts/OFL-source-serif-4.txt`
+- Self-hosted Newsreader: `public/fonts/newsreader-latin-opsz-normal.woff2` (weight and optical size axes) and `public/fonts/newsreader-latin-wght-italic.woff2`, from `@fontsource-variable/newsreader` 5.3.1, latin subset, copied in, not installed. SIL Open Font License in `public/fonts/OFL-newsreader.txt`
+- Self-hosted Schibsted Grotesk: `public/fonts/schibsted-grotesk-latin-wght-normal.woff2`, cut with `pyftsubset` from the Google Fonts source (`SchibstedGrotesk[wght].ttf`) to the same latin range plus the arrows U+2190 to U+2199, so ↗, ←, and → draw in the font. SIL Open Font License in `public/fonts/OFL-schibsted-grotesk.txt`
+- Social card fonts: static TTF cuts in `src/og/fonts/` (`Newsreader-Light.ttf` at weight 300 and optical size 72, `SchibstedGrotesk-Regular.ttf`, `SchibstedGrotesk-SemiBold.ttf`), made from the same variable fonts with fontTools `varLib.instancer`, with their license files. Build time only.
 
 ## Folder map
 
@@ -19,20 +20,21 @@ Static site. Astro 7 compiles pages to HTML in `dist`. GitHub Pages serves that 
 .github/workflows/deploy.yml     build and publish to GitHub Pages
 .github/workflows/library.yml    nightly feed sync
 docs/                            PRD, design system, architecture, decisions, library setup
-public/favicon.svg               "MB" tile in warm ink, the favicon (not shown in the header)
-public/fonts/                    Geist, Geist Mono, and Source Serif 4 (woff2, served to browsers)
+docs/design/prototype/           approved concept of the Visible grid design (index.html, toned portrait)
+public/favicon.svg               "MB" in white on a square blue tile, the favicon (not shown in the header)
+public/fonts/                    Newsreader and Schibsted Grotesk (woff2, served to browsers)
 public/robots.txt                allows everything, points at the sitemap
 scripts/library/                 Node fetchers and unit tests
-src/assets/michael.jpg           homepage portrait
-src/components/                  header, footer, social, project card, stars, Lately strip
+src/assets/michael.jpg           homepage portrait, toned to grayscale
+src/components/                  header, footer, project row, external link, section name, stars
 src/content/blog/                Markdown posts (empty aside from .gitkeep)
 src/data/library/                committed JSON for reading and watching, and the Letterboxd export folder
-src/layouts/BaseLayout.astro     document shell, theme boot, reveal motion
+src/layouts/BaseLayout.astro     document shell, drawn grid, theme and grid boot, homepage intro flag
 src/lib/                         date formatting, blog loading, social preview images (og.ts)
-src/og/fonts/                    Geist Regular and SemiBold TTF, build time only, for og.ts
+src/og/fonts/                    Newsreader Light and Schibsted Grotesk TTF, build time only, for og.ts
 src/pages/                       routes
 src/projects.ts                  project list
-src/site.ts                      name, bio, email, profile links
+src/site.ts                      name, lede, caption, bio, email, profile links
 src/styles/global.css            tokens, layout, components
 tests/                           Playwright
 ```
@@ -41,8 +43,8 @@ tests/                           Playwright
 
 | Route | File | What it renders |
 | --- | --- | --- |
-| `/` | `src/pages/index.astro` | Portrait, bio from `src/site.ts`, social links, Selected projects |
-| `/projects/` | `src/pages/projects/index.astro` | Every project in `src/projects.ts` |
+| `/` | `src/pages/index.astro` | Lede, name, caption, and portrait from `src/site.ts`, then Reading (Goodreads spines), Watching (Letterboxd stubs), and Building (every project) |
+| `/projects/` | `src/pages/projects/index.astro` | Every project in `src/projects.ts`, as rows |
 | `/library/` | `src/pages/library/index.astro` | Tabs: Books and Movies (`#books`, `#movies`). Default is Books, and any other hash, including the retired `#youtube`, opens Books. Old `#reading` and `#watching` links open Books and Movies and the address is updated. |
 | `/blog/` | `src/pages/blog/index.astro` | Post list, or "Posts coming soon." |
 | `/blog/<slug>/` | `src/pages/blog/[...slug].astro` | One Markdown post |
@@ -50,33 +52,37 @@ tests/                           Playwright
 | `/og/<slug>.png` | `src/pages/og/[...slug].png.ts` | 1200x630 social preview: `home`, `projects`, `library`, `blog`, and `blog/<post id>` |
 | `/sitemap-index.xml` | `@astrojs/sitemap` | Sitemap for search engines |
 
-`src/components/ProjectCard.astro` is used on the homepage (`heading="h3"`) and the projects page (default `h2`). A public project (`visibility: 'public'` in `src/projects.ts`) gets a live link and a Code link. A private project gets the live link, the class `is-private`, a lock icon, and the label Private. The card template does not render a GitHub link unless `visibility` is `public`. Any project with a `post` URL also gets a "Post on X" link.
+`src/components/ProjectRow.astro` is used on the homepage (`heading="h3"`) and the Projects page (default `h2`, with `showPrivate`). The project name links to the live site, and every row has a "Live site" link. A public project (`visibility: 'public'` in `src/projects.ts`) also gets a "Code" link. A private project gets the class `is-private` and no GitHub link, and with `showPrivate` the text "Code is private". Any project with a `post` URL also gets a "Post on X" link.
 
-`src/components/SiteHeader.astro` is the name, Home, Projects, Library, Blog, and the theme button. `SiteFooter.astro` is the name in bold and the year in a mono label. `SocialLinks.astro` is the homepage row: X profile, LinkedIn, and a copy-email button. Those profile links are not a data feed.
+`src/components/SiteHeader.astro` is the name, the Home, Projects, Library, and Blog links with a sliding `.nav-marker`, the Grid switch, and the theme button. Its inline script moves the marker, sets `data-grid="off"` on `<html>` from the Grid switch or the G key (saved as `localStorage` key `grid`), and switches the theme. `SiteFooter.astro` is "Say hi." and the X and LinkedIn links from `src/site.ts`. Those profile links are not a data feed.
 
-`StarRating.astro` draws 0 to 5 stars, including halves, for books and films. Pass `as="span"` when the stars sit inside inline content such as a link.
+`ExternalLink.astro` is the link to another site: the `.text-link` style, a new tab, a ↗, and "(opens in a new tab)" for screen readers. `SectionName.astro` draws a hyphenated section name (`h2`), or a page name with `as="h1"`, and keeps the plain name for screen readers.
 
-`Lately.astro` is the homepage strip between the bio and Selected projects. It reads the same JSON as `/library/`: the first currently reading book (or the latest read book) and the newest film in `watching.json` by `sortFilms`. Each card links to its library tab (`/library/#books`, `#movies`). A shelf with no rows is left out, and the section is not rendered when both are empty.
+`StarRating.astro` draws 0 to 5 stars, including halves, for books and films, in `currentColor`. Pass `as="span"` when the stars sit inside inline content such as a link.
+
+The homepage reads the same JSON as `/library/`. Reading shows the currently reading book, then every read book in the order of `reading.json` (date read, newest first), as spines. Each spine has a `<template>` with its card content, and the script in `src/pages/index.astro` opens it in one native `<dialog>` with a view transition. Watching shows the newest 12 films by `sortFilms` as stubs. An `IntersectionObserver` fills each rating bar once, and the arrow buttons and keys step the row. The same script shows the live photo size in the ruler with a `ResizeObserver`, tints the hero column under the mouse, and starts the intro. With no books or no films, a section shows a one-line note.
 
 ## Styling and theme
 
-`src/styles/global.css` holds the tokens and component styles (paper and ink). Light tokens sit on `:root`. Dark tokens sit on `[data-theme="dark"]` and, when no stored choice exists, on `prefers-color-scheme: dark`. Panels (`.intro`, `.lately`, `.project-preview`, `.page`, `.post`) are white blocks on the cream page. `.panel-head` is the two-label row at the top of a panel. `.label` and `.mono-link` are the mono uppercase text style. `--radius-block`, `--radius-button`, and `--radius-panel` are the radius scale.
+The design system is [DESIGN.md](DESIGN.md). `docs/design/prototype/` holds the approved concept, for reference only.
 
-`BaseLayout.astro` runs an inline script before paint. It sets `data-theme` from `localStorage` key `theme`, or from the device setting. It exposes `window.siteTheme` (`stored`, `system`, `apply`) for the header script.  The header button in `SiteHeader.astro` toggles the theme, saves it, and wraps the change in a view transition with the `theme-reveal` class, which grows the new theme as a circle from the button. With no saved choice it follows device setting changes. `theme-color` follows the theme (`#f7f6f3` light, `#191919` dark).
+`src/styles/global.css` holds the tokens and every component style. Each color token is one `light-dark()` declaration on `:root`, so the theme is set by `color-scheme`: `light dark` by default, and `light` or `dark` under `[data-theme]`. `--on-blue`, `--on-red`, and `--on-sky` are the text colors on filled shapes. Layout runs on `--cols` (12, or 4 at 800px and below), `--gap`, and `--pad`. `main` and each `.section` are grids on those values, and `.grid-bg` in `BaseLayout.astro` draws the same columns behind the page.
 
-Motion: `.reveal` runs `first-light` (rise plus a color settle from `--first-light`), on load and via `IntersectionObserver` in `BaseLayout.astro`. Rows fill with `--tint` from the bottom on hover. `.draw-link` and `.nav-link` draw a `--mark` underline. Library tabs slide a mark using `--tab` and run `panel-rise`. `prefers-reduced-motion: reduce` collapses animation and transition duration, and the view transitions only exist under `no-preference`.
+`BaseLayout.astro` runs an inline script before paint. It adds the `js` class, sets `data-theme` from `localStorage` key `theme` (or from the device setting when nothing is saved), sets `data-grid="off"` when `localStorage` key `grid` is `off`, exposes `window.siteTheme` (`stored`, `system`, `apply`) for the header script, and sets `window.siteSeen` when this tab already showed a page of the site (`sessionStorage` key `seen`). A page that passes `intro` (only the homepage) also gets a script that adds the `intro` class, unless the visitor prefers reduced motion or came from another page on the site without reloading. A same-origin referrer says so, or `window.siteSeen` where no referrer is sent, as in some browsers, privacy tools, and embedded previews. The homepage script adds `go` once the fonts and the photo are ready, or after 1.5 seconds, to run the intro. A 4 second failsafe in the layout removes `intro` if that never happens. `theme-color` follows the theme (`#f0f0ee` light, `#0d0f14` dark).
 
-Page changes use native cross-document view transitions (`@view-transition { navigation: auto; }` in `global.css`). `.site-main` has its own transition name, so the page content rises in while the header and footer hold still. There is no JavaScript router. Browsers without support navigate normally.
+The theme button wraps the change in a same-document view transition with the `theme-reveal` class. The new theme grows out of the button as a square, by animating `clip-path: inset()` from the button's edges (`--reveal-t`, `--reveal-r`, `--reveal-b`, `--reveal-l`). With no saved choice the page follows device setting changes. The book card uses a same-document view transition too, with the `book-morph` class and the name `book`. Both classes turn off the page-change transition names, so only the changed element moves.
+
+Motion sits in one `prefers-reduced-motion: no-preference` block at the end of `global.css`: the homepage intro, the stub swing (`animation-timeline: view(inline)` inside `@supports`), the book morph timing, the page-change transitions, and the theme reveal. Hover motions sit with their components. Under `reduce`, every animation and transition is off.
+
+Page changes use native cross-document view transitions (`@view-transition { navigation: auto; }`). The header and the drawn grid have their own transition names and hold still, while `.site-main` fades out and rises in. There is no JavaScript router. Browsers without support navigate normally.
 
 ## Social previews and search
 
 `BaseLayout.astro` writes `og:image`, `og:image:width`, `og:image:height`, `og:image:alt`, `og:site_name`, and Twitter `summary_large_image` tags on every page. `ogImagePath()` in `src/lib/og.ts` maps a page path to its image. Unknown paths, such as the 404 page, use `/og/home.png`. A page can pass `ogImage` to override it.
 
-`src/lib/og.ts` draws each card as an SVG with the site tokens (the MB tile read from `public/favicon.svg`, a white panel framed in ink on the cream page, Geist, and the ink colors) and renders it to PNG with resvg. Titles wrap by an estimated character width and shrink in steps for long blog titles. The fixed cards are `staticCards`. Blog post cards use the post title and description.
+`src/lib/og.ts` draws each card as an SVG in the Visible grid style (the `#f0f0ee` page, the 12 drawn columns, a header band with the MB tile read from `public/favicon.svg` and the name, the title in Newsreader Light, the subtitle in Schibsted Grotesk, and a red ruler labeled "1200 × 630") and renders it to PNG with resvg, using the TTFs in `src/og/fonts/`. The home card leaves the name out of the band, because the name is its title. Titles wrap by an estimated character width and shrink in steps for long blog titles. The fixed cards are `staticCards`. Blog post cards use the post title and description.
 
 The homepage passes `jsonLd` to the layout: a schema.org `Person` built only from facts in `src/site.ts` (name, URL, role at C3 AI, the two schools, X and LinkedIn).
-
-The body background is two soft radial gradients (`--glow-cool`, `--glow-warm`). Type is Geist, with a system sans fallback.
 
 ## Library data
 
@@ -111,10 +117,10 @@ Library covers are hotlinked from Goodreads and Letterboxd with `loading="lazy"`
 
 ## Tests
 
-- `tests/theme-toggle.spec.js`: theme icon contrast on `/`, `/blog/`, `/projects/`, `/library/`, the theme following the device setting, a saved choice winning over it, the no-JavaScript fallback, and the empty blog state.
-- `tests/projects.spec.js`: live links, Code links on public cards, no GitHub link on Lorémon or the wedding card, homepage preview.
+- `tests/theme-toggle.spec.js`: theme icon contrast on `/`, `/blog/`, `/projects/`, `/library/`, the theme following the device setting, a saved choice winning over it, the no-JavaScript fallback, the theme button on the name's line on mobile, and the empty blog state.
+- `tests/projects.spec.js`: live links, Code links on public rows, no GitHub link on Lorémon or the wedding row, "Code is private" on private rows, and the same rows under Building on the homepage.
 - `tests/library.spec.js`: two tabs, Books selected by default, old `#reading` and `#watching` links, Goodreads rows, the collapsed Want to Read section, Letterboxd order and watched dates, the collapsed Also watched list built from the export, no YouTube tab, an old `#youtube` link landing on Books, arrow keys between tabs. Cover requests are answered with a 1x1 PNG so the tests never depend on Goodreads or Letterboxd.
-- `tests/home-and-meta.spec.js`: the Lately strip and its tab links, preview image tags and PNG size on each page, the homepage JSON-LD, robots.txt, the sitemap, and lazy covers with the broken-cover fallback.
+- `tests/home-and-meta.spec.js`: the shelf and stubs built from the library data, a spine opening its book card and Escape or Put it back closing it, All films opening the Movies tab, the Grid switch and the G key carrying to other pages, the home intro playing on arrival but not on a return from another page, the nav marking the current page, preview image tags and PNG size on each page, the homepage JSON-LD, robots.txt, the sitemap, and lazy covers with the broken-cover fallback.
 - `scripts/library/feeds.test.mjs`, `sanitize-url.test.mjs`, `safe-url.test.mjs`: parser and URL tests. `npm run test:unit`.
 
 ## Deploy

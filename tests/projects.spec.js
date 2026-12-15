@@ -33,13 +33,13 @@ const privateProjects = [
 ];
 
 function card(page, name) {
-  return page.locator('.project-card', { has: page.getByRole('heading', { name, exact: true }) });
+  return page.locator('.project-row', { has: page.getByRole('heading', { name, exact: true }) });
 }
 
 test('projects page lists live links and keeps private repos off GitHub', async ({ page }) => {
   await page.goto('/projects/');
   await expect(page.getByRole('heading', { level: 1, name: 'Projects' })).toBeVisible();
-  await expect(page.locator('.project-card')).toHaveCount(6);
+  await expect(page.locator('.project-row')).toHaveCount(6);
   await expect(page.getByRole('link', { name: 'Projects', exact: true })).toHaveAttribute('aria-current', 'page');
 
   for (const project of publicProjects) {
@@ -53,14 +53,14 @@ test('projects page lists live links and keeps private repos off GitHub', async 
       'href',
       project.code,
     );
-    await expect(item.getByText('Private', { exact: true })).toHaveCount(0);
+    await expect(item.getByText('Code is private', { exact: true })).toHaveCount(0);
   }
 
   for (const project of privateProjects) {
     const item = card(page, project.name);
     await expect(item).toHaveClass(/is-private/);
     await expect(item.locator('.project-description')).not.toBeEmpty();
-    await expect(item.getByText('Private', { exact: true })).toBeVisible();
+    await expect(item.getByText('Code is private', { exact: true })).toBeVisible();
     await expect(item.getByRole('link', { name: `Live site for ${project.name}` })).toHaveAttribute(
       'href',
       project.url,
@@ -85,17 +85,17 @@ test('projects page lists live links and keeps private repos off GitHub', async 
   ]);
 });
 
-test('homepage previews the same projects', async ({ page }) => {
+test('homepage lists the same projects under Building', async ({ page }) => {
   await page.goto('/');
-  const preview = page.locator('.project-preview');
-  await expect(preview.getByRole('heading', { level: 2, name: 'Selected projects' })).toBeVisible();
-  await expect(preview.getByRole('link', { name: 'All projects' })).toHaveAttribute('href', '/projects/');
-  await expect(preview.locator('.project-card')).toHaveCount(6);
-  await expect(preview.locator('.project-card').first().getByRole('heading')).toHaveText('Taste Notes');
-  await expect(preview.getByRole('heading', { name: 'What We Watchin?' })).toBeVisible();
-  await expect(preview.getByRole('heading', { name: 'Lorémon' })).toBeVisible();
-  await expect(preview.locator('a[href*="github.com/michaelbrady4/what-we-watchin"]')).toHaveCount(1);
-  await expect(preview.locator('a[href*="loremon"][href*="github.com"]')).toHaveCount(0);
-  await expect(preview.locator('a[href*="taste-notes"][href*="github.com"]')).toHaveCount(0);
-  await expect(preview.locator('a[href*="byard-dacunto"][href*="github.com"]')).toHaveCount(0);
+  const building = page.locator('section#building');
+  await expect(building.getByRole('heading', { level: 2, name: 'Building' })).toBeVisible();
+  await expect(building.locator('.project-row')).toHaveCount(6);
+  await expect(building.locator('.project-row').first().getByRole('heading')).toHaveText('Taste Notes');
+  await expect(building.getByRole('heading', { name: 'What We Watchin?' })).toBeVisible();
+  await expect(building.getByRole('heading', { name: 'Lorémon' })).toBeVisible();
+  await expect(building.getByRole('link', { name: 'Live site for Lorémon' })).toHaveAttribute('href', 'https://loremon.vercel.app');
+  await expect(building.locator('a[href*="github.com/michaelbrady4/what-we-watchin"]')).toHaveCount(1);
+  await expect(building.locator('a[href*="loremon"][href*="github.com"]')).toHaveCount(0);
+  await expect(building.locator('a[href*="taste-notes"][href*="github.com"]')).toHaveCount(0);
+  await expect(building.locator('a[href*="byard-dacunto"][href*="github.com"]')).toHaveCount(0);
 });

@@ -1,6 +1,7 @@
 /**
  * Build-time social preview images (Open Graph). One 1200x630 PNG per page and per blog post,
- * drawn as SVG with the site's tokens and rendered by resvg. No network and no paid service.
+ * drawn as SVG in the Visible grid style (the drawn grid, the light serif title, a red ruler)
+ * and rendered by resvg. No network and no paid service.
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -68,7 +69,7 @@ function wrap(text: string, maxChars: number, maxLines: number): string[] {
 
 let markBody: string | null = null;
 
-/** The favicon tile, drawn inline at (x, y) and `size` pixels square. */
+/** The favicon tile (white MB on blue), drawn inline at (x, y) and `size` pixels square. */
 function mark(x: number, y: number, size: number): string {
   if (markBody === null) {
     const source = readFileSync(resolve(process.cwd(), 'public/favicon.svg'), 'utf8');
@@ -77,40 +78,58 @@ function mark(x: number, y: number, size: number): string {
   return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 32 32">${markBody}</svg>`;
 }
 
-function svgFor({ title, subtitle }: OgCard): string {
-  const titleSize = title.length > 60 ? 56 : title.length > 40 ? 64 : title.length > 22 ? 76 : 92;
-  const titleChars = Math.floor(720 / (titleSize * 0.54));
-  const titleLines = wrap(title, titleChars, titleSize <= 56 ? 4 : 3);
-  const subtitleLines = subtitle ? wrap(subtitle, 44, 2) : [];
-  const titleLineHeight = Math.round(titleSize * 1.06);
-  const subtitleSize = 34;
-  const subtitleLineHeight = 46;
+// Light theme tokens from src/styles/global.css.
+const BG = '#f0f0ee';
+const INK = '#111111';
+const SOFT = '#4a4a48';
+const BLUE = '#0067e7';
+const RED = '#c9301a';
+const LINE = 'rgba(0,103,231,0.42)';
+const FILL = 'rgba(0,103,231,0.045)';
 
-  const blockHeight =
-    titleLines.length * titleLineHeight +
-    (subtitleLines.length ? 28 + subtitleLines.length * subtitleLineHeight : 0);
-  const top = Math.round((OG_HEIGHT - blockHeight) / 2) + titleSize * 0.82;
+// The same 12-column grid as the site, scaled to the card.
+const PAD = 100;
+const GAP = 20;
+const COLUMN = (OG_WIDTH - PAD * 2 - GAP * 11) / 12;
+
+function grid(): string {
+  return Array.from({ length: 12 }, (_, i) => {
+    const x = PAD + i * (COLUMN + GAP);
+    return `<rect x="${x}" y="0" width="${COLUMN}" height="${OG_HEIGHT}" fill="${FILL}"/><path d="M${x + 0.5} 0V${OG_HEIGHT}M${x + COLUMN - 0.5} 0V${OG_HEIGHT}" stroke="${LINE}" stroke-width="1"/>`;
+  }).join('');
+}
+
+function svgFor({ title, subtitle }: OgCard): string {
+  // Newsreader Light runs about 0.42em a character once it is tracked in.
+  const titleSize = title.length <= 14 ? 160 : title.length <= 26 ? 112 : title.length <= 48 ? 88 : 68;
+  const titleLines = wrap(title, Math.floor((OG_WIDTH - PAD * 2) / (titleSize * 0.42)), titleSize <= 68 ? 4 : 3);
+  const subtitleLines = subtitle ? wrap(subtitle, 52, 2) : [];
+  const titleLineHeight = Math.round(titleSize * 0.92);
+  // The subtitle clears the title's descenders (y, j, g) by about 30px.
+  const subtitleGap = Math.max(60, Math.round(titleSize * 0.265 + 32));
+  const lastBaseline = subtitleLines.length ? 500 - subtitleGap - (subtitleLines.length - 1) * 40 : 480;
+  const firstBaseline = lastBaseline - (titleLines.length - 1) * titleLineHeight;
 
   const titleText = titleLines
-    .map((line, i) => `<tspan x="88" y="${Math.round(top + i * titleLineHeight)}">${escapeXml(line)}</tspan>`)
+    .map((line, i) => `<tspan x="${PAD - titleSize * 0.04}" y="${firstBaseline + i * titleLineHeight}">${escapeXml(line)}</tspan>`)
     .join('');
-  const subtitleTop = top + (titleLines.length - 1) * titleLineHeight + 28 + subtitleLineHeight;
   const subtitleText = subtitleLines
-    .map(
-      (line, i) =>
-        `<tspan x="88" y="${Math.round(subtitleTop + i * subtitleLineHeight)}">${escapeXml(line)}</tspan>`,
-    )
+    .map((line, i) => `<tspan x="${PAD}" y="${lastBaseline + subtitleGap + i * 40}">${escapeXml(line)}</tspan>`)
     .join('');
   const host = new URL(site.url).host;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_WIDTH}" height="${OG_HEIGHT}" viewBox="0 0 ${OG_WIDTH} ${OG_HEIGHT}">
-  <rect width="100%" height="100%" fill="#f7f6f3"/>
-  <rect x="32" y="32" width="1136" height="566" rx="24" fill="#ffffff" stroke="#37352f" stroke-width="4"/>
-  ${mark(88, 88, 32)}
-  ${title === site.name ? '' : `<text x="134" y="114" font-family="Geist" font-weight="600" font-size="28" fill="#37352f" letter-spacing="-0.4">${escapeXml(site.name)}</text>`}
-  <text font-family="Geist" font-weight="600" font-size="${titleSize}" fill="#37352f" letter-spacing="${(-titleSize * 0.04).toFixed(1)}">${titleText}</text>
-  <text font-family="Geist" font-weight="400" font-size="${subtitleSize}" fill="#55534e" letter-spacing="-0.3">${subtitleText}</text>
-  <text x="88" y="552" font-family="Geist" font-weight="400" font-size="22" fill="#6b6a65" letter-spacing="3">${escapeXml(host.toUpperCase())}</text>
+  <rect width="100%" height="100%" fill="${BG}"/>
+  ${grid()}
+  <rect x="0" y="0" width="${OG_WIDTH}" height="112" fill="${BG}" fill-opacity="0.88"/>
+  <path d="M${PAD} 112.5H${OG_WIDTH - PAD}" stroke="${LINE}" stroke-width="1"/>
+  ${mark(PAD, 34, 44)}
+  ${title === site.name ? '' : `<text x="${PAD + 60}" y="65" font-family="Schibsted Grotesk" font-weight="600" font-size="26" fill="${INK}">${escapeXml(site.name)}</text>`}
+  <text x="${OG_WIDTH - PAD}" y="64" text-anchor="end" font-family="Schibsted Grotesk" font-weight="400" font-size="22" fill="${BLUE}">${escapeXml(host)}</text>
+  <text font-family="Newsreader" font-weight="300" font-size="${titleSize}" fill="${INK}" letter-spacing="${(-titleSize * 0.05).toFixed(1)}">${titleText}</text>
+  <text font-family="Schibsted Grotesk" font-weight="400" font-size="30" fill="${SOFT}">${subtitleText}</text>
+  <path d="M${PAD} 549H${OG_WIDTH - PAD}" stroke="${RED}" stroke-width="1.5"/>
+  <text x="${OG_WIDTH / 2}" y="576" text-anchor="middle" font-family="Schibsted Grotesk" font-weight="400" font-size="18" fill="${RED}">${OG_WIDTH} × ${OG_HEIGHT}</text>
 </svg>`;
 }
 
@@ -119,7 +138,7 @@ let fontFiles: string[] | null = null;
 function fonts(): string[] {
   if (!fontFiles) {
     const dir = resolve(process.cwd(), 'src/og/fonts');
-    fontFiles = ['Geist-Regular.ttf', 'Geist-SemiBold.ttf'].map((name) => {
+    fontFiles = ['Newsreader-Light.ttf', 'SchibstedGrotesk-Regular.ttf', 'SchibstedGrotesk-SemiBold.ttf'].map((name) => {
       const file = resolve(dir, name);
       readFileSync(file); // Fail the build loudly if a font is missing.
       return file;
@@ -130,7 +149,7 @@ function fonts(): string[] {
 
 export function renderOgPng(card: OgCard): Buffer {
   const resvg = new Resvg(svgFor(card), {
-    font: { fontFiles: fonts(), loadSystemFonts: false, defaultFontFamily: 'Geist' },
+    font: { fontFiles: fonts(), loadSystemFonts: false, defaultFontFamily: 'Schibsted Grotesk' },
     fitTo: { mode: 'width', value: OG_WIDTH },
   });
   return resvg.render().asPng();

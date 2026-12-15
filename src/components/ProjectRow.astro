@@ -1,0 +1,29 @@
+---
+import ExternalLink from './ExternalLink.astro';
+import type { Project } from '../projects';
+
+interface Props {
+  project: Project;
+  heading?: 'h2' | 'h3';
+  /** Say "Code is private" where a private project has no code link. */
+  showPrivate?: boolean;
+}
+
+const { project, heading: Heading = 'h2', showPrivate = false } = Astro.props;
+const isPrivate = project.visibility === 'private';
+---
+
+<article class:list={['project-row', { 'is-private': isPrivate }]}>
+  <Heading class="project-name">
+    <a href={project.url} target="_blank" rel="noopener noreferrer">{project.name}</a>
+  </Heading>
+  <div>
+    <p class="project-description">{project.description}</p>
+    <p class="project-actions">
+      <ExternalLink href={project.url} label={`Live site for ${project.name}`}>Live site</ExternalLink>
+      {project.visibility === 'public' && <ExternalLink href={project.code} label={`Code for ${project.name}`}>Code</ExternalLink>}
+      {project.post && <ExternalLink href={project.post} label={`Post about ${project.name} on X`}>Post on X</ExternalLink>}
+      {isPrivate && showPrivate && <span class="project-private">Code is private</span>}
+    </p>
+  </div>
+</article>

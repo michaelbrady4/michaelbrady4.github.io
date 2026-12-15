@@ -1,0 +1,22 @@
+---
+/**
+ * A section or page name in the big light serif, broken into hyphenated lines ("Read-", "ing").
+ * Screen readers get the plain word. See docs/DESIGN.md, Type.
+ */
+interface Props {
+  /** The plain name, such as "Reading". */
+  text: string;
+  /** How it breaks on screen, such as ["Read-", "ing"]. Defaults to the name on one line. */
+  lines?: string[];
+  as?: 'h1' | 'h2';
+  id?: string;
+  class?: string;
+}
+
+const { text, lines = [text], as: Tag = 'h2', id, class: className } = Astro.props;
+---
+
+<Tag id={id} class:list={[Tag === 'h1' ? 'page-name' : 'section-name', className]}>
+  <span class="visually-hidden">{text}</span>
+  <span aria-hidden="true">{lines.map((line) => <span class="line">{line}</span>)}</span>
+</Tag>
