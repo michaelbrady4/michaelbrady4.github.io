@@ -1,12 +1,14 @@
 ---
+import ExternalLink from './ExternalLink.astro';
 import { site } from '../site';
-
-const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="site-footer-inner">
-    <span class="site-footer-name">{site.name}</span>
-    <small class="label">© {year}</small>
+    <p class="hi">Say hi.</p>
+    <ul class="foot-links">
+      <li><ExternalLink href={site.links.x}>X</ExternalLink></li>
+      <li><ExternalLink href={site.links.linkedin}>LinkedIn</ExternalLink></li>
+    </ul>
   </div>
 </footer>

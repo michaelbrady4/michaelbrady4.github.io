@@ -2,11 +2,26 @@
 
 Dated choices that are easy to undo if the reason is forgotten. Dates are the git dates of the commits that landed them, unless noted as a product choice with no code.
 
+## 2026-12-15: Choices made while rebuilding the site in the Visible grid
+
+Michael asked to rebuild the site in the approved design (pull request #26). The prototype is one page, so the rebuild settled a few things it did not cover:
+
+- **Theme button kept.** It sits after the Grid switch as a 44px square with a moon and a sun, and the new theme grows out of it as a square instead of the old circle, to match the square corners. The first version of `docs/DESIGN.md` left this open.
+- **Intro only on arrival.** The homepage intro (grid, name, photo) plays when a visitor lands from outside the site or reloads, not when they click Home from another page, so moving around the site stays quick. Reduced motion skips it.
+- **The homepage shows real data.** Reading puts every book on the read shelf on the spines, oldest first, with the current book leaning at the end. Watching shows the last 12 Letterboxd logs. Building lists all six projects, so there is no "All projects" link. These replace the Lately strip and Selected projects.
+- **Text on fills in dark.** White on the dark theme's blue is 2.8:1, under the 4.5:1 rule, so text on a blue or red fill turns dark at night (`--on-blue`, `--on-red`), and text on a sky spine goes the other way (`--on-sky`).
+- **Private projects.** Rows drop the old lock and "Private" label. The Projects page says "Code is private" where the Code link would be, so a missing link does not look like a mistake. The homepage leaves it out to stay quiet.
+- **Toned portrait.** The homepage portrait is now the toned grayscale version, per DESIGN.md. The color original is in git history.
+- **Arrows in the font.** The standard latin subset of Schibsted Grotesk leaves out ↗, ←, and →, which then fell back to a system font. The self-hosted file is cut from the Google Fonts source with those arrows added.
+- **Inner pages.** Projects, Library, Blog, and 404 use the section pattern, with the page name as the `h1` (Pro- / jects, Li- / brary). The library keeps its tabs, rows, data, and scripts, restyled.
+- **Grid choice remembered.** Turning the grid off is saved and carries to every page, like the theme.
+- **Email.** With the Copy email button gone, the email address is not on the site. `site.email` stays in `src/site.ts` in case it comes back.
+
 ## 2026-12-15: Visible grid design replaces paper and ink
 
 Michael asked whether the site showed common "AI slop" design tells (from a video listing 20). It had four: a cream page, everything in bordered panels, many mono uppercase eyebrow labels, and sections fading in on scroll. He also called out Geist as a template font. He liked zarazhang.com for feeling personal, then shared three references: the "visible grids" editorial trend, a blue brand-guideline deck (electric blue, sky blue, black, a light geometric sans), and a dark agency hero with a glowing horizon. The glowing hero was skipped because its glow and stats row are tells from the same list.
 
-From mockups and an interactive prototype he approved the Visible grid system: a 12-column grid drawn in blue hairlines, Newsreader light for the hyphenated name and section names, Schibsted Grotesk for the rest, a cool gray page, one blue plus a measurement red, square corners, Goodreads books as spines on a shelf, Letterboxd logs as ticket stubs, project rows with text links, and motion that belongs to each section. Along the way he rejected a clever tagline, a fragmentary caption, a huge film year, a cursor-following project preview card, a boxed Copy email button, and the section name "Made" (now "Building"). He chose to keep the column highlight in the hero only, and to hide the rulers and handles with the grid. `docs/DESIGN.md` is the spec and `docs/design/prototype/index.html` is the reference build. The site itself is rebuilt in a later pull request.
+From mockups and an interactive prototype he approved the Visible grid system: a 12-column grid drawn in blue hairlines, Newsreader light for the hyphenated name and section names, Schibsted Grotesk for the rest, a cool gray page, one blue plus a measurement red, square corners, Goodreads books as spines on a shelf, Letterboxd logs as ticket stubs, project rows with text links, and motion that belongs to each section. Along the way he rejected a clever tagline, a fragmentary caption, a huge film year, a cursor-following project preview card, a boxed Copy email button, and the section name "Made" (now "Building"). He chose to keep the column highlight in the hero only, and to hide the rulers and handles with the grid. `docs/DESIGN.md` is the spec, and `docs/design/prototype/index.html` is the approved concept. The site was rebuilt in the same pull request (#26). See the entry above for the choices the rebuild made.
 
 These earlier design decisions are OBE and their entries were removed from this file:
 
@@ -15,9 +30,11 @@ These earlier design decisions are OBE and their entries were removed from this 
 - 2026-12-04 paper and ink: cream `#F7F6F3`, white panels, warm ink `#37352F`, blue `#0075DE`, mono labels, Source Serif 4 ledes. The Dawn palette tried before it (dawn blue, lavender, rose, peach) looked AI-made as gradients and was dropped.
 - 2026-12-04 design system written down (the old `docs/DESIGN.md`).
 - 2026-12-04 motions kept from the Dawn preview: first light, drawn underline, row tint fill, page rise, tab mark, moon and sun button.
-- 2026-12-13 circle theme reveal from the theme button, and the button sitting beside the name on mobile.
+- 2026-12-13 circle theme reveal from the theme button.
 
-Still in force: the header is the name alone, the theme follows the device unless chosen, no time-of-day theme, and no em dashes.
+A few of those ideas came back in the new system in a new form: the drawn underline on text links, a small rise on page changes, a sliding block under the library tabs, and the moon and sun button. `docs/DESIGN.md` describes them now.
+
+Still in force: the header is the name alone, the theme follows the device unless chosen, the theme button sits on the name's line on mobile, no time-of-day theme, and no em dashes.
 
 ## 2026-10-22: Static Astro site on GitHub Pages
 
@@ -113,11 +130,11 @@ GitHub does not start other workflows from a push made with `GITHUB_TOKEN`. The 
 
 ## 2026-11-27: Social preview images are SVG rendered by resvg
 
-Satori was tried first. It pulled in `fflate` with a moderate advisory, so the cards are a hand-written SVG in `src/lib/og.ts` rendered by `@resvg/resvg-js`. resvg needs TTF, so Geist Regular and SemiBold TTF from the `geist` npm package (SIL OFL) are committed in `src/og/fonts/`. Installing `geist` itself was avoided because it lists Next.js as a peer dependency. The cards use the light palette.
+Satori was tried first. It pulled in `fflate` with a moderate advisory, so the cards are a hand-written SVG in `src/lib/og.ts` rendered by `@resvg/resvg-js`. resvg needs TTF, so Geist Regular and SemiBold TTF from the `geist` npm package (SIL OFL) are committed in `src/og/fonts/`. Installing `geist` itself was avoided because it lists Next.js as a peer dependency. The cards use the light palette. Since 2026-12-15 the Geist files are gone: the cards use static Newsreader and Schibsted Grotesk TTFs cut from the same variable fonts the site serves.
 
 ## 2026-11-27: Homepage Lately strip from library data
 
-Michael asked for a small "now" signal on the homepage. It reads the committed library JSON instead of new data, so it follows the rule against invented rows and updates with the nightly job.
+Michael asked for a small "now" signal on the homepage. It reads the committed library JSON instead of new data, so it follows the rule against invented rows and updates with the nightly job. On 2026-12-15 the strip was replaced by the Reading shelf and the Watching stubs, which read the same JSON the same way.
 
 ## 2026-11-27: Native view transitions, not the Astro router
 

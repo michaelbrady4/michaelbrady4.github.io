@@ -1,4 +1,6 @@
 ---
+import ExternalLink from '../../components/ExternalLink.astro';
+import SectionName from '../../components/SectionName.astro';
 import StarRating from '../../components/StarRating.astro';
 import reading from '../../data/library/reading.json';
 import watching from '../../data/library/watching.json';
@@ -53,7 +55,8 @@ function watched(value: string) {
 ---
 
 <BaseLayout title="Library" description="Books and films from Michael Brady.">
-  <div class="page library" id="library" data-tab="books">
+  <SectionName as="h1" text="Library" lines={['Li-', 'brary']} />
+  <div class="page-body library" id="library" data-tab="books">
     <script is:inline>
       (function () {
         var root = document.getElementById('library');
@@ -68,9 +71,6 @@ function watched(value: string) {
         root.setAttribute('data-tab', known ? name : 'books');
       })();
     </script>
-    <header class="page-heading reveal">
-      <h1 class="page-title">Library</h1>
-    </header>
     <div class="library-tabs" role="tablist" aria-label="Library sections">
       {
         tabs.map((tab) => (
@@ -150,15 +150,13 @@ function watched(value: string) {
           <div class="library-empty">
             <h2>Nothing on the shelf yet.</h2>
             <p>
-              Books from <a href={reading.profileUrl}>Goodreads</a> will show up here.
+              Books from <a class="text-link" href={reading.profileUrl}>Goodreads</a> will show up here.
             </p>
           </div>
         ) : (
           <>
             <div class="library-section-head">
-              <a class="draw-link" href={reading.profileUrl} target="_blank" rel="noopener noreferrer">
-                Goodreads profile
-              </a>
+              <ExternalLink href={reading.profileUrl}>Goodreads profile</ExternalLink>
               {reading.fetchedAt && <time datetime={reading.fetchedAt}>Updated {updated(reading.fetchedAt)}</time>}
             </div>
             {
@@ -167,7 +165,7 @@ function watched(value: string) {
                   <h2 class="library-kicker">Currently reading</h2>
                   <ul class="library-list">
                     {reading.currentlyReading.map((book) => (
-                      <li data-reveal>
+                      <li>
                         <article class="library-row is-current">
                           <a class="library-media" href={book.reviewUrl} tabindex="-1" aria-hidden="true" target="_blank" rel="noopener noreferrer">
                             {book.cover ? (
@@ -203,7 +201,7 @@ function watched(value: string) {
                   <h2 class="library-kicker">Read</h2>
                   <ul class="library-list">
                     {reading.read.map((book) => (
-                      <li data-reveal>
+                      <li>
                         <article class="library-row">
                           <a class="library-media" href={book.reviewUrl} tabindex="-1" aria-hidden="true" target="_blank" rel="noopener noreferrer">
                             {book.cover ? (
@@ -273,21 +271,19 @@ function watched(value: string) {
           <div class="library-empty">
             <h2>Nothing logged yet.</h2>
             <p>
-              Recent films from <a href={watching.profileUrl}>Letterboxd</a> will show up here.
+              Recent films from <a class="text-link" href={watching.profileUrl}>Letterboxd</a> will show up here.
             </p>
           </div>
         ) : (
           <>
             <div class="library-section-head">
-              <a class="draw-link" href={watching.profileUrl} target="_blank" rel="noopener noreferrer">
-                Letterboxd profile
-              </a>
+              <ExternalLink href={watching.profileUrl}>Letterboxd profile</ExternalLink>
               {watching.fetchedAt && <time datetime={watching.fetchedAt}>Updated {updated(watching.fetchedAt)}</time>}
             </div>
             <h2 class="library-kicker">Recent films</h2>
             <ul class="library-list">
               {films.map((film) => (
-                <li data-reveal>
+                <li>
                   <article class="library-row is-film">
                     <a class="library-media" href={film.url} tabindex="-1" aria-hidden="true" target="_blank" rel="noopener noreferrer">
                       {film.poster ? (

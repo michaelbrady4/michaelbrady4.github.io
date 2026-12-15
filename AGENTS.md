@@ -8,9 +8,9 @@ Do not put an em dash in copy, UI text, docs, or commit messages. Use a period, 
 
 ## Design
 
-Follow [docs/DESIGN.md](docs/DESIGN.md), the "Visible grid" system Michael approved on 2026-12-15. It is the full design system: color tokens, type, grid, components, motion, accessibility, and a checklist. [docs/design/prototype/index.html](docs/design/prototype/index.html) is the working reference build. In short: a 12-column grid drawn on screen in blue hairlines, Newsreader light for the name and section names, Schibsted Grotesk for everything else, a cool light gray page, one blue for actions and the grid, red only for measurement marks, square corners, hairline rows instead of panels, and motion that belongs to each section and stops under `prefers-reduced-motion`.
+Follow [docs/DESIGN.md](docs/DESIGN.md), the "Visible grid" system Michael approved on 2026-12-15. It is the full design system: color tokens, type, grid, components, motion, accessibility, and a checklist. The live site is built in it, and `src/styles/global.css` holds the exact values. [docs/design/prototype/index.html](docs/design/prototype/index.html) is the approved concept, kept for reference only. In short: a 12-column grid drawn on screen in blue hairlines, Newsreader light for the name and section names, Schibsted Grotesk for everything else, a cool light gray page, one blue for actions and the grid, red only for measurement marks, square corners, hairline rows instead of panels, and motion that belongs to each section and stops under `prefers-reduced-motion`.
 
-The old paper-and-ink system (cream page, white panels, Geist and Geist Mono, mono uppercase labels, first-light and scroll reveals) is OBE. The live CSS still has it until the rebuild lands. Do not extend it, and do not use it as a pattern for new work.
+The old paper-and-ink system (cream page, white panels, Geist and Geist Mono, mono uppercase labels, first-light and scroll reveals) is OBE and was removed in the rebuild. Do not bring any of it back.
 
 Do not add eyebrow labels, cards around sections, a fade-in on scroll, cursor-following previews, glows, gradient washes, another brand's logo or name, a second visual system, a stock illustration set, or a layout copied from another person's site.
 

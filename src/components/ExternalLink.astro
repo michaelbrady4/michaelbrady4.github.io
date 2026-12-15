@@ -1,0 +1,22 @@
+---
+/**
+ * The site's text link for another website: blue, an underline that draws in on hover, an ↗ arrow,
+ * and it opens in a new tab. Pass `label` when the visible text needs more context for screen readers.
+ */
+interface Props {
+  href: string;
+  /** Full accessible name, such as "Live site for Taste Notes". "(opens in a new tab)" is added. */
+  label?: string;
+  class?: string;
+}
+
+const { href, label, class: className } = Astro.props;
+---
+
+<a
+  class:list={['text-link', className]}
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={label ? `${label} (opens in a new tab)` : undefined}
+><slot /><span class="arrow" aria-hidden="true">↗</span>{!label && <span class="visually-hidden"> (opens in a new tab)</span>}</a>

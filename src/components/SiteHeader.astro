@@ -2,55 +2,50 @@
 import { site } from '../site';
 
 const pathname = Astro.url.pathname;
-const homeActive = pathname === '/';
-const projectsActive = pathname.startsWith('/projects');
-const libraryActive = pathname.startsWith('/library');
-const blogActive = pathname.startsWith('/blog');
+// `active` puts the blue marker on the link, also on pages inside a section (like a blog post).
+// `current` is only for the page itself, for screen readers.
+const links = [
+  { href: '/', label: 'Home', active: pathname === '/', current: pathname === '/' },
+  { href: '/projects/', label: 'Projects', active: pathname.startsWith('/projects'), current: pathname === '/projects/' },
+  { href: '/library/', label: 'Library', active: pathname.startsWith('/library'), current: pathname === '/library/' },
+  { href: '/blog/', label: 'Blog', active: pathname.startsWith('/blog'), current: pathname === '/blog/' },
+];
 ---
 
 <header class="site-header">
   <nav class="site-nav" aria-label="Primary">
-    <a class="brand" href="/">
-      {site.name}
-    </a>
-    <div class="nav-end">
+    <a class="brand" href="/">{site.name}</a>
+    <div class="nav-links">
+      <span class="nav-marker" aria-hidden="true"></span>
       <ul>
-        <li>
-          <a class="nav-link" href="/" class:list={{ active: homeActive }} aria-current={homeActive ? 'page' : undefined}>
-            Home
-          </a>
-        </li>
-        <li>
-          <a
-            class="nav-link"
-            href="/projects/"
-            class:list={{ active: projectsActive }}
-            aria-current={projectsActive ? 'page' : undefined}
-          >
-            Projects
-          </a>
-        </li>
-        <li>
-          <a
-            class="nav-link"
-            href="/library/"
-            class:list={{ active: libraryActive }}
-            aria-current={libraryActive ? 'page' : undefined}
-          >
-            Library
-          </a>
-        </li>
-        <li>
-          <a
-            class="nav-link"
-            href="/blog/"
-            class:list={{ active: blogActive }}
-            aria-current={pathname === '/blog/' ? 'page' : undefined}
-          >
-            Blog
-          </a>
-        </li>
+        {
+          links.map((link) => (
+            <li>
+              <a
+                class="nav-link"
+                href={link.href}
+                data-active={link.active ? '' : undefined}
+                aria-current={link.current ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
       </ul>
+    </div>
+    <div class="nav-tools">
+      <button
+        type="button"
+        class="grid-toggle"
+        id="grid-toggle"
+        aria-pressed="true"
+        aria-keyshortcuts="g"
+        title="Show or hide the layout grid (G)"
+      >
+        <span>Grid</span>
+        <span class="grid-switch" aria-hidden="true"></span>
+      </button>
       <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch color theme">
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path
@@ -74,20 +69,97 @@ const blogActive = pathname.startsWith('/blog');
 </header>
 <script is:inline>
   (function () {
-    var button = document.getElementById('theme-toggle');
-    var site = window.siteTheme;
-    if (!button || !site) return;
-
     var root = document.documentElement;
     var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    // Nav marker: a blue block that rests on the current page and slides to the link you point at.
+    var wrap = document.querySelector('.nav-links');
+    if (wrap) {
+      var marker = wrap.querySelector('.nav-marker');
+      var links = [].slice.call(wrap.querySelectorAll('.nav-link'));
+      var current = links.filter(function (link) {
+        return link.hasAttribute('data-active');
+      })[0] || null;
+      var placed = null;
+
+      var put = function (link, instant) {
+        placed = link;
+        if (instant) marker.classList.add('is-instant');
+        if (link) {
+          marker.style.opacity = '1';
+          marker.style.width = link.offsetWidth + 'px';
+          marker.style.transform = 'translateX(' + link.offsetLeft + 'px)';
+        } else {
+          marker.style.opacity = '0';
+        }
+        links.forEach(function (other) {
+          other.classList.toggle('on', other === link);
+        });
+        if (instant) {
+          void marker.offsetWidth;
+          marker.classList.remove('is-instant');
+        }
+      };
+
+      put(current, true);
+      links.forEach(function (link) {
+        link.addEventListener('pointerenter', function () {
+          put(link);
+        });
+        link.addEventListener('focus', function () {
+          put(link);
+        });
+      });
+      wrap.addEventListener('pointerleave', function () {
+        put(current);
+      });
+      wrap.addEventListener('focusout', function (event) {
+        if (!wrap.contains(event.relatedTarget)) put(current);
+      });
+      // Link widths change when the fonts arrive and when the window resizes.
+      var refit = function () {
+        put(placed, true);
+      };
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+      window.addEventListener('resize', refit);
+    }
+
+    // Grid switch: folds the drawn grid, the rulers and the handles away. The G key does the same.
+    var gridButton = document.getElementById('grid-toggle');
+    if (gridButton) {
+      var setGrid = function (on) {
+        if (on) root.removeAttribute('data-grid');
+        else root.setAttribute('data-grid', 'off');
+        gridButton.setAttribute('aria-pressed', on ? 'true' : 'false');
+        try {
+          if (on) localStorage.removeItem('grid');
+          else localStorage.setItem('grid', 'off');
+        } catch (e) {}
+      };
+      gridButton.setAttribute('aria-pressed', root.getAttribute('data-grid') === 'off' ? 'false' : 'true');
+      gridButton.addEventListener('click', function () {
+        setGrid(root.getAttribute('data-grid') === 'off');
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key !== 'g' || event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
+        var target = event.target;
+        if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+        gridButton.click();
+      });
+    }
+
+    // Theme button. A saved choice wins over the device setting. The new theme grows out of the button as a square.
+    var button = document.getElementById('theme-toggle');
+    var siteTheme = window.siteTheme;
+    if (!button || !siteTheme) return;
     // Tracked here, not read back from the page, so quick double clicks during a transition stay in step.
     var theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
 
-    function label(value) {
+    var label = function (value) {
       return value === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
-    }
+    };
 
-    function setTheme(next, persist) {
+    var setTheme = function (next, persist) {
       theme = next;
       if (persist) {
         try {
@@ -96,31 +168,25 @@ const blogActive = pathname.startsWith('/blog');
       }
       button.setAttribute('aria-label', label(next));
       var update = function () {
-        site.apply(next);
+        siteTheme.apply(next);
       };
       if (!document.startViewTransition || motion.matches) {
         update();
         return;
       }
-      // The new theme grows as a circle from the button until it covers the page
-      // (see .theme-reveal in global.css).
       var box = button.getBoundingClientRect();
-      var x = box.left + box.width / 2;
-      var y = box.top + box.height / 2;
-      var r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-      root.style.setProperty('--reveal-x', x + 'px');
-      root.style.setProperty('--reveal-y', y + 'px');
-      root.style.setProperty('--reveal-r', r + 'px');
+      root.style.setProperty('--reveal-t', box.top + 'px');
+      root.style.setProperty('--reveal-r', window.innerWidth - box.right + 'px');
+      root.style.setProperty('--reveal-b', window.innerHeight - box.bottom + 'px');
+      root.style.setProperty('--reveal-l', box.left + 'px');
       root.classList.add('theme-reveal');
       var done = function () {
         root.classList.remove('theme-reveal');
       };
-      var transition = document.startViewTransition(update);
-      transition.finished.then(done, done);
-    }
+      document.startViewTransition(update).finished.then(done, done);
+    };
 
     button.setAttribute('aria-label', label(theme));
-
     button.addEventListener('click', function () {
       setTheme(theme === 'dark' ? 'light' : 'dark', true);
     });
@@ -129,8 +195,8 @@ const blogActive = pathname.startsWith('/blog');
     var media = window.matchMedia('(prefers-color-scheme: dark)');
     if (media.addEventListener) {
       media.addEventListener('change', function () {
-        if (site.stored()) return;
-        setTheme(site.system(), false);
+        if (siteTheme.stored()) return;
+        setTheme(siteTheme.system(), false);
       });
     }
   })();

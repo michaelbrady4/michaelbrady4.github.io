@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { sortFilms } from '../scripts/library/letterboxd.mjs';
 
 function readJson(name) {
   return JSON.parse(readFileSync(new URL(`../src/data/library/${name}`, import.meta.url), 'utf8'));
@@ -8,37 +9,103 @@ function readJson(name) {
 const reading = readJson('reading.json');
 const watching = readJson('watching.json');
 
-test('homepage Lately strip shows the latest book and film from the library data', async ({ page }) => {
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+test('homepage shelf and ticket stubs show the library data', async ({ page }) => {
   await page.goto('/');
-  const lately = page.locator('section.lately');
-  await expect(lately.getByRole('heading', { name: 'Lately' })).toBeVisible();
 
-  const book = reading.currentlyReading[0] ?? reading.read[0];
-  if (book) {
-    const link = lately.getByRole('link', { name: new RegExp(book.title) });
-    await expect(link).toHaveAttribute('href', '/library/#books');
-    await expect(link).toContainText(reading.currentlyReading.length ? 'Reading' : 'Last read');
+  const shelf = page.locator('section#reading');
+  await expect(shelf.getByRole('heading', { level: 2, name: 'Reading' })).toBeVisible();
+  await expect(shelf.locator('.spine')).toHaveCount(reading.read.length + reading.currentlyReading.length);
+  for (const book of reading.read) {
+    await expect(shelf.getByRole('button', { name: new RegExp(`^${escapeRegExp(book.title)}( by|$)`) })).toHaveCount(1);
   }
+  for (const book of reading.currentlyReading) {
+    const spine = shelf.getByRole('button', { name: new RegExp(`^${escapeRegExp(book.title)}.*, reading now$`) });
+    await expect(spine).toHaveClass(/is-now/);
+    await expect(shelf.locator('.note')).toContainText(book.title);
+  }
+  await expect(shelf.getByRole('link', { name: 'All books' })).toHaveAttribute('href', '/library/#books');
 
-  const film = watching.films[0];
-  if (film) {
-    const link = lately.getByRole('link', { name: new RegExp(film.title) });
-    await expect(link).toHaveAttribute('href', '/library/#movies');
-    await expect(link).toContainText('Last watched');
+  const reel = page.locator('section#watching');
+  await expect(reel.getByRole('heading', { level: 2, name: 'Watching' })).toBeVisible();
+  const films = sortFilms(watching.films).slice(0, 12);
+  const stubs = reel.locator('.stub');
+  await expect(stubs).toHaveCount(films.length);
+  for (const [index, film] of films.entries()) {
+    const stub = stubs.nth(index);
+    await expect(stub).toHaveAttribute('href', film.url);
+    await expect(stub.locator('.stub-title')).toHaveText(film.title);
     if (film.rating) {
-      await expect(link.getByRole('img', { name: `Rated ${film.rating} out of 5` })).toBeVisible();
+      await expect(stub.getByRole('img', { name: `Rated ${film.rating} out of 5` })).toHaveCount(1);
     }
   }
+  await expect(reel.getByRole('link', { name: 'All films' })).toHaveAttribute('href', '/library/#movies');
 
-  const text = await lately.textContent();
-  expect(text).not.toContain('\u2014');
+  const copy = await page.locator('main h1, main h2, .lede, .cap, .note').allTextContents();
+  expect(copy.join('\n')).not.toContain('\u2014');
 });
 
-test('Lately links open the matching library tab', async ({ page }) => {
+test('a spine opens its book card, and Escape or Put it back closes it', async ({ page }) => {
   await page.goto('/');
-  await page.locator('section.lately a[href="/library/#movies"]').click();
+  const book = reading.currentlyReading[0] ?? reading.read[0];
+  test.skip(!book, 'No books in reading.json');
+  const spine = page.getByRole('button', { name: new RegExp(`^${escapeRegExp(book.title)}`) }).first();
+  const dialog = page.getByRole('dialog');
+
+  await spine.click();
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('heading', { name: book.title, exact: true })).toBeVisible();
+  if (book.author) await expect(dialog.getByText(`by ${book.author}`)).toBeVisible();
+  await expect(dialog.getByRole('link', { name: /On Goodreads/ })).toHaveAttribute('href', book.reviewUrl);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(spine).toBeFocused();
+
+  await spine.click();
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Put it back' }).click();
+  await expect(dialog).toBeHidden();
+});
+
+test('All films opens the Movies tab of the library', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('section#watching a[href="/library/#movies"]').click();
   await expect(page).toHaveURL(/\/library\/#movies$/);
   await expect(page.getByRole('tab', { name: /^Movies/ })).toHaveAttribute('aria-selected', 'true');
+});
+
+test('the Grid switch hides the drawn grid, and the choice carries to other pages', async ({ page }) => {
+  await page.goto('/');
+  const grid = page.getByRole('button', { name: 'Grid' });
+  await expect(grid).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.grid-bg i')).toHaveCount(12);
+  await grid.click();
+  await expect(page.locator('html')).toHaveAttribute('data-grid', 'off');
+  await expect(grid).toHaveAttribute('aria-pressed', 'false');
+
+  await page.goto('/projects/');
+  await expect(page.locator('html')).toHaveAttribute('data-grid', 'off');
+  await expect(page.getByRole('button', { name: 'Grid' })).toHaveAttribute('aria-pressed', 'false');
+  await page.keyboard.press('g');
+  await expect(page.locator('html')).not.toHaveAttribute('data-grid', 'off');
+  await expect(page.getByRole('button', { name: 'Grid' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('the nav marks the current page', async ({ page }) => {
+  for (const [path, name] of [
+    ['/', 'Home'],
+    ['/projects/', 'Projects'],
+    ['/library/', 'Library'],
+    ['/blog/', 'Blog'],
+  ]) {
+    await page.goto(path);
+    const link = page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name, exact: true });
+    await expect(link).toHaveAttribute('aria-current', 'page');
+    await expect(link).toHaveClass(/\bon\b/);
+  }
 });
 
 for (const [path, image] of [

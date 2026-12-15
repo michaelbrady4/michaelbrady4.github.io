@@ -2,13 +2,12 @@
 
 How the site looks, reads, and moves. Read this before adding or changing anything a visitor can see: a page, a component, a style, an animation, an image, or UI copy. The goal is one site that feels designed by one person, on one grid. A new screen should look like it was always there.
 
-Michael approved this direction on 2026-12-15. It replaces the old "paper and ink" system (cream page, white panels, Geist, mono labels), which is now OBE. See [DECISIONS.md](DECISIONS.md).
+Michael approved this direction on 2026-12-15, and the site is built in it. It replaced the old "paper and ink" system (cream page, white panels, Geist, mono labels), which is OBE and has been removed. See [DECISIONS.md](DECISIONS.md).
 
 ## Status and source of truth
 
-- **The reference build is [`docs/design/prototype/index.html`](design/prototype/index.html).** It is a single-file, working version of the homepage in this system, with every motion below. Open it in a browser to see the intent. When this file and the prototype disagree, this file wins, and the prototype should be fixed in the same pull request.
-- **The live site has not been rebuilt yet.** `src/styles/global.css` and the components still carry the OBE paper-and-ink styles. The rebuild replaces them with the tokens and patterns here. Until then, do not extend the old styles: new work follows this file.
-- After the rebuild, `src/styles/global.css` holds the tokens below and becomes the source of truth for exact values. This file is fixed in the same pull request whenever the two disagree.
+- **The live site is the reference.** `src/styles/global.css` holds the exact values: tokens, sizes, spacing, and timings. The components in `src/components/` and the pages in `src/pages/` hold the patterns. This file says what the system is and why. When this file and the code disagree, fix whichever is wrong in the same pull request.
+- **[`docs/design/prototype/index.html`](design/prototype/index.html) is the approved concept.** It is the single-file homepage Michael signed off on, kept so the intent stays easy to see. It is not kept in sync with the site, and it loads its fonts from Google Fonts. Do not copy code from it without checking the live CSS first.
 
 ## Principles
 
@@ -28,80 +27,104 @@ Use the CSS custom properties. Never write a hex value in a component or page. E
 | `--bg` | `#f0f0ee` | `#0d0f14` | Page background. A cool light gray, not cream. |
 | `--ink` | `#111111` | `#ecebe8` | Text, display type, rules, the shelf board |
 | `--soft` | `#4a4a48` | `#a6a6a2` | Secondary text: captions, descriptions, notes, meta |
-| `--blue` | `#0067e7` | `#4f9bff` | Links, the nav marker, the column highlight, rating bars, focus ring, one shelf color |
+| `--blue` | `#0067e7` | `#4f9bff` | Links, the nav marker, the selected tab, rating bars, focus ring, one shelf color |
 | `--sky` | `#6eb7fb` | `#2c5d9e` | Support blue. Only as a fill (spines), never for text on `--bg` |
 | `--red` | `#c9301a` | `#ff6a52` | Measurement rulers and labels only. Also the shelf color for a 1-star book |
-| `--line` | blue at 42% | blue at 32% | Grid column edges and the nav and footer rules |
+| `--line` | blue at 42% | blue at 32% | Grid column edges, the header and footer rules, thin outlines on controls |
 | `--fill` | blue at 4.5% | blue at 5% | Grid column fill |
+| `--hot` | blue at 11% | blue at 12% | The column under the mouse in the hero |
 | `--rule` | `#111111` | `#3a3c42` | Hairline rules between rows |
-| `--card` | `#ffffff` | `#161920` | Ticket stubs, the book detail card, handle squares |
+| `--card` | `#ffffff` | `#161920` | Ticket stubs, the book card, handle squares |
+| `--track` | `#e3ecf8` | `#1f2b3d` | The empty part of a stub's rating bar |
+| `--on-blue` | `#ffffff` | `#0d0f14` | Text on a `--blue` fill: the nav marker, the selected tab, a hovered stub |
+| `--on-red` | `#ffffff` | `#0d0f14` | Text on a `--red` spine |
+| `--on-sky` | `#06142e` | `#ffffff` | Text on a `--sky` spine |
 
 Rules:
 
 - **One blue does the talking.** `--blue` is for things you can act on (links, nav, controls) and for the grid. Do not use it for body text, headings, or decoration.
 - **Red means "measured".** `--red` is reserved for rulers, dimension labels, and the 1-star spine. Do not use it for errors, emphasis, or buttons.
-- **Contrast is at least 4.5:1** for text in both themes. Checked pairs: `--blue` on `--bg` is 4.5:1 in light and 6.8:1 in dark. `--blue` on `--card` is 5.1:1. `--red` on `--bg` is 4.7:1. White on `--blue` is 5.1:1. Check any new pairing before you use it.
-- **No new colors.** No greens, purples, or brand colors. No gradients, glows, blurs, or shadows on the page.
-- **Photos are toned.** The portrait is grayscale with a warm archival tone (see `docs/design/prototype/michael.jpg`). Do not use the full-color photo in this system.
+- **Contrast is at least 4.5:1** for text in both themes. Checked pairs (light, then dark): `--blue` on `--bg` is 4.5:1 and 6.8:1. `--blue` on `--card` is 5.1:1 and 6.3:1. `--red` on `--bg` is 4.7:1 and 6.8:1. `--soft` on `--bg` is 7.8:1 in both. Check any new pairing before you use it.
+- **Text on a fill uses its `--on-` token.** White on the light blue is 5.1:1, but white on the dark theme's blue is only 2.8:1, so `--on-blue` and `--on-red` turn dark at night (6.8:1). `--on-sky` is dark in light (8.6:1) and white in dark (6.6:1).
+- **No new colors.** No greens, purples, or brand colors. No gradients, glows, or shadows. The only blurs sit behind the sticky header and behind the open book card, so the page under them stays quiet.
+- **Photos are toned.** The portrait (`src/assets/michael.jpg`) is grayscale with a warm archival tone: black `#1b1a18`, mid `#8a857b`, white `#ece9e2`. The full-color original is only in git history. A new photo gets the same treatment.
 
 ## Theme
 
-- Light and dark both exist and use the same tokens through `light-dark()`. The page follows the device setting.
-- `data-theme="light"` or `data-theme="dark"` on `<html>` forces a theme. If a theme button is kept in the rebuild, it sets that attribute and saves the choice. The header's control slot is used by the Grid switch in the prototype, so decide with Michael before adding a second control there.
+- Light and dark both exist and use the same tokens through `light-dark()`. The page follows the device setting until the visitor picks one.
+- The theme button sits in the header after the Grid switch: a 44px square with a moon in light and a sun in dark. It sets `data-theme="light"` or `data-theme="dark"` on `<html>` and saves the choice in `localStorage` (`theme`). With nothing saved, the page keeps following the device.
+- Switching grows the new theme out of the button as a square (a view transition that opens a `clip-path: inset()`), to match the square corners everywhere else. Without view transitions it simply switches.
+- The `theme-color` meta follows the page: `#f0f0ee` in light and `#0d0f14` in dark.
 - Dark is the same design at night: same grid, same layout, lighter blue. Never a different look.
 
 ## Type
 
-Two families. Both are free under the SIL Open Font License and must be **self-hosted** in `public/fonts/` as latin-subset woff2. The prototype loads them from Google Fonts only for convenience. Never add a paid font.
+Two families. Both are free under the SIL Open Font License and self-hosted in `public/fonts/` as latin-subset woff2, with their licenses next to them. Never add a paid font or load fonts from another host.
 
 | Role | Family | Where |
 | --- | --- | --- |
-| Display serif | Newsreader, light (300) | The hyphenated name, section names, the book detail title, film titles, "Say hi." |
+| Display serif | Newsreader, light (300) | The hyphenated name, section and page names, "Say hi.", the blog post title |
+| Serif text | Newsreader, regular (400) and italic | Film and book titles, library titles, blog post text, a title inside a note |
 | Sans | Schibsted Grotesk (400, 500, 600) | Everything else: nav, body, captions, project names, links, meta |
+
+- Newsreader comes from `@fontsource-variable/newsreader` with its optical size axis, so large display type picks up the tighter display cut by itself.
+- Schibsted Grotesk is subset from the Google Fonts source with the arrows (U+2190 to U+2199) added, so ↗, ←, and → draw in the font instead of a fallback.
+- The social cards use static TTF cuts of the same two fonts in `src/og/fonts/`.
+- Code blocks use the system monospace stack. There is no web mono font.
 
 Do not use Geist, Inter, Instrument Serif, Fraunces, Space Grotesk, Satoshi, or Bricolage Grotesque. They read as AI or template defaults.
 
 Scale and settings:
 
-- **Name (`h1`):** Newsreader 300, `clamp(80px, 12vw, 176px)`, line-height 0.86, letter-spacing -0.055em. Broken into four lines with hyphens: Mi- / chael / Bra- / dy. On phones, 22vw.
-- **Section names (`h2`):** Newsreader 300, `clamp(64px, 7.8vw, 112px)`, line-height 0.88, letter-spacing -0.05em. Hyphenated when they are two syllables or more: Read- / ing, Watch- / ing, Build- / ing.
+- **Name (the homepage `h1`):** Newsreader 300, `clamp(80px, 12vw, 176px)`, line-height 0.86, letter-spacing -0.055em. Broken into four lines with hyphens: Mi- / chael / Bra- / dy. On phones, 22vw.
+- **Section and page names:** Newsreader 300, `clamp(64px, 7.8vw, 112px)`, line-height 0.88, letter-spacing -0.05em. Hyphenated when they are two syllables or more: Read- / ing, Watch- / ing, Build- / ing, Pro- / jects, Li- / brary. A section name is an `h2`. A page name is that page's `h1`.
 - **Lede:** Schibsted Grotesk 400, `clamp(22px, 2.3vw, 30px)`, line-height 1.35. One or two plain sentences.
 - **Body:** Schibsted Grotesk 400, 17px, line-height 1.55.
 - **Row title (project name):** Schibsted Grotesk 600, `clamp(20px, 2vw, 26px)`.
-- **Film and book titles in objects:** Newsreader 400, 30px (stubs) to 44px (detail card), letter-spacing -0.02em to -0.03em.
-- **Small text:** 13 to 15px Schibsted Grotesk for captions, meta, and links. Nothing smaller than 13px, except the 10px stars on a spine.
+- **Titles in objects:** Newsreader 400, letter-spacing -0.02em to -0.03em. 30px on a stub (24px for a long title), 44px on the book card, 26px in a library row, 16px on a spine.
+- **Blog post:** title in Newsreader 300 at `clamp(48px, 5.6vw, 88px)`, text in Newsreader 400 at 20px with line-height 1.6.
+- **Small text:** 13 to 15px Schibsted Grotesk for captions, meta, and links. Nothing smaller than 13px, except the column numbers (11px) and the "now" mark on a spine (10px).
 - **No eyebrows.** No small uppercase or monospace labels over sections. The section name is the label.
-- Bigger means tighter: the larger the text, the more negative the letter-spacing. Numbers in meta use `tabular-nums`.
+- Bigger means tighter: the larger the text, the more negative the letter-spacing. Column numbers, the ruler, and tab counts use `tabular-nums`. Dates do not, because tabular figures leave a gap before the comma.
 
 ## Grid and layout
 
-- **12 columns** with a gutter of `clamp(12px, 1.7vw, 24px)` and side padding of `clamp(16px, 8.3vw, 120px)` (`--gap` and `--pad`). On screens 800px wide and below: **4 columns**.
-- **The grid is drawn** as a fixed layer behind the content (`.grid-bg`): each column has 1px `--line` edges and a `--fill` tint. It sits under everything and takes no pointer events.
-- **Content uses the same grid** (`.wrap` with the same columns, gap, and padding), so text and images line up with the drawn columns.
-- **Section pattern:** the section name sits in columns 1 to 4 and the content in columns 5 to 12. On phones both take the full width, stacked.
+- **12 columns** with a gutter of `clamp(12px, 1.7vw, 24px)` and side padding of `clamp(16px, 8.3vw, 120px)` (`--gap` and `--pad`). On screens 800px wide and below: **4 columns**, through `--cols`.
+- **The grid is drawn** as a fixed layer behind the content (`.grid-bg` in `BaseLayout.astro`): each column has 1px `--line` edges and a `--fill` tint. It sits under everything and takes no pointer events.
+- **Content uses the same grid.** `main` is a `.grid` with the same columns, gap, and padding, and each `.section` is its own 12-column grid, so text and images line up with the drawn columns.
+- **Section pattern (homepage):** the section name sits in columns 1 to 4 and the content in columns 5 to 12, starting lower than the name. On phones both take the full width, stacked.
+- **Page pattern (Projects, Library, Blog, 404):** the page name sits in columns 1 to 4 and the page body in columns 5 to 12. A long page name can take all 12 columns with `.is-wide`, and the body then starts right under it. A blog post puts the back link and date in columns 1 to 4 and the post in 5 to 12.
 - **Hero pattern:** lede in columns 1 to 7. Name and caption in columns 1 to 4, the portrait in columns 5 to 12, with blue square handles on its corners and red rulers under it.
-- **Rules, not boxes.** Lists are rows split by 1.5px `--rule` hairlines. The only bordered objects are things that are real objects: ticket stubs, book spines, and the book detail card.
+- **Rules, not boxes.** Lists are rows split by 1.5px `--rule` hairlines. The only bordered objects are things that are real objects: ticket stubs, book spines, and the book card. Library covers are plain images with square corners.
 - **Square corners** everywhere. No border radius.
-- **Space:** sections are about 140px apart on desktop and 56px on phones. Use the grid gap for spacing inside a section.
+- **Space:** sections are about 150px apart on desktop and 80px on phones. Use the grid gap for spacing inside a section.
+- **Header:** 72px tall and sticky on desktop. On phones it is two rows (name and controls, then the page links) and scrolls away with the page.
 - **Touch targets** are at least 44px for links, buttons, and controls.
 
 ## Components
 
-| Pattern | Class in the prototype | Notes |
+| Pattern | Where | Notes |
 | --- | --- | --- |
-| Drawn grid | `.grid-bg` with 12 `i` columns | Fixed, behind content. Each column holds its number (01 to 12) for the hover highlight. |
-| Header | `nav` | Name on the left, section links in the middle, Grid switch on the right. Sticky, with the page color at 88% and a hairline `--line` rule under it. The name alone is the brand: no logo, orb, monogram, or photo. |
-| Nav marker | `.marker` | A solid `--blue` block behind the active or hovered link. The link text turns white. |
-| Grid switch | `.tog` | Text "Grid" and a small square switch. Toggles the drawn grid, the rulers, and the handles together. The `g` key does the same. |
-| Hero | `.lede`, `.side`, `h1`, `.cap`, `.photo`, `.h`, `.ruler` | See the hero pattern above. The ruler under the photo shows its real size in pixels. |
-| Section | `section` with `h2` and `.body` | Section name left, content right. |
-| Note | `.note` | One line of `--soft` text at the top of a section, saying what the section shows. A title inside it is set in Newsreader italic. |
-| Bookshelf | `.shelf`, `.spine` | Real Goodreads books as spines on a 12px `--ink` board. Height comes from title length, width from a long title. Colors rotate through `--blue`, `--card`, `--ink`, `--sky`. A 1-star book is `--red`. The book being read leans at the end and says "now". |
-| Book detail | `.detail`, `.card` | A dialog card in the spine's own color with title, author, and Michael's rating. "Put it back" closes it. Escape and a click outside also close it. |
-| Ticket stub | `.reel`, `.stub` | A sideways scroll-snap row of real Letterboxd logs. Each stub: film title in Newsreader, year small, a rating bar, "Watched" date, and stars. Links to the Letterboxd entry. Arrow buttons and arrow keys scroll it. |
-| Project row | `.list`, `.row`, `.acts` | Project name (links to the live site) on the left. Description and links on the right: "Live site ↗" always, "Code ↗" only for public repos, "Post on X ↗" when there is one. |
-| Text link | `.acts a`, `.foot a` | `--blue` text, no underline at rest. A 1.5px underline draws in from the left on hover and focus, and leaves to the right. External links end in ↗. Every standalone link on the site uses this one style. |
-| Footer | `footer`, `.hi`, `.foot` | "Say hi." in Newsreader on the left, X ↗ and LinkedIn ↗ on the right, on a `--line` rule. |
+| Drawn grid | `.grid-bg` in `BaseLayout.astro` | Fixed, behind content. Each column holds its number (01 to 12) for the hero's column highlight. |
+| Header | `SiteHeader.astro` | Name on the left, page links in the middle, the Grid switch and theme button on the right. The page color at 88% with a light blur, and a hairline `--line` rule under it. The name alone is the brand: no logo, orb, monogram, or photo. |
+| Nav marker | `.nav-marker` | A solid `--blue` block behind the current page's link, whose text turns `--on-blue`. It slides to a hovered or focused link and back. |
+| Grid switch | `.grid-toggle` | Text "Grid" and a small square switch. Hides the drawn grid, the rulers, and the handles together. The `g` key does the same. The choice is saved (`localStorage` `grid`) and carries to every page. |
+| Theme button | `.theme-toggle` | See Theme above. |
+| Section name | `SectionName.astro` | Draws a hyphenated section name (`h2`), or a page name with `as="h1"`, one line per piece. Screen readers hear the plain name. |
+| Hero | `.lede`, `.side`, `.name`, `.cap`, `.photo`, `.handle`, `.ruler` in `src/pages/index.astro` | See the hero pattern above. The ruler under the photo shows its real size in pixels. |
+| Note | `.note` | One line of `--soft` text at the top of a section or page, saying what it shows. A title inside it is set in Newsreader italic. |
+| Link row | `.link-row` | The links under a section, such as "All books" and "Goodreads ↗". |
+| Bookshelf | `.shelf`, `.spine` | Real Goodreads books as spines on a 12px `--ink` board, oldest on the left. Height comes from title length, width from a long title. Colors rotate through `--blue`, `--card`, `--ink`, `--sky`. A 1-star book is `--red`. The book being read leans at the end and says "now". |
+| Book card | `dialog.book-detail`, `.book-card` | Opens from a spine, in the spine's own color, with title, author, Michael's rating, and his review when there is one. Each book's content comes from its own `<template>`. "Put it back" closes it, and so do Escape and a click outside. "On Goodreads ↗" links to the book. |
+| Ticket stub | `.reel`, `.stub` | A sideways scroll-snap row of the last 12 Letterboxd logs. Each stub: film title in Newsreader, year small, a rating bar, "Watched" date, and stars. Links to the Letterboxd entry. Arrow buttons and arrow keys scroll it. |
+| Project row | `ProjectRow.astro` | Project name (links to the live site) on the left. Description and links on the right: "Live site ↗" always, "Code ↗" only for public repos, "Post on X ↗" when there is one. The Projects page adds "Code is private" for private repos. The homepage does not. |
+| Text link | `.text-link`, `ExternalLink.astro` | `--blue` text, no underline at rest. A 1.5px underline draws in from the left on hover and focus, and leaves to the right. `ExternalLink` opens a new tab, ends in ↗, and tells screen readers it opens a new tab. Every standalone link on the site uses this one style. |
+| Stars | `StarRating.astro` | Square stars in `currentColor`, so they take the color of the text around them. |
+| Library tabs | `.library-tabs`, `.library-tab` | Books and Movies. A `--blue` block slides under the selected tab, whose text turns `--on-blue`. |
+| Library rows | `.library-row`, `.library-more` | Cover and text, split by hairlines. "Want to read" and "Also watched" open below with a plus that turns into a cross. |
+| Post list | `.post-row` | Date, title, and description on the Blog page, split by hairlines. |
+| Prose | `.prose` | Blog post text in Newsreader 20px. Links are `--blue` with a `--line` underline. |
+| Footer | `SiteFooter.astro` | "Say hi." in Newsreader on the left, X ↗ and LinkedIn ↗ on the right, on a `--line` rule. |
 
 If you need something new, build it from these parts: the grid, a section name, hairline rows, the text link, and the tokens.
 
@@ -113,26 +136,30 @@ Easing:
 
 - `--ease` (`cubic-bezier(.2, .8, .2, 1)`): things that settle, such as rises, underlines, and fills.
 - `--spring` (`cubic-bezier(.34, 1.56, .64, 1)`): small physical things that overshoot a little, such as spines, handles, the nav marker, and the switch knob.
-- `cubic-bezier(.65, 0, .35, 1)`: wipes, such as the photo reveal and the book morph.
+- `--wipe` (`cubic-bezier(.65, 0, .35, 1)`): wipes, such as the photo reveal, the book morph, and the theme switch.
 - Plain `ease` at 200 to 350ms: color changes.
 
-Durations: 200 to 350ms for color, 400 to 550ms for hovers, underlines, and markers, 700ms to 1.2s for the one-time intro. The whole intro is done in about 2 seconds. Nothing loops.
+Durations: 200 to 350ms for color, 400 to 550ms for hovers, underlines, and markers, 700ms to 1.2s for wipes and the one-time intro. The whole intro is done in about 2.5 seconds. Nothing loops.
 
 | Motion | Where | How it works |
 | --- | --- | --- |
-| Grid draws in | Page load, once | Columns scale down from the top, staggered 45ms apart. Runs after fonts load. |
-| Name rises | Page load, once | Each line of the name slides up out of a clip, 90ms apart. |
-| Photo wipes open | Page load, once | `clip-path` opens from top to bottom over 1.2s. Then the four handles pop in on a spring and the rulers draw from the left. |
+| Homepage intro | Landing on the homepage | Plays when a visitor arrives from outside the site or reloads, not when they click Home from another page. Waits for the fonts and the photo (at most 1.5s), then runs the next three motions once. |
+| Grid draws in | Intro | Columns scale down from the top, staggered 45ms apart. |
+| Name rises | Intro | Each line of the name slides up out of a clip, 90ms apart. The lede and caption fade up 8px with it. |
+| Photo wipes open | Intro | `clip-path` opens from top to bottom over 1.2s. Then the four handles pop in on a spring and the rulers draw from the left. |
 | Live measurement | Always | The ruler under the photo shows the image's real width and height, updated with a `ResizeObserver`. |
-| Column highlight | Hero only | The column under the cursor tints darker and shows its number. Off below the hero, off when the grid is hidden, and off on touch. |
+| Column highlight | Hero only | The column under the mouse tints `--hot` and shows its number. Off below the hero, off when the grid is hidden, and off on touch. |
 | Grid switch | Header | Columns fold out from the center (staggered by distance from the middle). Rulers retract and handles shrink with them. |
-| Nav marker | Header | The blue block slides on a spring to the hovered link, then rests on the section in view. |
+| Nav marker | Header | The blue block slides on a spring to the hovered or focused link, then back to the current page. |
+| Theme switch | Header | The new theme grows out of the button as a square over 0.7s. |
+| Page change | Every page | The header and the grid stay still while the old page fades out (160ms) and the new one fades up 12px (420ms), with cross-document view transitions. Browsers without them just load the page. |
 | Spine pull | Bookshelf | A spine lifts 14px on a spring on hover or focus. The leaning "now" spine straightens. |
-| Book morph | Bookshelf | Clicking a spine morphs it into the detail card with a view transition (`view-transition-name: book`), and back on close. Without view transitions the card simply appears. |
+| Book morph | Bookshelf | Clicking a spine morphs it into the book card with a view transition (`view-transition-name: book`, 0.55s), and back on close. Without view transitions the card simply appears. |
 | Stub swing | Ticket stubs | Stubs swing in from a slight 3D turn as they scroll into the row (`animation-timeline: view(inline)`). Browsers without scroll-driven animation skip it. |
 | Rating fill | Ticket stubs | Each rating bar fills from the left the first time its stub is in view. |
-| Stub hover | Ticket stubs | The stub fills `--blue` and its text turns white. |
+| Stub hover | Ticket stubs | The stub fills `--blue` and its text turns `--on-blue`. |
 | Row step | Project rows | The project name slides 10px right and turns blue on hover or focus. |
+| Tab slide | Library | The blue block slides between Books and Movies. |
 | Underline draw | Every text link | See Text link above. |
 
 Rules:
@@ -142,50 +169,55 @@ Rules:
 - Animate only `transform`, `opacity`, `clip-path`, and colors.
 - Every hover motion has a matching `:focus-visible` or `:focus-within` state.
 - One motion per section is enough. Do not stack several effects on the same element.
+- A same-page view transition adds a class to `<html>` (`theme-reveal`, `book-morph`) that turns off the page-change names on the header, grid, and main, so only the thing that changed moves. A new one should do the same.
 
 ## Accessibility
 
 - Focus is always visible: a 2px `--blue` outline with a 3px offset.
-- One `h1` per page. The hyphenated name has `aria-label="Michael Brady"` so screen readers do not read the hyphens.
-- Spines are real `button`s with an `aria-label` of title and author. The detail card is a `role="dialog"` with `aria-modal`, and focus returns to the spine on close.
-- The stub row is focusable and scrolls with the arrow keys. The arrow buttons have `aria-label`s.
+- One `h1` per page. Hyphenated names keep the plain name in a visually hidden span and hide the hyphenated lines from screen readers, so they hear "Michael Brady" and "Reading", not the pieces.
+- The nav marks the current page with `aria-current="page"`.
+- The Grid switch is a toggle button with `aria-pressed` and `aria-keyshortcuts="g"`. The `g` key does nothing while typing in a field or with a modifier key held.
+- Spines are real `button`s with an `aria-label` of title and author, plus "reading now" for the current book. The book card is a native `<dialog>` opened with `showModal()` and labelled by its title. Focus goes to "Put it back" and returns to the spine on close.
+- The stub row is a focusable region and scrolls with the arrow keys. The arrow buttons have `aria-label`s and turn off at either end.
+- Links that open a new tab say so to screen readers.
 - The drawn grid, handles, and rulers are `aria-hidden`.
-- Content is server-rendered and readable with JavaScript off. With JavaScript off, the intro is skipped and everything shows at rest.
+- Content is server-rendered and readable with JavaScript off. Then the intro is skipped and everything shows at rest, the Grid switch and theme button are hidden, the page follows the device theme, and the current page's link is plain blue text.
 
 ## Copy
 
 - **No em dashes** anywhere: copy, UI text, alt text, docs, or commit messages.
 - Plain, short, first person, in full sentences. No clipped fragments ("Before product, data science...") and no clever taglines. Michael rejected "I read long books, log every film, and leave the grid in."
-- Current hero lede: "Product manager at C3 AI, working on agentic AI. Below is what I'm reading, watching and building."
-- Current caption: "I live in the DC area. I started out in data science and software engineering before moving into product. If you're into AI, startups, health or fitness, I'd love to talk."
-- Section names are verbs in -ing: Reading, Watching, Building. A new top-level section should follow the same pattern if it can.
+- Hero lede: "Product manager at C3 AI, working on agentic AI. Below is what I'm reading, watching and building."
+- Caption: "I live in the DC area. I started out in data science and software engineering before moving into product. If you're into AI, startups, health or fitness, I'd love to talk."
+- Both live in `src/site.ts`. The bio there is the default page description and feeds the structured data. It is not shown on the page.
+- Homepage section names are verbs in -ing: Reading, Watching, Building. A new homepage section should follow the same pattern if it can. Page names match the nav: Projects, Library, Blog.
+- The email address is not shown on the site. Michael removed the Copy email button in this redesign.
 - Sentence case for links and buttons. Never invent library rows, ratings, reviews, or project facts.
 
 ## Brand mark
 
 - The header brand is the name alone, in Schibsted Grotesk 600.
-- The favicon and social preview tile become "MB" in white on `--blue` with square corners, drawn as paths. The current warm-ink rounded tile is OBE and is replaced in the rebuild.
+- The favicon (`public/favicon.svg`) is "MB" in white on the light `--blue` with square corners, drawn as paths from Schibsted Grotesk SemiBold so it needs no font.
 - No other brand's logo, name, or wordmark anywhere.
 
-## OBE: being removed in the rebuild
+## Social cards
 
-These belong to the old paper-and-ink system. Do not use them in new work. The rebuild pull request deletes them once nothing uses them:
+`src/lib/og.ts` draws a 1200 × 630 PNG for each page at build time, in the same system: the light `--bg` gray, the 12 drawn columns, a header band with the MB tile and the name, the page title in Newsreader light, a subtitle in Schibsted Grotesk, and a red ruler labeled "1200 × 630". A new page gets a card by adding it to `staticCards` in that file. Blog posts get one on their own.
 
-- Fonts: `public/fonts/geist-latin-wght-normal.woff2`, `public/fonts/geist-mono-latin-wght-normal.woff2`, `public/fonts/source-serif-4-latin-wght-normal.woff2`, their license files, and `src/og/fonts/Geist-*.ttf` (swap in Schibsted Grotesk and Newsreader TTF for the social cards).
-- Tokens and classes in `src/styles/global.css`: the cream `--bg`, `--surface` panels, `--frame`, `--first-light`, `--tint` row fills, `.label` and `.mono-link` eyebrows, `.panel-head`, the 12px panel radius and the rest of the radius scale.
-- Motion: the first-light reveal, `data-reveal` scroll reveals and their script in `BaseLayout.astro`, the circle theme reveal, and the moon and sun button.
-- The rounded warm-ink MB favicon and the ink-framed social cards.
+## Retired
+
+The old paper-and-ink system was removed in the rebuild: the cream page, white panels, Geist, Geist Mono and Source Serif 4, mono uppercase labels, the radius scale, the first-light and scroll reveals, the circle theme reveal, the rounded warm-ink MB tile, the ink-framed social cards, and the color portrait. Do not bring any of it back.
 
 ## Checklist for any visual change
 
 - [ ] Sits on the 12-column grid (4 on phones). Nothing off-grid.
 - [ ] Uses tokens only. No new hex values, fonts, radii, shadows, or gradients.
 - [ ] Blue only on actions, the grid, and rating bars. Red only on measurements.
-- [ ] Reads well in light and dark. Text contrast at least 4.5:1.
+- [ ] Reads well in light and dark. Text contrast at least 4.5:1, and text on a fill uses its `--on-` token.
 - [ ] Reuses a component above. Links use the one text-link style.
 - [ ] No eyebrow labels, no cards around sections, no fade-in on scroll.
-- [ ] Any new motion belongs to its section, uses `--ease` or `--spring`, has a focus state, and is off under reduced motion.
+- [ ] Any new motion belongs to its section, uses `--ease`, `--spring`, or `--wipe`, has a focus state, and is off under reduced motion.
 - [ ] Works at 375px and at full width, with 44px touch targets.
 - [ ] No em dashes, no invented data.
 - [ ] `npm run build` and `npm test` pass. Screenshots in light and dark, desktop and mobile.
-- [ ] If a design rule changed, this file, the prototype, AGENTS.md, and DECISIONS.md are updated in the same pull request.
+- [ ] If a design rule changed, this file, AGENTS.md, and DECISIONS.md are updated in the same pull request.

@@ -6,7 +6,7 @@ The site is a static [Astro](https://astro.build) project. GitHub Pages hosts it
 
 ## Pages
 
-- Home, with a short bio, a Lately strip (current book and latest film from the library), and a Selected projects preview
+- Home, with a short intro and portrait, then Reading (Goodreads books as spines on a shelf), Watching (the last 12 Letterboxd logs as ticket stubs), and Building (every project)
 - [Projects](https://michaelbrady4.github.io/projects/)
 - [Library](https://michaelbrady4.github.io/library/): Books and Movies
 - [Blog](https://michaelbrady4.github.io/blog/): Markdown posts, empty until one is added

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionName from '../../components/SectionName.astro';
 import { formatDate, isoDate } from '../../lib/dates';
 import { getPosts } from '../../lib/posts';
 
@@ -7,35 +8,21 @@ const posts = await getPosts();
 ---
 
 <BaseLayout title="Blog" description="Notes and posts by Michael Brady.">
-  <div class="page">
-    <header class="page-heading reveal">
-      <h1 class="page-title">Blog</h1>
-      <p class="lede">Notes and posts by Michael Brady.</p>
-    </header>
+  <SectionName as="h1" text="Blog" />
+  <div class="page-body">
     {
       posts.length === 0 ? (
-        <p class="empty reveal" style="--d: 80ms">
-          Posts coming soon.
-        </p>
+        <p class="empty">Posts coming soon.</p>
       ) : (
         <ul class="post-list">
           {posts.map((post) => (
-            <li data-reveal>
-              <a class="post-card" href={`/blog/${post.id}/`}>
+            <li>
+              <a class="post-row" href={`/blog/${post.id}/`}>
                 <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
-                <h2>{post.data.title}</h2>
-                {post.data.description && <p class="post-description">{post.data.description}</p>}
-                <span class="card-go" aria-hidden="true">
-                  <svg viewBox="0 0 16 16" focusable="false">
-                    <path
-                      d="M3 8h10M9 4l4 4-4 4"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.4"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"></path>
-                  </svg>
-                </span>
+                <div>
+                  <h2>{post.data.title}</h2>
+                  {post.data.description && <p class="post-description">{post.data.description}</p>}
+                </div>
               </a>
             </li>
           ))}
