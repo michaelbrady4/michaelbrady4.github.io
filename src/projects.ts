@@ -40,6 +40,12 @@ export const projects: Project[] = [
     code: 'https://github.com/michaelbrady4/what-we-watchin',
   },
   {
+    name: "Vinnie's Wheel",
+    description: 'Add names to a wheel and spin it. The last name left on the board wins.',
+    url: 'https://vinnies-wheel.vercel.app',
+    visibility: 'private',
+  },
+  {
     name: 'Lorémon',
     description:
       "A top-down 2D RPG set in downtown Frederick, based on a friend group's real lore.",

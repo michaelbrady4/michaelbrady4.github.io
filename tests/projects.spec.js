@@ -19,6 +19,10 @@ const privateProjects = [
     url: 'https://taste-notes-nine.vercel.app',
   },
   {
+    name: "Vinnie's Wheel",
+    url: 'https://vinnies-wheel.vercel.app',
+  },
+  {
     name: 'Lorémon',
     url: 'https://loremon.vercel.app',
   },
@@ -35,7 +39,7 @@ function card(page, name) {
 test('projects page lists live links and keeps private repos off GitHub', async ({ page }) => {
   await page.goto('/projects/');
   await expect(page.getByRole('heading', { level: 1, name: 'Projects' })).toBeVisible();
-  await expect(page.locator('.project-card')).toHaveCount(5);
+  await expect(page.locator('.project-card')).toHaveCount(6);
   await expect(page.getByRole('link', { name: 'Projects', exact: true })).toHaveAttribute('aria-current', 'page');
 
   for (const project of publicProjects) {
@@ -86,7 +90,7 @@ test('homepage previews the same projects', async ({ page }) => {
   const preview = page.locator('.project-preview');
   await expect(preview.getByRole('heading', { level: 2, name: 'Selected projects' })).toBeVisible();
   await expect(preview.getByRole('link', { name: 'All projects' })).toHaveAttribute('href', '/projects/');
-  await expect(preview.locator('.project-card')).toHaveCount(5);
+  await expect(preview.locator('.project-card')).toHaveCount(6);
   await expect(preview.locator('.project-card').first().getByRole('heading')).toHaveText('Taste Notes');
   await expect(preview.getByRole('heading', { name: 'What We Watchin?' })).toBeVisible();
   await expect(preview.getByRole('heading', { name: 'Lorémon' })).toBeVisible();

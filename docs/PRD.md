@@ -68,6 +68,7 @@ Current projects:
 | --- | --- | --- | --- | --- |
 | Taste Notes | private | https://taste-notes-nine.vercel.app | none on the card | https://x.com/brady__michael/status/2132630380025131499 |
 | What We Watchin? | public | https://what-we-watchin.vercel.app | https://github.com/michaelbrady4/what-we-watchin | none |
+| Vinnie's Wheel | private | https://vinnies-wheel.vercel.app | none on the card | none |
 | Lorémon | private | https://loremon.vercel.app | none on the card | none |
 | Valentine 2026 | public | https://valentine-2026-green.vercel.app | https://github.com/michaelbrady4/valentine-2026 | none |
 | Wedding Website | private | https://byard-dacunto-wedding.vercel.app | none on the card | none |

@@ -24,7 +24,7 @@ Michael liked the paper-and-ink palette, the type, and the motion, and asked for
 
 ## 2026-12-15: Taste Notes leads the projects, with a link to its X post
 
-Michael asked for the projects to show his latest work, with Taste Notes first. Its repo is private, so the card is the private variant with no Code link. Cards can now carry an optional `post` URL in `src/projects.ts`, which renders a "Post on X" link next to Live site. Taste Notes uses it for Michael's announcement post. The description was written from the live site's own copy.
+Michael asked for the projects to show his latest work, with Taste Notes first. Its repo is private, so the card is the private variant with no Code link. Cards can now carry an optional `post` URL in `src/projects.ts`, which renders a "Post on X" link next to Live site. Taste Notes uses it for Michael's announcement post. The description was written from the live site's own copy. Michael also asked to add Vinnie's Wheel (private, described in his words) after What We Watchin?, and not to add his other recent private repos.
 
 ## 2026-12-11: Nightly job tries film pages for missing posters
 
