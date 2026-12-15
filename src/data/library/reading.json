@@ -105,6 +105,48 @@
   ],
   "wantToRead": [
     {
+      "id": "9181902863",
+      "title": "A Parade of Horribles",
+      "author": "Matt Dinniman",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1768406644l/243312356._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9181902863"
+    },
+    {
+      "id": "9181886433",
+      "title": "Galleria",
+      "author": "Chuck Palahniuk",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1779719289l/252575674._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9181886433"
+    },
+    {
+      "id": "9181886330",
+      "title": "Deep End: OceanGate and the Race to the Bottom of the Sea",
+      "author": "Mark Ellis Harris",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1782776219l/252178462._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9181886330"
+    },
+    {
+      "id": "9181886198",
+      "title": "Mickey Prime",
+      "author": "Edward Ashton",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1777737111l/250727277._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9181886198"
+    },
+    {
+      "id": "9181886039",
+      "title": "Envoy",
+      "author": "Yume Kitasei",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1787498926l/256694600._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9181886039"
+    },
+    {
+      "id": "9181885809",
+      "title": "Paradox Inc.",
+      "author": "Forrest Brazeal",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1776827204l/244142896._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9181885809"
+    },
+    {
       "id": "9176494619",
       "title": "The Ballad of Songbirds and Snakes",
       "author": "Suzanne Collins",
@@ -152,6 +194,13 @@
       "author": "Jonathan Goodman",
       "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1757625840l/229098150._SY475_.jpg",
       "reviewUrl": "https://www.goodreads.com/review/show/8310662928"
+    },
+    {
+      "id": "8132321131",
+      "title": "Thinking In Systems: A Primer",
+      "author": "Donella H. Meadows",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1390169859l/3828902._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/8132321131"
     },
     {
       "id": "7432692514",
@@ -259,13 +308,6 @@
       "reviewUrl": "https://www.goodreads.com/review/show/4471905362"
     },
     {
-      "id": "4471903430",
-      "title": "The 48 Laws of Power",
-      "author": "Robert Greene",
-      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1694722764l/1303._SY475_.jpg",
-      "reviewUrl": "https://www.goodreads.com/review/show/4471903430"
-    },
-    {
       "id": "4471902578",
       "title": "A Promised Land",
       "author": "Barack Obama",
@@ -315,5 +357,5 @@
       "reviewUrl": "https://www.goodreads.com/review/show/4357145957"
     }
   ],
-  "fetchedAt": "2026-12-13T22:52:36.515Z"
+  "fetchedAt": "2026-12-15T03:39:00.214Z"
 }
