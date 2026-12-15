@@ -5,7 +5,6 @@
  */
 import reading from '../data/library/reading.json';
 import watching from '../data/library/watching.json';
-import youtube from '../data/library/youtube.json';
 import StarRating from './StarRating.astro';
 import { formatDate } from '../lib/dates';
 import { filmDay, sortFilms } from '../../scripts/library/letterboxd.mjs';
@@ -16,12 +15,11 @@ type Item = {
   meta?: string;
   rating?: number;
   href: string;
-  icon: 'book' | 'film' | 'video';
+  icon: 'book' | 'film';
 };
 
 const book = reading.currentlyReading[0] ?? reading.read[0];
 const film = sortFilms(watching.films)[0] as (typeof watching.films)[number] | undefined;
-const video = (youtube.videos as { title: string; channel?: string }[])[0];
 
 const items: Item[] = [];
 
@@ -46,15 +44,6 @@ if (film) {
   });
 }
 
-if (video) {
-  items.push({
-    label: 'Saved video',
-    title: video.title,
-    meta: video.channel,
-    href: '/library/#youtube',
-    icon: 'video',
-  });
-}
 ---
 
 {
@@ -84,12 +73,6 @@ if (video) {
                   <svg viewBox="0 0 16 16" focusable="false">
                     <rect x="2.5" y="3" width="11" height="10" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3" />
                     <path d="M5.5 3v10M10.5 3v10M2.5 6.3h3M2.5 9.7h3M10.5 6.3h3M10.5 9.7h3" fill="none" stroke="currentColor" stroke-width="1.3" />
-                  </svg>
-                )}
-                {item.icon === 'video' && (
-                  <svg viewBox="0 0 16 16" focusable="false">
-                    <rect x="2" y="3.5" width="12" height="9" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.3" />
-                    <path d="M7 6.2v3.6L10 8 7 6.2Z" fill="currentColor" />
                   </svg>
                 )}
               </span>

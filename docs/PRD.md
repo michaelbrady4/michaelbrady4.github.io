@@ -91,7 +91,7 @@ Current projects:
 
 **Status.** Shipped, 2026-11-27.
 
-**How it is fulfilled.** `src/components/Lately.astro`, placed between the bio and Selected projects in `src/pages/index.astro`. It shows the current book (or the latest read book), the latest film with its rating and watched date, and the latest YouTube video when the playlist has one. Each card links to its tab on `/library/`. A shelf with no rows is left out. Nothing is typed in by hand. Test: `tests/home-and-meta.spec.js`.
+**How it is fulfilled.** `src/components/Lately.astro`, placed between the bio and Selected projects in `src/pages/index.astro`. It shows the current book (or the latest read book) and the latest film with its rating and watched date. Each card links to its tab on `/library/`. A shelf with no rows is left out. Nothing is typed in by hand. Test: `tests/home-and-meta.spec.js`.
 
 ### Social previews and search
 
@@ -107,16 +107,14 @@ Current projects:
 
 - **Books.** Goodreads user `143360526`. Shelf RSS was retired in October 2026, so the job uses the public bookshelf widget when RSS is not XML. Currently reading and Read show as rows. The Want to Read shelf (`to-read`) sits under Read in a collapsed "Want to read" section with its count, and opens to a grid of covers, titles, and authors. It does not count toward the Books tab number.
 - **Movies.** Letterboxd user `michaelb4`, from the RSS at `https://letterboxd.com/michaelb4/rss/` (short link `https://boxd.it/5EEPT`). Recent films holds diary entries and films rated or marked watched without a diary entry, newest first: a diary entry by its watched date, any other film by the day it was logged. Films rated without a diary entry are not in the RSS, so they are copied by hand from the public activity page (`letterboxd.com/michaelb4/activity/`) with ids that start `letterboxd-activity-`. A later diary entry for the same title and year replaces the hand-added row. The nightly job keeps every diary entry it has seen, so films do not drop off when they leave the feed. The RSS only has diary entries, so every other film marked watched comes from a one-time backfill of Letterboxd's data export in `src/data/library/letterboxd/` (`watched.csv`, `ratings.csv`, exported 4 Dec 2026). New films arrive through the diary, with no further export. Those films sit under the diary in a collapsed "Also watched" list with title, year, and rating, newest added first. Films already in the diary are not repeated. The Movies tab number counts both.
-- **YouTube.** Public playlist `PLD8-d1TMwYyA`, title Website. The playlist RSS shows at most the latest 15 videos. The playlist currently has no videos.
 
 **Status.** Shipped. Library in pull request #5 (2026-11-26). Watched-date sort and Reading as the default tab in pull request #6 (2026-11-26).
 
 **How it is fulfilled.**
 
-- Page: `src/pages/library/index.astro`. Tabs are `books`, `movies`, `youtube`, labeled Books, Movies, and YouTube. With no hash, `data-tab` is `books`. The old `#reading` and `#watching` hashes still open the right tab. Text inside the Movies tab keeps Letterboxd's word, films ("Recent films"), The page has no subtitle under the Library title.
+- Page: `src/pages/library/index.astro`. Tabs are `books` and `movies`, labeled Books and Movies. The YouTube tab was removed on 2026-12-15, and an old `#youtube` link opens Books. With no hash, `data-tab` is `books`. The old `#reading` and `#watching` hashes still open the right tab. Text inside the Movies tab keeps Letterboxd's word, films ("Recent films"), The page has no subtitle under the Library title.
 - Reading data: `src/data/library/reading.json` (`"source": "widget"`, 1 currently reading, 11 read, 25 want to read). Fetch: `scripts/library/goodreads.mjs` (RSS first, widget fallback). If the to-read shelf fails, the job keeps the last `wantToRead` list. The widget returns at most 100 books per shelf.
 - Watching data: `src/data/library/watching.json` (16 films on 11 Dec 2026: 10 diary films and 6 rated without a diary entry, from the activity page). Fetch, merge, and sort: `scripts/library/letterboxd.mjs` (`mergeFilms`, `sortFilms`). The row shows `filmDay` (the watched date, or the UTC day of `loggedAt`) via `formatDate` in `src/lib/dates.ts`. Export: `src/data/library/letterboxd/*.csv`, read at build time by `scripts/library/letterboxd-export.mjs` (`parseLetterboxdExport`). The export has 122 films, 114 rated. 8 are in the diary, so "Also watched" lists 114 and the Movies number is 122. If the CSVs are removed, "Also watched" is hidden and the Movies number is the diary alone.
-- YouTube data: `src/data/library/youtube.json` (`playlistId` `PLD8-d1TMwYyA`, `playlistTitle` `Website`, `videos` empty). Fetch: `scripts/library/youtube.mjs`. The script does not trim the feed. YouTube's own playlist feed returns at most 15 entries. Empty state: "No videos yet." plus "Open the playlist".
 - Tests: `tests/library.spec.js` and `scripts/library/*.test.mjs`.
 
 The page is distinct from jackraines.blog/library because that page is one chronological link list. This one is tabbed shelves with covers, ratings, and the site's card styling.
@@ -127,7 +125,7 @@ The page is distinct from jackraines.blog/library because that page is one chron
 
 **Status.** Shipped, pull requests #5 and #6.
 
-**How it is fulfilled.** `.github/workflows/library.yml` runs at 07:15 UTC and on manual dispatch. `scripts/library/update.mjs` writes JSON through `scripts/library/store.mjs`, which skips the write when the payload matches the file (`fetchedAt` does not count as a change). The workflow commits only when `git diff` is non-empty, then starts `deploy.yml` so the live site picks up the change. The fetch runs in a read-only job. Only a second job, which installs no npm packages, can push. Feed links and images must be on the expected Goodreads, Letterboxd, or YouTube hosts (`safeUrl` in `scripts/library/text.mjs`). Fetchers throw if Goodreads or Letterboxd return nothing, so a bad response does not replace real data with an empty list. YouTube may be a real empty playlist. That empty list is what the feed returned on 2026-11-26, not a placeholder.
+**How it is fulfilled.** `.github/workflows/library.yml` runs at 07:15 UTC and on manual dispatch. `scripts/library/update.mjs` writes JSON through `scripts/library/store.mjs`, which skips the write when the payload matches the file (`fetchedAt` does not count as a change). The workflow commits only when `git diff` is non-empty, then starts `deploy.yml` so the live site picks up the change. The fetch runs in a read-only job. Only a second job, which installs no npm packages, can push. Feed links and images must be on the expected Goodreads or Letterboxd hosts (`safeUrl` in `scripts/library/text.mjs`). Fetchers throw if Goodreads or Letterboxd return nothing, so a bad response does not replace real data with an empty list.
 
 ### Free hosting only
 
@@ -166,7 +164,6 @@ The page is distinct from jackraines.blog/library because that page is one chron
 - Goodreads review pages require sign-in, so a review on this site is the public widget snippet, linked to the review.
 - Goodreads RSS is retired (October 2026). The widget is the fallback until RSS returns XML again.
 - Letterboxd RSS is the recent diary, not the full film history. Letterboxd profile pages (`/michaelb4/films/`) answer automated requests from the sandbox and from GitHub Actions with a Cloudflare 403, so the full list was backfilled once from the export. The export has no posters, so those films show without one. A film marked watched with no diary entry after 4 Dec 2026 needs a new export to appear.
-- YouTube's playlist feed returns at most the latest 15 videos. The Website playlist (`PLD8-d1TMwYyA`) currently has zero videos, so the tab is an empty state with a link to the playlist.
 - The library JSON is whatever the last successful fetch wrote. It does not update until the Action runs or someone runs `node scripts/library/update.mjs`.
 - There is no automated check that forbids an em dash. It is a review rule.
 
@@ -177,6 +174,10 @@ The page is distinct from jackraines.blog/library because that page is one chron
 Other ideas belong in this section only after Michael asks for them. Do not treat this list as approval to build.
 
 ## Changelog
+
+### 2026-12-15
+
+- Library: YouTube tab removed at Michael's request. The page has two shelves, Books and Movies. The YouTube data file, playlist fetcher, its tests, and its step in the nightly job are gone, and the homepage Lately strip no longer has a saved video card.
 
 ### 2026-12-04
 

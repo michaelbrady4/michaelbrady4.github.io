@@ -1,5 +1,5 @@
-# Nightly library sync for Goodreads, Letterboxd, and YouTube.
-# None of these need secrets. YouTube runs only when youtube.json has a playlist id.
+# Nightly library sync for Goodreads and Letterboxd.
+# Neither needs secrets.
 # See docs/library-setup.md.
 #
 # Two jobs so that npm packages never run with write access:
@@ -55,7 +55,6 @@ jobs:
           path: |
             src/data/library/reading.json
             src/data/library/watching.json
-            src/data/library/youtube.json
           retention-days: 1
           if-no-files-found: error
 
@@ -76,7 +75,7 @@ jobs:
       - name: Commit library data
         id: commit
         run: |
-          for name in reading watching youtube; do
+          for name in reading watching; do
             src="$RUNNER_TEMP/library-data/$name.json"
             # Only accept files that parse as JSON.
             node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$src"
@@ -84,7 +83,7 @@ jobs:
           done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/library/reading.json src/data/library/watching.json src/data/library/youtube.json
+          git add src/data/library/reading.json src/data/library/watching.json
           if git diff --staged --quiet; then
             echo "No library changes."
             echo "changed=false" >> "$GITHUB_OUTPUT"
