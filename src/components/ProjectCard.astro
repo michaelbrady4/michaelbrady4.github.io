@@ -10,6 +10,7 @@ const { project, heading: Heading = 'h2' } = Astro.props;
 const liveLabel = `Live site for ${project.name} (opens in a new tab)`;
 const codeLabel =
   project.visibility === 'public' ? `Code for ${project.name} (opens in a new tab)` : '';
+const postLabel = `Post about ${project.name} on X (opens in a new tab)`;
 ---
 
 <article class:list={['project-card', { 'is-private': project.visibility === 'private' }]}>
@@ -70,6 +71,19 @@ const codeLabel =
           aria-label={codeLabel}
         >
           Code
+        </a>
+      )
+    }
+    {
+      project.post && (
+        <a
+          class="project-post draw-link"
+          href={project.post}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={postLabel}
+        >
+          Post on X
         </a>
       )
     }

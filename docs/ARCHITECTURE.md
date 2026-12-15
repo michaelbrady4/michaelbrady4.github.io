@@ -50,7 +50,7 @@ tests/                           Playwright
 | `/og/<slug>.png` | `src/pages/og/[...slug].png.ts` | 1200x630 social preview: `home`, `projects`, `library`, `blog`, and `blog/<post id>` |
 | `/sitemap-index.xml` | `@astrojs/sitemap` | Sitemap for search engines |
 
-`src/components/ProjectCard.astro` is used on the homepage (`heading="h3"`) and the projects page (default `h2`). A public project (`visibility: 'public'` in `src/projects.ts`) gets a live link and a Code link. A private project gets the live link, the class `is-private`, a lock icon, and the label Private. The card template does not render a GitHub link unless `visibility` is `public`.
+`src/components/ProjectCard.astro` is used on the homepage (`heading="h3"`) and the projects page (default `h2`). A public project (`visibility: 'public'` in `src/projects.ts`) gets a live link and a Code link. A private project gets the live link, the class `is-private`, a lock icon, and the label Private. The card template does not render a GitHub link unless `visibility` is `public`. Any project with a `post` URL also gets a "Post on X" link.
 
 `src/components/SiteHeader.astro` is the name, Home, Projects, Library, Blog, and the theme button. `SiteFooter.astro` is the name in bold and the year in a mono label. `SocialLinks.astro` is the homepage row: X profile, LinkedIn, and a copy-email button. Those profile links are not a data feed.
 
