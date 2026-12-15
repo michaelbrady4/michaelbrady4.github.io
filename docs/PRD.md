@@ -12,35 +12,15 @@ The homepage bio is the public introduction. It is three short paragraphs in `sr
 
 ## Requirements
 
-### Sleek, modern, technical look
+### Distinct, designed look: Visible grid
 
-**Requirement.** Crisp sans serif, a paper-and-ink palette, white panels on a cream page, motion that feels like things settling into place, and a light/dark toggle.
+**Requirement.** The site should look designed by one person and not like a generated template. It shows the layout grid on screen, uses big editorial type and Michael's own data (books, films, projects) as the visuals, and moves in ways that belong to each section. It has light and dark, and works with reduced motion.
 
-**Status.** Shipped, 2026-11-26, pull request #4. Restyled 2026-12-04 (paper and ink).
+**Status.** Direction approved 2026-12-15 from an interactive prototype. Not yet built into the site: the live CSS still uses the OBE paper-and-ink system until the rebuild pull request lands.
 
-**How it is fulfilled.**
+**How it will be fulfilled.** [docs/DESIGN.md](DESIGN.md) is the spec: a drawn 12-column grid, Newsreader and Schibsted Grotesk (self-hosted), a cool gray page with one blue and a measurement red, square corners, hairline rows, a bookshelf of Goodreads spines, a row of Letterboxd ticket stubs, project rows with text links, and per-section motion. [docs/design/prototype/index.html](design/prototype/index.html) is the reference build.
 
-- Type: self-hosted Geist (`public/fonts/geist-latin-wght-normal.woff2`) for text and display, Geist Mono (`public/fonts/geist-mono-latin-wght-normal.woff2`) for small uppercase labels, dates, counts, and code, and Source Serif 4 (`public/fonts/source-serif-4-latin-wght-normal.woff2`) for page ledes and blog prose. Display headings are 700 weight at -0.04em. All three are applied in `src/styles/global.css`.
-- Palette: four colors. White `#FFFFFF` panels, cream `#F7F6F3` page, warm ink `#37352F` for text and the hero frame, and blue `#0075DE` for action (links use `#0066C2` so they pass 4.5:1 on every surface). Dark mode is the inverse: `#191919` page, `#202020` panels, `#EBEBEA` ink, `#529CCA` links. Inline code is red (`#C9372C`, `#FF7369` in dark). There are no gradients on the page or in the social preview images.
-- Layout: each homepage section and each page sits in a white panel with a hairline border and 12px corners. The homepage intro panel is framed in ink. A panel can open with a row of two mono labels. Lists inside panels are rows split by hairlines.
-- Radius scale: 4px blocks (covers, inline code), 6px buttons, 10 to 12px callouts and panels, full pills for tags (Private).
-- Motion, all off under `prefers-reduced-motion: reduce`:
-  1. First light: content rises in and settles from a pale gray to its own color (`.reveal`).
-  2. Theme switch: the new theme grows as a circle from the theme button until it covers the page (a view transition with the `theme-reveal` class).
-  3. Link underline: a blue line draws in from the left and leaves to the right.
-  4. Rows: a gray tint fills from the bottom and the title steps in 4px.
-  5. Page change: the page content rises in under a still header and footer (cross-document view transitions).
-  6. Library tabs: the mark slides under the active tab and the panel rises in.
-  7. Theme button: the moon sets below the rim as the sun rises, and back.
-- Theme: `data-theme` of `light` or `dark`. A saved choice (`localStorage` key `theme`) wins. Otherwise the device setting decides, and an open page follows it when it changes. The control is the button in `src/components/SiteHeader.astro`. On screens 760px wide or less it sits on the same line as the name, and the nav links take the row below. Test: `tests/theme-toggle.spec.js`.
-
-### Clean, minimal, handmade
-
-**Requirement.** The site should look clean and minimal, and handmade. It should not look like a generic generated template.
-
-**Status.** Shipped as the direction of pull request #4. Ongoing: every later page (projects, library) reuses those tokens and row patterns instead of introducing a new visual system. The 2026-12-04 restyle dropped the background glows and gradient bars, which read as generated, and moved to flat white panels on a cream page.
-
-**How it is fulfilled.** One stylesheet (`src/styles/global.css`). Shared pieces: `BaseLayout.astro`, `SiteHeader.astro`, `ProjectCard.astro`, library rows in `src/pages/library/index.astro`. No component library and no illustration set.
+**Replaced.** "Sleek, modern, technical look" and "Clean, minimal, handmade" as built in pull request #4 and the 2026-12-04 paper-and-ink restyle (Geist, cream page, white panels, mono labels, first-light and scroll reveals, circle theme reveal) are OBE. Their details were removed from this file. See the 2026-12-15 entry in [DECISIONS.md](DECISIONS.md).
 
 ### No em dashes in copy
 
@@ -56,7 +36,7 @@ The homepage bio is the public introduction. It is three short paragraphs in `sr
 
 **Status.** Shipped, 2026-11-26, pull request #4.
 
-**How it is fulfilled.** `src/components/SiteHeader.astro` shows `{site.name}`, which links home. `public/favicon.svg` is a rounded 32x32 tile in warm ink `#37352F` with "MB" in white Geist SemiBold, drawn as paths so it does not depend on an installed font. The social preview images (`src/lib/og.ts`) draw the same tile next to the name. The orb is gone from the site. The portrait is only on the homepage (`src/assets/michael.jpg` in `src/pages/index.astro`). The sequence inside #4 (monogram, then photo crop, then name only, then orb) and the later removal of the orb from the header and the favicon are recorded in [DECISIONS.md](DECISIONS.md).
+**How it is fulfilled.** `src/components/SiteHeader.astro` shows `{site.name}`, which links home. `public/favicon.svg` is a rounded 32x32 tile in warm ink `#37352F` with "MB" in white Geist SemiBold, drawn as paths so it does not depend on an installed font. The social preview images (`src/lib/og.ts`) draw the same tile next to the name. The orb is gone from the site. The portrait is only on the homepage (`src/assets/michael.jpg` in `src/pages/index.astro`). The sequence inside #4 (monogram, then photo crop, then name only, then orb) and the later removal of the orb from the header and the favicon are recorded in [DECISIONS.md](DECISIONS.md). The warm-ink rounded tile is OBE: the rebuild makes it a square blue tile, per [DESIGN.md](DESIGN.md).
 
 ### Projects
 
@@ -99,7 +79,7 @@ Current projects:
 
 **Status.** Shipped, 2026-11-27.
 
-**How it is fulfilled.** Build-time 1200x630 PNGs at `/og/<page>.png`, drawn by `src/lib/og.ts` in the site's own style (a white panel framed in ink on cream, the MB tile from the favicon, Geist) and rendered with resvg. Every page and every blog post gets one. Tags are written in `src/layouts/BaseLayout.astro`. `@astrojs/sitemap` writes the sitemap, `public/robots.txt` points to it, and the homepage has a schema.org `Person` built from `src/site.ts`. No paid service. Test: `tests/home-and-meta.spec.js`.
+**How it is fulfilled.** Build-time 1200x630 PNGs at `/og/<page>.png`, drawn by `src/lib/og.ts` and rendered with resvg. Their current look (a white panel framed in ink on cream, Geist) is OBE and is redrawn in the Visible grid style in the rebuild. Every page and every blog post gets one. Tags are written in `src/layouts/BaseLayout.astro`. `@astrojs/sitemap` writes the sitemap, `public/robots.txt` points to it, and the homepage has a schema.org `Person` built from `src/site.ts`. No paid service. Test: `tests/home-and-meta.spec.js`.
 
 ### Library
 

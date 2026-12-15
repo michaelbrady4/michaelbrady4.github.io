@@ -19,6 +19,7 @@ Static site. Astro 7 compiles pages to HTML in `dist`. GitHub Pages serves that 
 .github/workflows/deploy.yml     build and publish to GitHub Pages
 .github/workflows/library.yml    nightly feed sync
 docs/                            PRD, design system, architecture, decisions, library setup
+docs/design/prototype/           reference build of the Visible grid design (index.html, toned portrait)
 public/favicon.svg               "MB" tile in warm ink, the favicon (not shown in the header)
 public/fonts/                    Geist, Geist Mono, and Source Serif 4 (woff2, served to browsers)
 public/robots.txt                allows everything, points at the sitemap
@@ -60,6 +61,8 @@ tests/                           Playwright
 
 ## Styling and theme
 
+The target design is the Visible grid system in [DESIGN.md](DESIGN.md), with a reference build in `docs/design/prototype/`. What follows describes the CSS that is live today, the OBE paper-and-ink system, which the rebuild replaces.
+
 `src/styles/global.css` holds the tokens and component styles (paper and ink). Light tokens sit on `:root`. Dark tokens sit on `[data-theme="dark"]` and, when no stored choice exists, on `prefers-color-scheme: dark`. Panels (`.intro`, `.lately`, `.project-preview`, `.page`, `.post`) are white blocks on the cream page. `.panel-head` is the two-label row at the top of a panel. `.label` and `.mono-link` are the mono uppercase text style. `--radius-block`, `--radius-button`, and `--radius-panel` are the radius scale.
 
 `BaseLayout.astro` runs an inline script before paint. It sets `data-theme` from `localStorage` key `theme`, or from the device setting. It exposes `window.siteTheme` (`stored`, `system`, `apply`) for the header script.  The header button in `SiteHeader.astro` toggles the theme, saves it, and wraps the change in a view transition with the `theme-reveal` class, which grows the new theme as a circle from the button. With no saved choice it follows device setting changes. `theme-color` follows the theme (`#f7f6f3` light, `#191919` dark).
@@ -75,8 +78,6 @@ Page changes use native cross-document view transitions (`@view-transition { nav
 `src/lib/og.ts` draws each card as an SVG with the site tokens (the MB tile read from `public/favicon.svg`, a white panel framed in ink on the cream page, Geist, and the ink colors) and renders it to PNG with resvg. Titles wrap by an estimated character width and shrink in steps for long blog titles. The fixed cards are `staticCards`. Blog post cards use the post title and description.
 
 The homepage passes `jsonLd` to the layout: a schema.org `Person` built only from facts in `src/site.ts` (name, URL, role at C3 AI, the two schools, X and LinkedIn).
-
-The body background is two soft radial gradients (`--glow-cool`, `--glow-warm`). Type is Geist, with a system sans fallback.
 
 ## Library data
 
