@@ -4,12 +4,11 @@ async function iconState(page) {
   return page.locator('#theme-toggle').evaluate(async (button) => {
     // Let the icon swap and the theme reveal finish before reading which icon is showing.
     // Scroll-driven animations (the ticket stubs) never finish on their own, so leave them out.
-    await Promise.all(
-      document
-        .getAnimations()
-        .filter((a) => a.timeline === document.timeline)
-        .map((a) => a.finished.catch(() => {})),
-    );
+    // Check each frame rather than await each animation's finished promise: Chrome can leave that
+    // promise unsettled for a transition inside the closed Want to read list, which hung this test.
+    const running = () =>
+      document.getAnimations().some((a) => a.timeline === document.timeline && a.playState === 'running');
+    while (running()) await new Promise((resolve) => requestAnimationFrame(resolve));
     const svg = [...button.querySelectorAll('svg')].find(
       (el) => getComputedStyle(el).display !== 'none' && Number(getComputedStyle(el).opacity) > 0.9,
     );
