@@ -2,6 +2,14 @@
 
 Dated choices that are easy to undo if the reason is forgotten. Dates are the git dates of the commits that landed them, unless noted as a product choice with no code.
 
+## 2026-12-15: Smaller name and portrait on the homepage
+
+Michael found the name and the portrait on the homepage way too big, on desktop and on phones, after the rebuild went live. Four sizes were tried. The chosen one:
+
+- **Name at the section-name size.** `clamp(64px, 7.8vw, 112px)` instead of `clamp(80px, 12vw, 176px)`, and 64px on phones instead of 22vw. The name and the section names below it now share one display size. A smaller name than the section names was tried and looked like a mistake next to "Read- / ing".
+- **Portrait in 5 columns.** Columns 8 to 12 instead of 5 to 12, as tall as the name and caption beside it, so at 1440px wide it is 486 × 576 instead of 793 × 798 and the hero ends near the bottom of the first screen. On phones it takes 3 of the 4 columns at the photo's own 3:4 (232 × 309 at 375px instead of 313 × 413), and on small tablets 2 of the 4, so it stays smaller than the old full-width photo there too.
+- **The ruler follows the portrait.** The portrait and the red ruler under it share one CSS rule for their columns, so they cannot drift apart. "1 col" now shows on phones as well, under the column the portrait leaves free. A test checks that the ruler lines up with the photo and reads its size.
+
 ## 2026-12-15: Choices made while rebuilding the site in the Visible grid
 
 Michael asked to rebuild the site in the approved design (pull request #26). The prototype is one page, so the rebuild settled a few things it did not cover:

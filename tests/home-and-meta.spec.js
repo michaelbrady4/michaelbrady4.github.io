@@ -97,6 +97,37 @@ test('the Grid switch hides the drawn grid, and the choice carries to other page
   await expect(page.getByRole('button', { name: 'Grid' })).toHaveAttribute('aria-pressed', 'true');
 });
 
+test('the name matches the section names, and the ruler measures the photo', async ({ page }) => {
+  // Reduced motion skips the intro, so the rulers are not mid-draw when they are measured.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const size of [
+    { width: 1440, height: 900 },
+    { width: 375, height: 812 },
+  ]) {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    const [name, section] = await page.evaluate(() =>
+      ['.name', '.section-name'].map((selector) => getComputedStyle(document.querySelector(selector)).fontSize),
+    );
+    expect(name).toBe(section);
+
+    const ruler = page.locator('.ruler .r2');
+    await expect(ruler).toHaveText(/^\d+ × \d+$/);
+    await expect(page.locator('.ruler .r1')).toHaveText('1 col');
+    await expect(page.locator('.ruler .r1')).toBeVisible();
+    const photo = await page.locator('.photo img').boundingBox();
+    const line = await ruler.boundingBox();
+    // The ruler spans exactly the photo's columns and shows its size in pixels.
+    expect(Math.abs(line.x - photo.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(line.x + line.width - (photo.x + photo.width))).toBeLessThanOrEqual(1);
+    const [width, height] = (await ruler.textContent()).split(' × ').map(Number);
+    expect(Math.abs(width - photo.width)).toBeLessThanOrEqual(1);
+    expect(Math.abs(height - photo.height)).toBeLessThanOrEqual(1);
+    // The photo stays small: under 40% of the page width on desktop, three of four columns on phones.
+    expect(photo.width).toBeLessThan(size.width * (size.width > 800 ? 0.4 : 0.65));
+  }
+});
+
 test('the home intro plays on arrival, not when coming back from another page', async ({ page }) => {
   await page.goto('/');
   expect(await page.locator('html').getAttribute('class')).toMatch(/\b(intro|go)\b/);

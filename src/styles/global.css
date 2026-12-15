@@ -491,10 +491,11 @@ img {
   margin-top: 72px;
 }
 
+/* The name is set at the size of the section and page names, so it does not outweigh the rest of the page. */
 .name {
   margin: 0;
-  font: 300 clamp(80px, 12vw, 176px) / 0.86 var(--serif);
-  letter-spacing: -0.055em;
+  font: 300 clamp(64px, 7.8vw, 112px) / 0.86 var(--serif);
+  letter-spacing: -0.05em;
 }
 
 .name .ln {
@@ -517,9 +518,14 @@ img {
 /* The photo fills its row, so it is never shorter than the name beside it, and its handles sit on its corners. */
 .photo {
   position: relative;
-  grid-column: 5 / 13;
-  min-height: clamp(380px, 52vw, 760px);
+  min-height: clamp(320px, 40vw, 600px);
   margin: 72px 0 0;
+}
+
+/* The photo and the ruler under it share their columns, so the ruler always measures the photo. */
+.photo,
+.ruler .r2 {
+  grid-column: 8 / 13;
 }
 
 .photo img {
@@ -587,10 +593,6 @@ img {
 
 .ruler .r1 {
   grid-column: 1 / 2;
-}
-
-.ruler .r2 {
-  grid-column: 5 / 13;
 }
 
 :root[data-grid="off"] .handle {
@@ -1583,7 +1585,6 @@ img {
 
   .lede,
   .side,
-  .photo,
   .section-name,
   .section-body,
   .page-name,
@@ -1602,21 +1603,15 @@ img {
     margin-top: 40px;
   }
 
-  .name {
-    font-size: 22vw;
-  }
-
   .photo {
-    min-height: clamp(380px, 110vw, 520px);
+    min-height: 0;
+    aspect-ratio: 3 / 4;
     margin-top: 24px;
   }
 
+  .photo,
   .ruler .r2 {
-    grid-column: 1 / -1;
-  }
-
-  .ruler .r1 {
-    display: none;
+    grid-column: 2 / -1;
   }
 
   .section-name {
@@ -1646,6 +1641,14 @@ img {
 
   .site-footer {
     margin-top: 96px;
+  }
+}
+
+/* Small tablets: the photo takes two of the four columns, so it does not grow past its size on a phone by much. */
+@media (min-width: 481px) and (max-width: 800px) {
+  .photo,
+  .ruler .r2 {
+    grid-column: 3 / -1;
   }
 }
 

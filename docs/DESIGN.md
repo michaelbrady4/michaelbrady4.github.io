@@ -76,7 +76,7 @@ Do not use Geist, Inter, Instrument Serif, Fraunces, Space Grotesk, Satoshi, or 
 
 Scale and settings:
 
-- **Name (the homepage `h1`):** Newsreader 300, `clamp(80px, 12vw, 176px)`, line-height 0.86, letter-spacing -0.055em. Broken into four lines with hyphens: Mi- / chael / Bra- / dy. On phones, 22vw.
+- **Name (the homepage `h1`):** Newsreader 300, the same size as section and page names, `clamp(64px, 7.8vw, 112px)` (64px on phones), line-height 0.86, letter-spacing -0.05em. Broken into four lines with hyphens: Mi- / chael / Bra- / dy. It was 176px until Michael found it too big, so do not grow it past the section names again.
 - **Section and page names:** Newsreader 300, `clamp(64px, 7.8vw, 112px)`, line-height 0.88, letter-spacing -0.05em. Hyphenated when they are two syllables or more: Read- / ing, Watch- / ing, Build- / ing, Pro- / jects, Li- / brary. A section name is an `h2`. A page name is that page's `h1`.
 - **Lede:** Schibsted Grotesk 400, `clamp(22px, 2.3vw, 30px)`, line-height 1.35. One or two plain sentences.
 - **Body:** Schibsted Grotesk 400, 17px, line-height 1.55.
@@ -94,7 +94,7 @@ Scale and settings:
 - **Content uses the same grid.** `main` is a `.grid` with the same columns, gap, and padding, and each `.section` is its own 12-column grid, so text and images line up with the drawn columns.
 - **Section pattern (homepage):** the section name sits in columns 1 to 4 and the content in columns 5 to 12, starting lower than the name. On phones both take the full width, stacked.
 - **Page pattern (Projects, Library, Blog, 404):** the page name sits in columns 1 to 4 and the page body in columns 5 to 12. A long page name can take all 12 columns with `.is-wide`, and the body then starts right under it. A blog post puts the back link and date in columns 1 to 4 and the post in 5 to 12.
-- **Hero pattern:** lede in columns 1 to 7. Name and caption in columns 1 to 4, the portrait in columns 5 to 12, with blue square handles on its corners and red rulers under it.
+- **Hero pattern:** lede in columns 1 to 7. Name and caption in columns 1 to 4, the portrait in columns 8 to 12, with blue square handles on its corners and red rulers under it: "1 col" under column 1 and the portrait's live size under the portrait. The portrait is as tall as the name and caption beside it, and at least `clamp(320px, 40vw, 600px)`. On phones it takes columns 2 to 4 of 4 at the photo's own 3:4, and on small tablets (481 to 800px) columns 3 to 4. The portrait and its ruler share one CSS rule for their columns, so the ruler always measures the portrait.
 - **Rules, not boxes.** Lists are rows split by 1.5px `--rule` hairlines. The only bordered objects are things that are real objects: ticket stubs, book spines, and the book card. Library covers are plain images with square corners.
 - **Square corners** everywhere. No border radius.
 - **Space:** sections are about 150px apart on desktop and 80px on phones. Use the grid gap for spacing inside a section.
