@@ -28,8 +28,10 @@ const person = {
   sameAs: [site.links.x, site.links.linkedin],
 };
 
-// Reading: every book on the read shelf as a spine, oldest on the left, then the book being read,
-// leaning at the end. The spine shows the title up to a colon; the card shows the full title.
+// Reading: the book being read leans at the left end, then every book on the read shelf, most recently
+// read first. The sync asks Goodreads for that shelf sorted by date read, newest first. A spine's color
+// counts from the oldest book, so colors stay put as books arrive, and the book being read keeps its color
+// when it moves to the read shelf. The spine shows the title up to a colon; the card shows the full title.
 type Book = (typeof reading.read)[number];
 const fills = [
   { c: 'var(--blue)', t: 'var(--on-blue)' },
@@ -38,16 +40,19 @@ const fills = [
   { c: 'var(--sky)', t: 'var(--on-sky)' },
 ];
 const spines = [
-  ...[...reading.read].reverse().map((book: Book) => ({ book, now: false })),
-  ...reading.currentlyReading.map((book: Book) => ({ book, now: true })),
-].map(({ book, now }, index) => {
+  ...reading.currentlyReading.map((book: Book, i: number) => ({ book, now: true, slot: reading.read.length + i })),
+  ...reading.read.map((book: Book, i: number) => ({ book, now: false, slot: reading.read.length - 1 - i })),
+].map(({ book, now, slot }) => {
   const short = book.title.split(':')[0].trim();
-  const fill = !now && book.rating === 1 ? { c: 'var(--red)', t: 'var(--on-red)' } : fills[index % fills.length];
+  const fill = !now && book.rating === 1 ? { c: 'var(--red)', t: 'var(--on-red)' } : fills[slot % fills.length];
+  const height = Math.round(Math.min(320, 180 + short.length * 3.6));
+  // A leaning spine needs room on its left for its top: a little more than sin(9deg) of its height.
+  const lean = now ? `;--lean:${Math.ceil(height * 0.16)}px` : '';
   return {
     book,
     now,
     short,
-    style: `--c:${fill.c};--t:${fill.t};height:${Math.round(Math.min(320, 180 + short.length * 3.6))}px;width:${short.length > 24 ? 58 : 46}px`,
+    style: `--c:${fill.c};--t:${fill.t};height:${height}px;width:${short.length > 24 ? 58 : 46}px${lean}`,
     label: `${book.title}${book.author ? ` by ${book.author}` : ''}${now ? ', reading now' : ''}`,
   };
 });
@@ -120,7 +125,7 @@ function filmLabel(film: (typeof films)[number]) {
               {nowBook && (
                 <>
                   Now: <em>{nowBook.title}</em>
-                  {nowBook.author && <> by {nowBook.author}</>}, the one leaning at the end.{' '}
+                  {nowBook.author && <> by {nowBook.author}</>}, the one leaning on the left.{' '}
                 </>
               )}
               Pick a spine to pull it off the shelf.

@@ -60,7 +60,7 @@ tests/                           Playwright
 
 `StarRating.astro` draws 0 to 5 stars, including halves, for books and films, in `currentColor`. Pass `as="span"` when the stars sit inside inline content such as a link.
 
-The homepage reads the same JSON as `/library/`. Reading shows every read book, oldest first, then the currently reading book as spines. Each spine has a `<template>` with its card content, and the script in `src/pages/index.astro` opens it in one native `<dialog>` with a view transition. Watching shows the newest 12 films by `sortFilms` as stubs. An `IntersectionObserver` fills each rating bar once, and the arrow buttons and keys step the row. The same script shows the live photo size in the ruler with a `ResizeObserver`, tints the hero column under the mouse, and starts the intro. With no books or no films, a section shows a one-line note.
+The homepage reads the same JSON as `/library/`. Reading shows the currently reading book, then every read book in the order of `reading.json` (date read, newest first), as spines. Each spine has a `<template>` with its card content, and the script in `src/pages/index.astro` opens it in one native `<dialog>` with a view transition. Watching shows the newest 12 films by `sortFilms` as stubs. An `IntersectionObserver` fills each rating bar once, and the arrow buttons and keys step the row. The same script shows the live photo size in the ruler with a `ResizeObserver`, tints the hero column under the mouse, and starts the intro. With no books or no films, a section shows a one-line note.
 
 ## Styling and theme
 

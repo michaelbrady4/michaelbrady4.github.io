@@ -658,15 +658,17 @@ img {
   height: 7px;
 }
 
+/* The book being read leans away from the shelf at the left end. --lean leaves room for its top. */
 .spine.is-now {
-  margin-left: 6px;
-  rotate: 9deg;
-  transform-origin: bottom left;
+  margin-right: 6px;
+  margin-left: var(--lean, 40px);
+  rotate: -9deg;
+  transform-origin: bottom right;
 }
 
 .spine.is-now:hover,
 .spine.is-now:focus-visible {
-  transform: translateY(-6px) rotate(-9deg);
+  transform: translateY(-6px) rotate(9deg);
 }
 
 .book-detail {

@@ -19,6 +19,9 @@ test('homepage shelf and ticket stubs show the library data', async ({ page }) =
   const shelf = page.locator('section#reading');
   await expect(shelf.getByRole('heading', { level: 2, name: 'Reading' })).toBeVisible();
   await expect(shelf.locator('.spine')).toHaveCount(reading.read.length + reading.currentlyReading.length);
+  // Left to right: the book being read, then the read shelf, most recently read first.
+  const order = [...reading.currentlyReading, ...reading.read].map((book) => book.title.split(':')[0].trim());
+  await expect(shelf.locator('.spine-title')).toHaveText(order);
   for (const book of reading.read) {
     await expect(shelf.getByRole('button', { name: new RegExp(`^${escapeRegExp(book.title)}( by|$)`) })).toHaveCount(1);
   }
