@@ -22,6 +22,10 @@ Michael asked for a full palette redo. The first attempt used his Dawn color stu
 
 Michael liked the paper-and-ink palette, the type, and the motion, and asked for docs that keep future changes in sync across the whole site. `docs/DESIGN.md` records the tokens with their light and dark values, the three type roles, layout and radius rules, the shared components, every motion with its easing and timing, accessibility rules, copy rules, a recipe for a new page, and a checklist for any visual change. AGENTS.md points to it. `src/styles/global.css` stays the source of truth, and DESIGN.md is fixed in the same pull request when they disagree.
 
+## 2026-12-15: Taste Notes leads the projects, with a link to its X post
+
+Michael asked for the projects to show his latest work, with Taste Notes first. Its repo is private, so the card is the private variant with no Code link. Cards can now carry an optional `post` URL in `src/projects.ts`, which renders a "Post on X" link next to Live site. Taste Notes uses it for Michael's announcement post. The description was written from the live site's own copy.
+
 ## 2026-12-11: Nightly job tries film pages for missing posters
 
 Michael asked why the newest films had no poster. The six films copied from the activity page had no poster URL, and Gladiator's diary entry had not reached a sync yet. `fillPosters` in `scripts/library/letterboxd.mjs` now reads the poster from the JSON-LD block of each `letterboxd.com/film/<slug>/` page, for up to 10 films a night that have none. Diary rows are skipped because the RSS brings their posters. Letterboxd has answered GitHub Actions with a Cloudflare 403 on profile pages before, and film pages could not be checked from this session, so the first failure stops the attempt for that night and logs it. Nothing else in the sync fails because of it.

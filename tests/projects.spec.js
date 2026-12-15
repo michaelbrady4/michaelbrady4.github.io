@@ -15,6 +15,10 @@ const publicProjects = [
 
 const privateProjects = [
   {
+    name: 'Taste Notes',
+    url: 'https://taste-notes-nine.vercel.app',
+  },
+  {
     name: 'Lorémon',
     url: 'https://loremon.vercel.app',
   },
@@ -31,7 +35,7 @@ function card(page, name) {
 test('projects page lists live links and keeps private repos off GitHub', async ({ page }) => {
   await page.goto('/projects/');
   await expect(page.getByRole('heading', { level: 1, name: 'Projects' })).toBeVisible();
-  await expect(page.locator('.project-card')).toHaveCount(4);
+  await expect(page.locator('.project-card')).toHaveCount(5);
   await expect(page.getByRole('link', { name: 'Projects', exact: true })).toHaveAttribute('aria-current', 'page');
 
   for (const project of publicProjects) {
@@ -61,6 +65,13 @@ test('projects page lists live links and keeps private repos off GitHub', async 
     await expect(item.getByRole('link', { name: /Code/ })).toHaveCount(0);
   }
 
+  const taste = card(page, 'Taste Notes');
+  await expect(taste.getByRole('link', { name: 'Post about Taste Notes on X' })).toHaveAttribute(
+    'href',
+    'https://x.com/brady__michael/status/2132630380025131499',
+  );
+  await expect(card(page, 'Lorémon').getByRole('link', { name: /on X/ })).toHaveCount(0);
+
   const githubHrefs = await page.locator('a[href*="github.com"]').evaluateAll((links) =>
     links.map((link) => link.getAttribute('href')),
   );
@@ -75,10 +86,12 @@ test('homepage previews the same projects', async ({ page }) => {
   const preview = page.locator('.project-preview');
   await expect(preview.getByRole('heading', { level: 2, name: 'Selected projects' })).toBeVisible();
   await expect(preview.getByRole('link', { name: 'All projects' })).toHaveAttribute('href', '/projects/');
-  await expect(preview.locator('.project-card')).toHaveCount(4);
+  await expect(preview.locator('.project-card')).toHaveCount(5);
+  await expect(preview.locator('.project-card').first().getByRole('heading')).toHaveText('Taste Notes');
   await expect(preview.getByRole('heading', { name: 'What We Watchin?' })).toBeVisible();
   await expect(preview.getByRole('heading', { name: 'Lorémon' })).toBeVisible();
   await expect(preview.locator('a[href*="github.com/michaelbrady4/what-we-watchin"]')).toHaveCount(1);
   await expect(preview.locator('a[href*="loremon"][href*="github.com"]')).toHaveCount(0);
+  await expect(preview.locator('a[href*="taste-notes"][href*="github.com"]')).toHaveCount(0);
   await expect(preview.locator('a[href*="byard-dacunto"][href*="github.com"]')).toHaveCount(0);
 });

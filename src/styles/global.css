@@ -880,7 +880,8 @@ h3 {
 }
 
 .project-visit,
-.project-code {
+.project-code,
+.project-post {
   font-size: 0.92rem;
   font-weight: 500;
   letter-spacing: -0.011em;
@@ -898,12 +899,14 @@ h3 {
   transition: transform 200ms var(--ease), color 180ms ease;
 }
 
-.project-code {
+.project-code,
+.project-post {
   color: var(--ink-soft);
 }
 
 .project-visit:hover,
-.project-code:hover {
+.project-code:hover,
+.project-post:hover {
   color: var(--ink);
 }
 

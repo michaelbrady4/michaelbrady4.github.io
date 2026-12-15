@@ -1,6 +1,7 @@
 /**
  * Projects shown on the home page and at /projects/.
  * Public projects include a code link. Private projects do not.
+ * Any project can add `post`, a link to a post announcing it.
  */
 export type PublicProject = {
   name: string;
@@ -8,6 +9,7 @@ export type PublicProject = {
   url: string;
   visibility: 'public';
   code: string;
+  post?: string;
 };
 
 export type PrivateProject = {
@@ -15,11 +17,20 @@ export type PrivateProject = {
   description: string;
   url: string;
   visibility: 'private';
+  post?: string;
 };
 
 export type Project = PublicProject | PrivateProject;
 
 export const projects: Project[] = [
+  {
+    name: 'Taste Notes',
+    description:
+      'Drop in up to three screenshots of an app you like and get its colors, type, spacing, and components written up as a sheet and a DESIGN.md.',
+    url: 'https://taste-notes-nine.vercel.app',
+    visibility: 'private',
+    post: 'https://x.com/brady__michael/status/2132630380025131499',
+  },
   {
     name: 'What We Watchin?',
     description:

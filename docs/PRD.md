@@ -60,20 +60,21 @@ The homepage bio is the public introduction. It is three short paragraphs in `sr
 
 ### Projects
 
-**Requirement.** A Projects section and page. Every card has a short description and a live link. Private repos use a distinct card: a lock, the label Private, and no GitHub link. Public cards also have a Code link.
+**Requirement.** A Projects section and page. Every card has a short description and a live link. Private repos use a distinct card: a lock, the label Private, and no GitHub link. Public cards also have a Code link. Any card can also link to a post announcing the project (Post on X). The newest project goes first.
 
 Current projects:
 
-| Name | Visibility | Live | Code |
-| --- | --- | --- | --- |
-| What We Watchin? | public | https://what-we-watchin.vercel.app | https://github.com/michaelbrady4/what-we-watchin |
-| Lorémon | private | https://loremon.vercel.app | none on the card |
-| Valentine 2026 | public | https://valentine-2026-green.vercel.app | https://github.com/michaelbrady4/valentine-2026 |
-| Wedding Website | private | https://byard-dacunto-wedding.vercel.app | none on the card |
+| Name | Visibility | Live | Code | Post |
+| --- | --- | --- | --- | --- |
+| Taste Notes | private | https://taste-notes-nine.vercel.app | none on the card | https://x.com/brady__michael/status/2132630380025131499 |
+| What We Watchin? | public | https://what-we-watchin.vercel.app | https://github.com/michaelbrady4/what-we-watchin | none |
+| Lorémon | private | https://loremon.vercel.app | none on the card | none |
+| Valentine 2026 | public | https://valentine-2026-green.vercel.app | https://github.com/michaelbrady4/valentine-2026 | none |
+| Wedding Website | private | https://byard-dacunto-wedding.vercel.app | none on the card | none |
 
 **Status.** Shipped, 2026-11-26, pull request #4.
 
-**How it is fulfilled.** Data: `src/projects.ts`. Card: `src/components/ProjectCard.astro` (`is-private`, lock SVG, "Private", Code link only when `visibility` is `public`). Page: `src/pages/projects/index.astro`. Test: `tests/projects.spec.js`.
+**How it is fulfilled.** Data: `src/projects.ts`. Card: `src/components/ProjectCard.astro` (`is-private`, lock SVG, "Private", Code link only when `visibility` is `public`, Post on X link only when `post` is set). Page: `src/pages/projects/index.astro`. Test: `tests/projects.spec.js`.
 
 ### Homepage project preview
 
