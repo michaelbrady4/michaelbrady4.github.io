@@ -143,7 +143,7 @@ Durations: 200 to 350ms for color, 400 to 550ms for hovers, underlines, and mark
 
 | Motion | Where | How it works |
 | --- | --- | --- |
-| Homepage intro | Landing on the homepage | Plays when a visitor arrives from outside the site or reloads, not when they click Home from another page. Waits for the fonts and the photo (at most 1.5s), then runs the next three motions once. |
+| Homepage intro | Landing on the homepage | Plays when a visitor arrives from outside the site or reloads, not when they click Home from another page (known from the referrer, or from a note in `sessionStorage` when no referrer is sent). Waits for the fonts and the photo (at most 1.5s), then runs the next three motions once. |
 | Grid draws in | Intro | Columns scale down from the top, staggered 45ms apart. |
 | Name rises | Intro | Each line of the name slides up out of a clip, 90ms apart. The lede and caption fade up 8px with it. |
 | Photo wipes open | Intro | `clip-path` opens from top to bottom over 1.2s. Then the four handles pop in on a spring and the rulers draw from the left. |

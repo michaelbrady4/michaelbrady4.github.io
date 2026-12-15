@@ -94,6 +94,15 @@ test('the Grid switch hides the drawn grid, and the choice carries to other page
   await expect(page.getByRole('button', { name: 'Grid' })).toHaveAttribute('aria-pressed', 'true');
 });
 
+test('the home intro plays on arrival, not when coming back from another page', async ({ page }) => {
+  await page.goto('/');
+  expect(await page.locator('html').getAttribute('class')).toMatch(/\b(intro|go)\b/);
+  await page.goto('/projects/');
+  // page.goto sends no referrer, like some browsers and embeds. The tab's earlier page still counts.
+  await page.goto('/');
+  expect(await page.locator('html').getAttribute('class')).not.toMatch(/\b(intro|go)\b/);
+});
+
 test('the nav marks the current page', async ({ page }) => {
   for (const [path, name] of [
     ['/', 'Home'],

@@ -73,6 +73,14 @@ const columns = Array.from({ length: 12 }, (_, i) => ({
         try {
           if (localStorage.getItem('grid') === 'off') root.setAttribute('data-grid', 'off');
         } catch (e) {}
+
+        // Whether this tab already showed a page of the site. The home intro uses it when no referrer is sent.
+        var seen = false;
+        try {
+          seen = sessionStorage.getItem('seen') === '1';
+          sessionStorage.setItem('seen', '1');
+        } catch (e) {}
+        window.siteSeen = seen;
       })();
     </script>
     {
@@ -84,9 +92,10 @@ const columns = Array.from({ length: 12 }, (_, i) => ({
             var root = document.documentElement;
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             var entry = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
-            var fromSite = false;
+            // From the site: the referrer says so, or, where none is sent, this tab already showed a page.
+            var fromSite = window.siteSeen === true;
             try {
-              fromSite = !!document.referrer && new URL(document.referrer).origin === location.origin;
+              fromSite = fromSite || (!!document.referrer && new URL(document.referrer).origin === location.origin);
             } catch (e) {}
             if (fromSite && !(entry && entry.type === 'reload')) return;
             root.classList.add('intro');
