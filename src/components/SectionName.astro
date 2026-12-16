@@ -1,7 +1,8 @@
 ---
 /**
  * A section or page name in the big light serif, broken into hyphenated lines ("Read-", "ing").
- * Screen readers get the plain word. See docs/DESIGN.md, Type.
+ * Screen readers get the plain word. A line's trailing hyphen is its own span, so on phones the
+ * homepage names can join into one word without it. See docs/DESIGN.md, Type.
  */
 interface Props {
   /** The plain name, such as "Reading". */
@@ -18,5 +19,18 @@ const { text, lines = [text], as: Tag = 'h2', id, class: className } = Astro.pro
 
 <Tag id={id} class:list={[Tag === 'h1' ? 'page-name' : 'section-name', className]}>
   <span class="visually-hidden">{text}</span>
-  <span aria-hidden="true">{lines.map((line) => <span class="line">{line}</span>)}</span>
+  <span aria-hidden="true"
+    >{
+      lines.map((line) =>
+        line.endsWith('-') ? (
+          <span class="line">
+            {line.slice(0, -1)}
+            <span class="hyphen">-</span>
+          </span>
+        ) : (
+          <span class="line">{line}</span>
+        ),
+      )
+    }</span
+  >
 </Tag>

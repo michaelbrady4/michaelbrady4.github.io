@@ -181,6 +181,93 @@ test('no letter of the name is cut off by the clip it rises through', async ({ p
   }
 });
 
+test('on phones each homepage section name is one word on one line, and desktop keeps the hyphen', async ({ page }) => {
+  for (const size of [
+    { width: 320, height: 700 },
+    { width: 375, height: 812 },
+    { width: 1440, height: 900 },
+  ]) {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    for (const [word, first] of [
+      ['Reading', 'Read'],
+      ['Watching', 'Watch'],
+      ['Building', 'Build'],
+    ]) {
+      const name = page.getByRole('heading', { level: 2, name: word, exact: true });
+      // innerText leaves out a hyphen that is not shown.
+      const shown = await name.locator('[aria-hidden="true"]').evaluate((element) => element.innerText);
+      const [top, bottom] = await name.locator('.line').evaluateAll((lines) => lines.map((line) => line.getBoundingClientRect().top));
+      if (size.width <= 800) {
+        expect(shown, `${word} at ${size.width}px`).toBe(word);
+        expect(Math.abs(top - bottom), `${word} at ${size.width}px`).toBeLessThanOrEqual(1);
+        // The word fits its columns: nothing runs past the edge.
+        expect(await name.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+      } else {
+        expect(shown.split('\n')).toEqual([`${first}-`, word.slice(first.length)]);
+        expect(bottom - top).toBeGreaterThan(40);
+      }
+    }
+  }
+
+  // Page names on the other pages keep their break on phones.
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/projects/');
+  expect((await page.locator('.page-name [aria-hidden="true"]').innerText()).split('\n')).toEqual(['Pro-', 'jects']);
+});
+
+test.describe('on a touch screen', () => {
+  test.use({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
+
+  test('a tap does not leave a project row, its link, or a ticket stub in the hover look', async ({ page }) => {
+    // Reduced motion turns transitions off, so every style is final when it is read.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    // These links open other sites. Keep the taps on this page.
+    await page.evaluate(() => document.addEventListener('click', (event) => event.preventDefault(), true));
+
+    const row = page.locator('#building .project-row').nth(1);
+    const name = row.locator('.project-name a');
+    const live = row.getByRole('link', { name: /^Live site for / });
+    const restColor = await name.evaluate((link) => getComputedStyle(link).color);
+    await live.tap();
+    // The phone focuses the tapped link, as Chrome on Android does. The row still looks the way it does at rest.
+    await expect(live).toBeFocused();
+    await expect(name).toHaveCSS('transform', 'none');
+    await expect(name).toHaveCSS('color', restColor);
+    expect(await live.evaluate((link) => getComputedStyle(link, '::after').transform)).toBe('matrix(0, 0, 0, 1, 0, 0)');
+
+    const stub = page.locator('.stub').first();
+    const restBackground = await stub.evaluate((element) => getComputedStyle(element).backgroundColor);
+    await stub.tap();
+    await expect(stub).toHaveCSS('background-color', restBackground);
+  });
+});
+
+test('with a mouse a project row steps on hover and on keyboard focus, and rests after a click', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.evaluate(() => document.addEventListener('click', (event) => event.preventDefault(), true));
+  const row = page.locator('#building .project-row').nth(1);
+  const name = row.locator('.project-name a');
+  const live = row.getByRole('link', { name: /^Live site for / });
+  const stepped = 'matrix(1, 0, 0, 1, 10, 0)';
+
+  await row.locator('.project-description').hover();
+  await expect(name).toHaveCSS('transform', stepped);
+  await expect(name).toHaveCSS('color', 'rgb(0, 103, 231)');
+
+  await live.click();
+  await page.mouse.move(1, 1);
+  await expect(name).toHaveCSS('transform', 'none');
+
+  await page.keyboard.press('Tab');
+  await live.focus();
+  await expect(name).toHaveCSS('transform', stepped);
+  expect(await live.evaluate((link) => getComputedStyle(link, '::after').transform)).toBe('matrix(1, 0, 0, 1, 0, 0)');
+});
+
 test('the home intro plays on arrival, not when coming back from another page', async ({ page }) => {
   await page.goto('/');
   expect(await page.locator('html').getAttribute('class')).toMatch(/\b(intro|go)\b/);
