@@ -487,8 +487,13 @@ img {
   flex-direction: column;
   justify-content: space-between;
   gap: 32px;
-  grid-column: 1 / 5;
   margin-top: 72px;
+}
+
+/* The name and caption and the ruler under them share their columns, so the ruler measures them. */
+.side,
+.ruler .r1 {
+  grid-column: 1 / 5;
 }
 
 /* The name is set at the size of the section and page names, so it does not outweigh the rest of the page. */
@@ -508,8 +513,8 @@ img {
   display: block;
 }
 
+/* The caption runs the full width of the name's columns, about as wide as "Michael". */
 .cap {
-  max-width: 230px;
   margin: 0;
   font-size: 15px;
   line-height: 1.45;
@@ -589,10 +594,6 @@ img {
   transition:
     transform 0.5s var(--ease),
     opacity 0.3s ease;
-}
-
-.ruler .r1 {
-  grid-column: 1 / 2;
 }
 
 :root[data-grid="off"] .handle {
@@ -1612,6 +1613,11 @@ img {
   .photo,
   .ruler .r2 {
     grid-column: 2 / -1;
+  }
+
+  /* On phones the caption is full width above the photo, so this ruler measures the free column beside the photo. */
+  .ruler .r1 {
+    grid-column: 1 / 2;
   }
 
   .section-name {

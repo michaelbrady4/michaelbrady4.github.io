@@ -97,7 +97,7 @@ test('the Grid switch hides the drawn grid, and the choice carries to other page
   await expect(page.getByRole('button', { name: 'Grid' })).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('the name matches the section names, and the ruler measures the photo', async ({ page }) => {
+test('the name sits on two lines at the section-name size, and the rulers measure the hero', async ({ page }) => {
   // Reduced motion skips the intro, so the rulers are not mid-draw when they are measured.
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const size of [
@@ -106,15 +106,28 @@ test('the name matches the section names, and the ruler measures the photo', asy
   ]) {
     await page.setViewportSize(size);
     await page.goto('/');
+    await expect(page.locator('.name .ln')).toHaveText(['Michael', 'Brady']);
     const [name, section] = await page.evaluate(() =>
       ['.name', '.section-name'].map((selector) => getComputedStyle(document.querySelector(selector)).fontSize),
     );
     expect(name).toBe(section);
 
+    // On desktop the column ruler spans the name and caption and counts their 4 columns.
+    // On phones the caption is full width above the photo, and the ruler marks the free column beside the photo.
+    const columns = page.locator('.ruler .r1');
+    const desktop = size.width > 800;
+    await expect(columns).toHaveText(desktop ? '4 col' : '1 col');
+    await expect(columns).toBeVisible();
+    if (desktop) {
+      const caption = await page.locator('.cap').boundingBox();
+      const under = await columns.boundingBox();
+      expect(Math.abs(under.x - caption.x)).toBeLessThanOrEqual(1);
+      expect(Math.abs(under.x + under.width - (caption.x + caption.width))).toBeLessThanOrEqual(1);
+      expect(caption.width).toBeGreaterThan(300);
+    }
+
     const ruler = page.locator('.ruler .r2');
     await expect(ruler).toHaveText(/^\d+ × \d+$/);
-    await expect(page.locator('.ruler .r1')).toHaveText('1 col');
-    await expect(page.locator('.ruler .r1')).toBeVisible();
     const photo = await page.locator('.photo img').boundingBox();
     const line = await ruler.boundingBox();
     // The ruler spans exactly the photo's columns and shows its size in pixels.
