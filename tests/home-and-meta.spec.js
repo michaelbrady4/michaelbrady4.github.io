@@ -141,6 +141,46 @@ test('the name sits on two lines at the section-name size, and the rulers measur
   }
 });
 
+test('no letter of the name is cut off by the clip it rises through', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const size of [
+    { width: 1440, height: 900 },
+    { width: 375, height: 812 },
+  ]) {
+    await page.setViewportSize(size);
+    await page.goto('/');
+    const lines = await page.evaluate(async () => {
+      await document.fonts.ready;
+      return [...document.querySelectorAll('.name .ln')].map((line) => {
+        const text = line.querySelector('span');
+        const style = getComputedStyle(text);
+        const context = document.createElement('canvas').getContext('2d');
+        context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+        context.letterSpacing = style.letterSpacing;
+        const ink = context.measureText(text.textContent);
+        // An empty inline block sits on the baseline.
+        const mark = document.createElement('i');
+        mark.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+        text.append(mark);
+        const baseline = mark.getBoundingClientRect().top;
+        mark.remove();
+        const clip = line.getBoundingClientRect();
+        return {
+          text: text.textContent,
+          above: clip.top - (baseline - ink.actualBoundingBoxAscent),
+          below: baseline + ink.actualBoundingBoxDescent - clip.bottom,
+        };
+      });
+    });
+    expect(lines.map((line) => line.text)).toEqual(['Michael', 'Brady']);
+    for (const line of lines) {
+      // Negative means the letters end inside the clip.
+      expect(line.above, `${line.text} at ${size.width}px`).toBeLessThanOrEqual(0);
+      expect(line.below, `${line.text} at ${size.width}px`).toBeLessThanOrEqual(0);
+    }
+  }
+});
+
 test('the home intro plays on arrival, not when coming back from another page', async ({ page }) => {
   await page.goto('/');
   expect(await page.locator('html').getAttribute('class')).toMatch(/\b(intro|go)\b/);

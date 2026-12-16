@@ -503,10 +503,15 @@ img {
   letter-spacing: -0.05em;
 }
 
+/* Each line clips the name as it rises in the intro. The 0.86 line height is shorter than the letters,
+   so the clip reaches 0.2em above the line, and the negative top margin gives that room back. The lines
+   sit where they did, and the tops of M, h, l, B, and d are not cut off. Only the top margin is negative:
+   two negative margins between the lines would collapse into one and move the second line down. */
 .name .ln {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.06em;
+  margin-top: -0.2em;
+  padding: 0.2em 0 0.06em;
 }
 
 .name .ln span {
@@ -1680,8 +1685,9 @@ img {
     transform: scaleY(0);
   }
 
+  /* Far enough down that no letter shows in the taller clip before the rise. */
   .intro .name .ln span {
-    transform: translateY(105%);
+    transform: translateY(130%);
   }
 
   .intro .photo img {
