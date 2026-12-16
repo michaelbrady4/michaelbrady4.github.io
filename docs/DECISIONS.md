@@ -2,6 +2,13 @@
 
 Dated choices that are easy to undo if the reason is forgotten. Dates are the git dates of the commits that landed them, unless noted as a product choice with no code.
 
+## 2026-12-15: Whole section names and no stuck hover on phones
+
+Michael looked at the homepage on a phone and asked for two fixes:
+
+- **Reading, Watching, Building on one line on phones.** At 64px each word fits a phone's four columns (Watching, the widest, is 233px, and the columns are 267px wide on a 320px phone), so the break only split the word. On phones the homepage section names now sit whole on one line, without the hyphen. Desktop keeps the hyphenated break, and so do the page names on phones (Pro- / jects, Li- / brary), because the ask was about the homepage. They can follow with one CSS selector if Michael wants.
+- **No hover look after a tap.** The Building rows looked wrong on Michael's phone: after a tap on the Live site link of What We Watchin? and a trip back to the page, the name stayed blue and 10px to the right and the link stayed underlined. Phones keep a tapped element in `:hover`, and Chrome on Android also leaves it focused, which `:focus-within` matched. Every hover state now sits inside `@media (hover: hover)`, and the project row steps for keyboard focus through `:has(:focus-visible)`. The same change keeps a tapped ticket stub, spine, or library row from staying blue or lifted. With a mouse nothing changed.
+
 ## 2026-12-15: Smaller name and portrait on the homepage
 
 Michael found the name and the portrait on the homepage way too big, on desktop and on phones, after the rebuild went live. Four sizes were tried. The chosen one:

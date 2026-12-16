@@ -76,8 +76,8 @@ Do not use Geist, Inter, Instrument Serif, Fraunces, Space Grotesk, Satoshi, or 
 
 Scale and settings:
 
-- **Name (the homepage `h1`):** Newsreader 300, the same size as section and page names, `clamp(64px, 7.8vw, 112px)` (64px on phones), line-height 0.86, letter-spacing -0.05em. Two lines, one word each: Michael / Brady. Michael asked for this; section and page names stay hyphenated. Each line rises through its own clip in the intro, and the line height is shorter than the letters, so the clip reaches 0.2em above the line (with a matching negative top margin). Without that room the tops of M, h, l, B, and d are cut off flat. It was 176px on four hyphenated lines until Michael found it too big, so do not grow it past the section names again.
-- **Section and page names:** Newsreader 300, `clamp(64px, 7.8vw, 112px)`, line-height 0.88, letter-spacing -0.05em. Hyphenated when they are two syllables or more: Read- / ing, Watch- / ing, Build- / ing, Pro- / jects, Li- / brary. A section name is an `h2`. A page name is that page's `h1`.
+- **Name (the homepage `h1`):** Newsreader 300, the same size as section and page names, `clamp(64px, 7.8vw, 112px)` (64px on phones), line-height 0.86, letter-spacing -0.05em. Two lines, one word each: Michael / Brady. Michael asked for this. Section and page names keep their hyphenated break on desktop. Each line rises through its own clip in the intro, and the line height is shorter than the letters, so the clip reaches 0.2em above the line (with a matching negative top margin). Without that room the tops of M, h, l, B, and d are cut off flat. It was 176px on four hyphenated lines until Michael found it too big, so do not grow it past the section names again.
+- **Section and page names:** Newsreader 300, `clamp(64px, 7.8vw, 112px)`, line-height 0.88, letter-spacing -0.05em. Hyphenated when they are two syllables or more: Read- / ing, Watch- / ing, Build- / ing, Pro- / jects, Li- / brary. On phones (800px and narrower) the homepage section names drop the hyphen and sit whole on one line: Reading, Watching, Building. Michael asked for that, and at 64px the widest, Watching, still fits a 320px phone. Page names keep the break on phones. A section name is an `h2`. A page name is that page's `h1`.
 - **Lede:** Schibsted Grotesk 400, `clamp(22px, 2.3vw, 30px)`, line-height 1.35. One or two plain sentences.
 - **Body:** Schibsted Grotesk 400, 17px, line-height 1.55.
 - **Row title (project name):** Schibsted Grotesk 600, `clamp(20px, 2vw, 26px)`.
@@ -110,7 +110,7 @@ Scale and settings:
 | Nav marker | `.nav-marker` | A solid `--blue` block behind the current page's link, whose text turns `--on-blue`. It slides to a hovered or focused link and back. |
 | Grid switch | `.grid-toggle` | Text "Grid" and a small square switch. Hides the drawn grid, the rulers, and the handles together. The `g` key does the same. The choice is saved (`localStorage` `grid`) and carries to every page. |
 | Theme button | `.theme-toggle` | See Theme above. |
-| Section name | `SectionName.astro` | Draws a hyphenated section name (`h2`), or a page name with `as="h1"`, one line per piece. Screen readers hear the plain name. |
+| Section name | `SectionName.astro` | Draws a hyphenated section name (`h2`), or a page name with `as="h1"`, one line per piece. A trailing hyphen is its own `.hyphen` span, so a phone can join a section name into one word without it. Screen readers hear the plain name. |
 | Hero | `.lede`, `.side`, `.name`, `.cap`, `.photo`, `.handle`, `.ruler` in `src/pages/index.astro` | See the hero pattern above. The ruler under the photo shows its real size in pixels, and the ruler under the name shows how many columns it spans. |
 | Note | `.note` | One line of `--soft` text at the top of a section or page, saying what it shows. A title inside it is set in Newsreader italic. |
 | Link row | `.link-row` | The links under a section, such as "All books" and "Goodreads ↗". |
@@ -158,7 +158,7 @@ Durations: 200 to 350ms for color, 400 to 550ms for hovers, underlines, and mark
 | Stub swing | Ticket stubs | Stubs swing in from a slight 3D turn as they scroll into the row (`animation-timeline: view(inline)`). Browsers without scroll-driven animation skip it. |
 | Rating fill | Ticket stubs | Each rating bar fills from the left the first time its stub is in view. |
 | Stub hover | Ticket stubs | The stub fills `--blue` and its text turns `--on-blue`. |
-| Row step | Project rows | The project name slides 10px right and turns blue on hover or focus. |
+| Row step | Project rows | The project name slides 10px right and turns blue on hover, or when keyboard focus is anywhere in the row. Never after a tap. |
 | Tab slide | Library | The blue block slides between Books and Movies. |
 | Underline draw | Every text link | See Text link above. |
 
@@ -167,7 +167,7 @@ Rules:
 - **No site-wide reveal on scroll.** Sections do not fade or slide up as you scroll. That is a common template tell.
 - **No cursor followers, parallax, scroll-jacking, glows, autoplay, or confetti.** A cursor-following preview card was tried in the prototype and removed.
 - Animate only `transform`, `opacity`, `clip-path`, and colors.
-- Every hover motion has a matching `:focus-visible` or `:focus-within` state.
+- Hover states sit inside `@media (hover: hover)`, so they run with a mouse or trackpad only. A phone keeps a tapped element in its hover state, which left a project name blue and 10px to the right, with its link underlined, after Michael tapped a link and came back. Each hover state has a matching `:focus-visible` state for the keyboard. For a parent use `:has(:focus-visible)`, not `:focus-within`, which also matches the focus a tap leaves behind.
 - One motion per section is enough. Do not stack several effects on the same element.
 - A same-page view transition adds a class to `<html>` (`theme-reveal`, `book-morph`) that turns off the page-change names on the header, grid, and main, so only the thing that changed moves. A new one should do the same.
 
@@ -216,7 +216,7 @@ The old paper-and-ink system was removed in the rebuild: the cream page, white p
 - [ ] Reads well in light and dark. Text contrast at least 4.5:1, and text on a fill uses its `--on-` token.
 - [ ] Reuses a component above. Links use the one text-link style.
 - [ ] No eyebrow labels, no cards around sections, no fade-in on scroll.
-- [ ] Any new motion belongs to its section, uses `--ease`, `--spring`, or `--wipe`, has a focus state, and is off under reduced motion.
+- [ ] Any new motion belongs to its section, uses `--ease`, `--spring`, or `--wipe`, has a focus state, keeps its hover inside `@media (hover: hover)`, and is off under reduced motion.
 - [ ] Works at 375px and at full width, with 44px touch targets.
 - [ ] No em dashes, no invented data.
 - [ ] `npm run build` and `npm test` pass. Screenshots in light and dark, desktop and mobile.

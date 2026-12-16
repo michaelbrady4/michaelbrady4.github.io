@@ -63,7 +63,7 @@ Current projects:
 
 **Status.** Shipped, 2026-11-26, pull request #4, as Selected projects. Became Building on 2026-12-15, pull request #26.
 
-**How it is fulfilled.** `src/pages/index.astro` section `#building`, with the same `projects` array and `ProjectRow` (heading level 3). It shows every project, so there is no "All projects" link. The Projects page is in the nav. Test: `tests/projects.spec.js`.
+**How it is fulfilled.** `src/pages/index.astro` section `#building`, with the same `projects` array and `ProjectRow` (heading level 3). It shows every project, so there is no "All projects" link. The Projects page is in the nav. Tests: `tests/projects.spec.js`, and `tests/home-and-meta.spec.js` for how a row behaves after a tap and with a mouse.
 
 ### Homepage Reading and Watching
 
@@ -162,6 +162,8 @@ Other ideas belong in this section only after Michael asks for them. Do not trea
 - The homepage shelf runs from the most recently read book on the left, with the book being read leaning at the left end. Michael asked for that order.
 - The homepage name and portrait are smaller, because Michael found them too big on desktop and on phones. The name is set at the size of the section names, on two lines (Michael, Brady), with the caption as wide as the name's four columns, and the portrait takes 5 of the 12 columns on desktop and 3 of the 4 on phones. The red rulers follow them: one counts the name's columns ("4 col"), and the one under the portrait still shows its real size.
 - Fixed: the tops of the tall letters in the homepage name (M, h, l, B, d) were cut off flat by the clip the name rises through. Michael spotted it on the live site.
+- On phones the homepage section names sit whole on one line, Reading, Watching, Building, instead of breaking with a hyphen. Michael asked for it. Desktop and the page names keep the break.
+- Fixed: on a phone, a tapped project row, link, ticket stub, or spine stayed in its hover look after coming back to the page, such as a blue project name shifted right with its link underlined. Hover effects now run only on devices that can hover, and keyboard focus still shows them.
 - Projects, Library, Blog, and 404 use the same page pattern: the page name on the left and the content on the right. Project cards became rows, and private ones say "Code is private" on the Projects page.
 - Design system written down in `docs/DESIGN.md`, with the approved prototype in `docs/design/prototype/`. The paper-and-ink system is OBE and its fonts, styles, and components were removed.
 - Library: YouTube tab removed at Michael's request. The page has two shelves, Books and Movies. The YouTube data file, playlist fetcher, its tests, and its step in the nightly job are gone, and the homepage Lately strip no longer has a saved video card.

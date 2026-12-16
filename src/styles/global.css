@@ -310,9 +310,11 @@ img {
   transition: border-color 0.25s ease;
 }
 
-.grid-toggle:hover,
-.theme-toggle:hover {
-  border-color: var(--blue);
+@media (hover: hover) {
+  .grid-toggle:hover,
+  .theme-toggle:hover {
+    border-color: var(--blue);
+  }
 }
 
 .grid-toggle {
@@ -391,10 +393,17 @@ img {
   transition: transform 0.4s var(--ease);
 }
 
-.text-link:hover::after,
 .text-link:focus-visible::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+
+/* Hover states only run on a device that can hover. On a phone a tap would leave them stuck on. */
+@media (hover: hover) {
+  .text-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
 }
 
 .arrow {
@@ -409,7 +418,7 @@ img {
   font-size: 15px;
 }
 
-/* Section and page names. Light serif, hyphenated, in columns 1 to 4. Content sits in 5 to 12. */
+/* Section and page names. Light serif, hyphenated, in columns 1 to 4. Content sits in 5 to 12. On phones the homepage ones join into one word. */
 .section {
   display: grid;
   grid-column: 1 / -1;
@@ -637,9 +646,14 @@ img {
   transition: transform 0.45s var(--spring);
 }
 
-.spine:hover,
 .spine:focus-visible {
   transform: translateY(-14px);
+}
+
+@media (hover: hover) {
+  .spine:hover {
+    transform: translateY(-14px);
+  }
 }
 
 .spine-title {
@@ -674,9 +688,14 @@ img {
   transform-origin: bottom right;
 }
 
-.spine.is-now:hover,
 .spine.is-now:focus-visible {
   transform: translateY(-6px) rotate(9deg);
+}
+
+@media (hover: hover) {
+  .spine.is-now:hover {
+    transform: translateY(-6px) rotate(9deg);
+  }
 }
 
 .book-detail {
@@ -835,22 +854,34 @@ img {
   margin: 0;
 }
 
-.stub:hover,
 .stub:focus-visible {
   background: var(--blue);
   color: var(--on-blue);
 }
 
-.stub:hover .stub-year,
-.stub:hover .stub-meta,
 .stub:focus-visible .stub-year,
 .stub:focus-visible .stub-meta {
   color: var(--on-blue);
 }
 
-.stub:hover .stub-bar i,
 .stub:focus-visible .stub-bar i {
   background: var(--on-blue);
+}
+
+@media (hover: hover) {
+  .stub:hover {
+    background: var(--blue);
+    color: var(--on-blue);
+  }
+
+  .stub:hover .stub-year,
+  .stub:hover .stub-meta {
+    color: var(--on-blue);
+  }
+
+  .stub:hover .stub-bar i {
+    background: var(--on-blue);
+  }
 }
 
 .reel-controls {
@@ -879,10 +910,12 @@ img {
     opacity 0.2s ease;
 }
 
-.reel-controls button:hover:not(:disabled) {
-  border-color: var(--blue);
-  background: var(--blue);
-  color: var(--on-blue);
+@media (hover: hover) {
+  .reel-controls button:hover:not(:disabled) {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: var(--on-blue);
+  }
 }
 
 .reel-controls button:disabled {
@@ -925,10 +958,17 @@ img {
     color 0.3s ease;
 }
 
-.project-row:hover .project-name a,
-.project-row:focus-within .project-name a {
+/* Keyboard focus anywhere in the row steps the name. A tap does not, since :focus-visible skips focus from a tap or a click. */
+.project-row:has(:focus-visible) .project-name a {
   color: var(--blue);
   transform: translateX(10px);
+}
+
+@media (hover: hover) {
+  .project-row:hover .project-name a {
+    color: var(--blue);
+    transform: translateX(10px);
+  }
 }
 
 .project-description {
@@ -1115,9 +1155,14 @@ img {
   transition: color 0.3s ease;
 }
 
-.library-row h3 a:hover,
 .library-row h3 a:focus-visible {
   color: var(--blue);
+}
+
+@media (hover: hover) {
+  .library-row h3 a:hover {
+    color: var(--blue);
+  }
 }
 
 .library-title-line {
@@ -1153,9 +1198,14 @@ img {
   transition: color 0.3s ease;
 }
 
-.library-snippet:hover,
 .library-snippet:focus-visible {
   color: var(--blue);
+}
+
+@media (hover: hover) {
+  .library-snippet:hover {
+    color: var(--blue);
+  }
 }
 
 .library-more {
@@ -1183,8 +1233,14 @@ img {
   transition: color 0.3s ease;
 }
 
-.library-more summary:hover .library-more-label {
+.library-more summary:focus-visible .library-more-label {
   color: var(--blue);
+}
+
+@media (hover: hover) {
+  .library-more summary:hover .library-more-label {
+    color: var(--blue);
+  }
 }
 
 .library-more .library-count {
@@ -1252,9 +1308,14 @@ img {
   transition: transform 0.45s var(--spring);
 }
 
-.library-tile:hover .library-tile-media img,
 .library-tile:focus-visible .library-tile-media img {
   transform: translateY(-6px);
+}
+
+@media (hover: hover) {
+  .library-tile:hover .library-tile-media img {
+    transform: translateY(-6px);
+  }
 }
 
 .library-tile-title {
@@ -1262,9 +1323,14 @@ img {
   transition: color 0.3s ease;
 }
 
-.library-tile:hover .library-tile-title,
 .library-tile:focus-visible .library-tile-title {
   color: var(--blue);
+}
+
+@media (hover: hover) {
+  .library-tile:hover .library-tile-title {
+    color: var(--blue);
+  }
 }
 
 .library-tile-meta {
@@ -1295,9 +1361,14 @@ img {
   transition: color 0.3s ease;
 }
 
-.library-compact-row:hover .library-compact-title,
 .library-compact-row:focus-visible .library-compact-title {
   color: var(--blue);
+}
+
+@media (hover: hover) {
+  .library-compact-row:hover .library-compact-title {
+    color: var(--blue);
+  }
 }
 
 .library-compact-row .star-rating {
@@ -1333,9 +1404,14 @@ img {
   transition: color 0.3s ease;
 }
 
-.post-row:hover h2,
 .post-row:focus-visible h2 {
   color: var(--blue);
+}
+
+@media (hover: hover) {
+  .post-row:hover h2 {
+    color: var(--blue);
+  }
 }
 
 .post-description {
@@ -1410,9 +1486,14 @@ img {
   transition: text-decoration-color 0.3s ease;
 }
 
-.prose a:hover,
 .prose a:focus-visible {
   text-decoration-color: currentColor;
+}
+
+@media (hover: hover) {
+  .prose a:hover {
+    text-decoration-color: currentColor;
+  }
 }
 
 .prose strong {
@@ -1627,6 +1708,15 @@ img {
 
   .section-name {
     margin-top: 80px;
+  }
+
+  /* A homepage section name is one whole word on a phone: Reading, Watching, Building. Page names keep the break. */
+  .section-name .line {
+    display: inline;
+  }
+
+  .section-name .hyphen {
+    display: none;
   }
 
   .section-body,
