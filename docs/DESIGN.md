@@ -76,7 +76,7 @@ Do not use Geist, Inter, Instrument Serif, Fraunces, Space Grotesk, Satoshi, or 
 
 Scale and settings:
 
-- **Name (the homepage `h1`):** Newsreader 300, the same size as section and page names, `clamp(64px, 7.8vw, 112px)` (64px on phones), line-height 0.86, letter-spacing -0.05em. Two lines, one word each: Michael / Brady. Michael asked for this; section and page names stay hyphenated. It was 176px on four hyphenated lines until Michael found it too big, so do not grow it past the section names again.
+- **Name (the homepage `h1`):** Newsreader 300, the same size as section and page names, `clamp(64px, 7.8vw, 112px)` (64px on phones), line-height 0.86, letter-spacing -0.05em. Two lines, one word each: Michael / Brady. Michael asked for this; section and page names stay hyphenated. Each line rises through its own clip in the intro, and the line height is shorter than the letters, so the clip reaches 0.2em above the line (with a matching negative top margin). Without that room the tops of M, h, l, B, and d are cut off flat. It was 176px on four hyphenated lines until Michael found it too big, so do not grow it past the section names again.
 - **Section and page names:** Newsreader 300, `clamp(64px, 7.8vw, 112px)`, line-height 0.88, letter-spacing -0.05em. Hyphenated when they are two syllables or more: Read- / ing, Watch- / ing, Build- / ing, Pro- / jects, Li- / brary. A section name is an `h2`. A page name is that page's `h1`.
 - **Lede:** Schibsted Grotesk 400, `clamp(22px, 2.3vw, 30px)`, line-height 1.35. One or two plain sentences.
 - **Body:** Schibsted Grotesk 400, 17px, line-height 1.55.
