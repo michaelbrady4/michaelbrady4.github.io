@@ -105,6 +105,41 @@
   ],
   "wantToRead": [
     {
+      "id": "9182679068",
+      "title": "All the King's Men by Robert Penn Warren, Joseph Blotner",
+      "author": "Robert Penn Warren",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1699927084l/132792093._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9182679068"
+    },
+    {
+      "id": "9182679037",
+      "title": "Gilead",
+      "author": "Marilynne Robinson",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1558681761l/68210._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9182679037"
+    },
+    {
+      "id": "9182678986",
+      "title": "The Fire Next Time",
+      "author": "James Baldwin",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1657560861l/464260._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9182678986"
+    },
+    {
+      "id": "9182678908",
+      "title": "Exhalation",
+      "author": "Ted Chiang",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1534388394l/41160292._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9182678908"
+    },
+    {
+      "id": "9182678423",
+      "title": "The Maniac",
+      "author": "Benjamín Labatut",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1679411721l/75665931._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9182678423"
+    },
+    {
       "id": "9181902863",
       "title": "A Parade of Horribles",
       "author": "Matt Dinniman",
@@ -357,5 +392,5 @@
       "reviewUrl": "https://www.goodreads.com/review/show/4357145957"
     }
   ],
-  "fetchedAt": "2026-12-15T03:39:00.214Z"
+  "fetchedAt": "2026-12-16T02:57:10.503Z"
 }
