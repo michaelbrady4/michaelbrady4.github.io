@@ -63,7 +63,7 @@ Two families. Both are free under the SIL Open Font License and self-hosted in `
 
 | Role | Family | Where |
 | --- | --- | --- |
-| Display serif | Newsreader, light (300) | The hyphenated name, section and page names, "Say hi.", the blog post title |
+| Display serif | Newsreader, light (300) | The name, section and page names, "Say hi.", the blog post title |
 | Serif text | Newsreader, regular (400) and italic | Film and book titles, library titles, blog post text, a title inside a note |
 | Sans | Schibsted Grotesk (400, 500, 600) | Everything else: nav, body, captions, project names, links, meta |
 
@@ -76,7 +76,7 @@ Do not use Geist, Inter, Instrument Serif, Fraunces, Space Grotesk, Satoshi, or 
 
 Scale and settings:
 
-- **Name (the homepage `h1`):** Newsreader 300, `clamp(80px, 12vw, 176px)`, line-height 0.86, letter-spacing -0.055em. Broken into four lines with hyphens: Mi- / chael / Bra- / dy. On phones, 22vw.
+- **Name (the homepage `h1`):** Newsreader 300, the same size as section and page names, `clamp(64px, 7.8vw, 112px)` (64px on phones), line-height 0.86, letter-spacing -0.05em. Two lines, one word each: Michael / Brady. Michael asked for this; section and page names stay hyphenated. It was 176px on four hyphenated lines until Michael found it too big, so do not grow it past the section names again.
 - **Section and page names:** Newsreader 300, `clamp(64px, 7.8vw, 112px)`, line-height 0.88, letter-spacing -0.05em. Hyphenated when they are two syllables or more: Read- / ing, Watch- / ing, Build- / ing, Pro- / jects, Li- / brary. A section name is an `h2`. A page name is that page's `h1`.
 - **Lede:** Schibsted Grotesk 400, `clamp(22px, 2.3vw, 30px)`, line-height 1.35. One or two plain sentences.
 - **Body:** Schibsted Grotesk 400, 17px, line-height 1.55.
@@ -94,7 +94,7 @@ Scale and settings:
 - **Content uses the same grid.** `main` is a `.grid` with the same columns, gap, and padding, and each `.section` is its own 12-column grid, so text and images line up with the drawn columns.
 - **Section pattern (homepage):** the section name sits in columns 1 to 4 and the content in columns 5 to 12, starting lower than the name. On phones both take the full width, stacked.
 - **Page pattern (Projects, Library, Blog, 404):** the page name sits in columns 1 to 4 and the page body in columns 5 to 12. A long page name can take all 12 columns with `.is-wide`, and the body then starts right under it. A blog post puts the back link and date in columns 1 to 4 and the post in 5 to 12.
-- **Hero pattern:** lede in columns 1 to 7. Name and caption in columns 1 to 4, the portrait in columns 5 to 12, with blue square handles on its corners and red rulers under it.
+- **Hero pattern:** lede in columns 1 to 7. Name and caption in columns 1 to 4, the name at the top and the caption at the bottom, running the full four columns, about as wide as "Michael". The portrait sits in columns 8 to 12, with blue square handles on its corners. Red rulers sit under both: one spans the name's columns and counts them ("4 col"), the other spans the portrait and shows its live size. The portrait is as tall as the name and caption beside it, and at least `clamp(320px, 40vw, 600px)`. On phones it takes columns 2 to 4 of 4 at the photo's own 3:4, and on small tablets (481 to 800px) columns 3 to 4. On phones the caption is full width above the portrait, so the column ruler marks the free column beside the portrait ("1 col"). The name and its ruler share one CSS rule for their columns, and so do the portrait and its ruler, so each ruler always measures what is above it.
 - **Rules, not boxes.** Lists are rows split by 1.5px `--rule` hairlines. The only bordered objects are things that are real objects: ticket stubs, book spines, and the book card. Library covers are plain images with square corners.
 - **Square corners** everywhere. No border radius.
 - **Space:** sections are about 150px apart on desktop and 80px on phones. Use the grid gap for spacing inside a section.
@@ -111,7 +111,7 @@ Scale and settings:
 | Grid switch | `.grid-toggle` | Text "Grid" and a small square switch. Hides the drawn grid, the rulers, and the handles together. The `g` key does the same. The choice is saved (`localStorage` `grid`) and carries to every page. |
 | Theme button | `.theme-toggle` | See Theme above. |
 | Section name | `SectionName.astro` | Draws a hyphenated section name (`h2`), or a page name with `as="h1"`, one line per piece. Screen readers hear the plain name. |
-| Hero | `.lede`, `.side`, `.name`, `.cap`, `.photo`, `.handle`, `.ruler` in `src/pages/index.astro` | See the hero pattern above. The ruler under the photo shows its real size in pixels. |
+| Hero | `.lede`, `.side`, `.name`, `.cap`, `.photo`, `.handle`, `.ruler` in `src/pages/index.astro` | See the hero pattern above. The ruler under the photo shows its real size in pixels, and the ruler under the name shows how many columns it spans. |
 | Note | `.note` | One line of `--soft` text at the top of a section or page, saying what it shows. A title inside it is set in Newsreader italic. |
 | Link row | `.link-row` | The links under a section, such as "All books" and "Goodreads ↗". |
 | Bookshelf | `.shelf`, `.spine` | Real Goodreads books as spines on a 12px `--ink` board, most recently read on the left. The book being read leans at the left end and says "now". Height comes from title length, width from a long title. Colors rotate through `--blue`, `--card`, `--ink`, `--sky`, counted from the oldest book so they stay put as books arrive. A 1-star book is `--red`. |
@@ -147,7 +147,7 @@ Durations: 200 to 350ms for color, 400 to 550ms for hovers, underlines, and mark
 | Grid draws in | Intro | Columns scale down from the top, staggered 45ms apart. |
 | Name rises | Intro | Each line of the name slides up out of a clip, 90ms apart. The lede and caption fade up 8px with it. |
 | Photo wipes open | Intro | `clip-path` opens from top to bottom over 1.2s. Then the four handles pop in on a spring and the rulers draw from the left. |
-| Live measurement | Always | The ruler under the photo shows the image's real width and height, updated with a `ResizeObserver`. |
+| Live measurement | Always | The ruler under the photo shows the image's real width and height, and the ruler under the name counts the grid columns it spans, both updated with a `ResizeObserver`. |
 | Column highlight | Hero only | The column under the mouse tints `--hot` and shows its number. Off below the hero, off when the grid is hidden, and off on touch. |
 | Grid switch | Header | Columns fold out from the center (staggered by distance from the middle). Rulers retract and handles shrink with them. |
 | Nav marker | Header | The blue block slides on a spring to the hovered or focused link, then back to the current page. |
@@ -174,7 +174,7 @@ Rules:
 ## Accessibility
 
 - Focus is always visible: a 2px `--blue` outline with a 3px offset.
-- One `h1` per page. Hyphenated names keep the plain name in a visually hidden span and hide the hyphenated lines from screen readers, so they hear "Michael Brady" and "Reading", not the pieces.
+- One `h1` per page. The name and the hyphenated section and page names keep the plain name in a visually hidden span and hide the drawn lines from screen readers, so they hear "Michael Brady" and "Reading", not the pieces.
 - The nav marks the current page with `aria-current="page"`.
 - The Grid switch is a toggle button with `aria-pressed` and `aria-keyshortcuts="g"`. The `g` key does nothing while typing in a field or with a modifier key held.
 - Spines are real `button`s with an `aria-label` of title and author, plus "reading now" for the current book. The book card is a native `<dialog>` opened with `showModal()` and labelled by its title. Focus goes to "Put it back" and returns to the spine on close.

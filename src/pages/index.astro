@@ -86,7 +86,7 @@ function filmLabel(film: (typeof films)[number]) {
     <h1 class="name">
       <span class="visually-hidden">{site.name}</span>
       {
-        ['Mi-', 'chael', 'Bra-', 'dy'].map((part, i) => (
+        ['Michael', 'Brady'].map((part, i) => (
           <span class="ln" aria-hidden="true">
             <span style={`--i:${i}`}>{part}</span>
           </span>
@@ -100,7 +100,7 @@ function filmLabel(film: (typeof films)[number]) {
       src={headshot}
       alt={site.name}
       widths={[400, 600]}
-      sizes="(max-width: 800px) 100vw, 66vw"
+      sizes="(max-width: 800px) 62vw, 36vw"
       quality={85}
       loading="eager"
       decoding="async"
@@ -109,7 +109,7 @@ function filmLabel(film: (typeof films)[number]) {
     {['tl', 'tr', 'bl', 'br'].map((corner, i) => <i class={`handle ${corner}`} style={`--i:${i}`} aria-hidden="true"></i>)}
   </figure>
   <div class="ruler" aria-hidden="true">
-    <div class="r1">1 col</div>
+    <div class="r1">4 col</div>
     <div class="r2"></div>
   </div>
 
@@ -270,6 +270,17 @@ function filmLabel(film: (typeof films)[number]) {
         new ResizeObserver(() => {
           size.textContent = `${Math.round(photo.clientWidth)} × ${Math.round(photo.clientHeight)}`;
         }).observe(photo);
+      }
+
+      // The ruler under the name and caption counts the grid columns it spans.
+      const span = document.querySelector('.ruler .r1');
+      const column = document.querySelector('.grid-bg i');
+      if (span && column && 'ResizeObserver' in window) {
+        new ResizeObserver(() => {
+          const gap = parseFloat(getComputedStyle(span.parentElement).columnGap) || 0;
+          const count = Math.max(1, Math.round((span.offsetWidth + gap) / (column.offsetWidth + gap)));
+          span.textContent = `${count} col`;
+        }).observe(span);
       }
 
       // Column highlight: the column under the mouse tints and shows its number, in the hero only.
