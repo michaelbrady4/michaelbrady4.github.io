@@ -201,7 +201,29 @@
       "url": "https://letterboxd.com/michaelb4/film/the-kings-man/",
       "watchedDate": "2024-11-09",
       "loggedAt": "2024-11-09T17:46:42.000Z"
+    },
+    {
+      "id": "letterboxd-review-1634857875",
+      "title": "Dune: Part Two",
+      "year": 2024,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/6/1/7/4/4/3/617443-dune-part-two-0-600-0-900-crop.jpg?v=cc533700f8",
+      "rating": 5,
+      "review": "Almost took a half away for not ending like the book but let it slide",
+      "url": "https://letterboxd.com/michaelb4/film/dune-part-two/",
+      "watchedDate": "2024-03-03",
+      "loggedAt": "2026-12-17T06:02:02.000Z"
+    },
+    {
+      "id": "letterboxd-review-1634854100",
+      "title": "Dune",
+      "year": 2021,
+      "poster": "https://a.ltrbxd.com/resized/sm/upload/nx/8b/vs/gc/cDbNAY0KM84cxXhmj8f0dLWza3t-0-600-0-900-crop.jpg?v=49eed12751",
+      "rating": 4,
+      "review": "Slow set up of what’s to come like the first half of the first book but still very good",
+      "url": "https://letterboxd.com/michaelb4/film/dune-2021/",
+      "watchedDate": "2021-10-21",
+      "loggedAt": "2026-12-17T05:58:22.000Z"
     }
   ],
-  "fetchedAt": "2026-12-13T03:53:11.021Z"
+  "fetchedAt": "2026-12-17T14:22:44.699Z"
 }

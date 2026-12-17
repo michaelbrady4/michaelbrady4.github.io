@@ -105,6 +105,34 @@
   ],
   "wantToRead": [
     {
+      "id": "9187760923",
+      "title": "Piranesi",
+      "author": "Susanna Clarke",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1773750050l/50202953._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9187760923"
+    },
+    {
+      "id": "9187760690",
+      "title": "There Is No Antimemetics Division",
+      "author": "qntm",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1597056415l/54870256._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9187760690"
+    },
+    {
+      "id": "9187760168",
+      "title": "The Divine Farce",
+      "author": "Michael S.A. Graziano",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1354903803l/6693658._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9187760168"
+    },
+    {
+      "id": "9187758227",
+      "title": "A Short Stay in Hell",
+      "author": "Steven L. Peck",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1751978801l/13456414._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9187758227"
+    },
+    {
       "id": "9182679068",
       "title": "All the King's Men by Robert Penn Warren, Joseph Blotner",
       "author": "Robert Penn Warren",
@@ -392,5 +420,5 @@
       "reviewUrl": "https://www.goodreads.com/review/show/4357145957"
     }
   ],
-  "fetchedAt": "2026-12-16T02:57:10.503Z"
+  "fetchedAt": "2026-12-17T14:22:44.698Z"
 }
