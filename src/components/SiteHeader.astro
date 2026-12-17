@@ -6,7 +6,6 @@ const pathname = Astro.url.pathname;
 // `current` is only for the page itself, for screen readers.
 const links = [
   { href: '/', label: 'Home', active: pathname === '/', current: pathname === '/' },
-  { href: '/projects/', label: 'Projects', active: pathname.startsWith('/projects'), current: pathname === '/projects/' },
   { href: '/library/', label: 'Library', active: pathname.startsWith('/library'), current: pathname === '/library/' },
   { href: '/blog/', label: 'Blog', active: pathname.startsWith('/blog'), current: pathname === '/blog/' },
 ];

@@ -6,19 +6,19 @@ Living document. When a requirement changes, update the status and the "How it i
 
 This is Michael Brady's personal site: [https://michaelbrady4.github.io](https://michaelbrady4.github.io).
 
-Michael is an AI product manager at C3 AI (`src/site.ts`). The site is a personal brand for a move into consumer AI, aimed at people in San Francisco and New York. It should show the work, the taste, and the writing, in his voice.
+Michael is an AI product manager at C3 AI (`src/site.ts`). The site is a personal brand for a move into consumer AI, aimed at people in San Francisco and New York. It should show the taste and the writing, in his voice. Side projects stay off the site until he has a strong idea with real users.
 
-The homepage introduces him in two short pieces of copy from `src/site.ts`: the lede ("Product manager at C3 AI, working on agentic AI. Below is what I’m reading, watching and building.") and a caption next to the portrait (the DC area, a start in data science and software engineering before product, and an invitation to talk about AI, startups, health, or fitness). The longer bio in the same file is three short paragraphs: the C3 AI role and agentic products with a data science and engineering background, degrees from the University of Colorado Boulder and Hood College, and an invitation to people in the DC area to reach out. It is not shown on the page since 2026-12-15. Its first paragraph is the default meta description, and its facts back the homepage structured data.
+The homepage introduces him in two short pieces of copy from `src/site.ts`: the lede ("Product manager at C3 AI, working on agentic AI. Below is what I’m reading and watching.") and a caption next to the portrait (the DC area, a start in data science and software engineering before product, and an invitation to talk about AI, startups, health, or fitness). The longer bio in the same file is three short paragraphs: the C3 AI role and agentic products with a data science and engineering background, degrees from the University of Colorado Boulder and Hood College, and an invitation to people in the DC area to reach out. It is not shown on the page since 2026-12-15. Its first paragraph is the default meta description, and its facts back the homepage structured data.
 
 ## Requirements
 
 ### Distinct, designed look: Visible grid
 
-**Requirement.** The site should look designed by one person and not like a generated template. It shows the layout grid on screen, uses big editorial type and Michael's own data (books, films, projects) as the visuals, and moves in ways that belong to each section. It has light and dark, and works with reduced motion.
+**Requirement.** The site should look designed by one person and not like a generated template. It shows the layout grid on screen, uses big editorial type and Michael's own data (books and films) as the visuals, and moves in ways that belong to each section. It has light and dark, and works with reduced motion.
 
 **Status.** Shipped 2026-12-15, pull request #26. Michael approved the direction the same day from an interactive prototype.
 
-**How it is fulfilled.** [docs/DESIGN.md](DESIGN.md) is the spec, and `src/styles/global.css` holds the exact values: a drawn 12-column grid with a Grid switch, Newsreader and Schibsted Grotesk (self-hosted), a cool gray page with one blue and a measurement red, square corners, hairline rows, a bookshelf of Goodreads spines, a row of Letterboxd ticket stubs, project rows with text links, and per-section motion. The theme button stays in the header next to the Grid switch. [docs/design/prototype/index.html](design/prototype/index.html) is the approved concept, kept for reference. Tests: `tests/home-and-meta.spec.js`, `tests/theme-toggle.spec.js`.
+**How it is fulfilled.** [docs/DESIGN.md](DESIGN.md) is the spec, and `src/styles/global.css` holds the exact values: a drawn 12-column grid with a Grid switch, Newsreader and Schibsted Grotesk (self-hosted), a cool gray page with one blue and a measurement red, square corners, hairline rows, a bookshelf of Goodreads spines, a row of Letterboxd ticket stubs, and per-section motion. The theme button stays in the header next to the Grid switch. [docs/design/prototype/index.html](design/prototype/index.html) is the approved concept from 2026-12-15, kept for reference. It still draws a Building section. The live site does not. Tests: `tests/home-and-meta.spec.js`, `tests/theme-toggle.spec.js`.
 
 **Replaced.** "Sleek, modern, technical look" and "Clean, minimal, handmade" as built in pull request #4 and the 2026-12-04 paper-and-ink restyle (Geist, cream page, white panels, mono labels, first-light and scroll reveals, circle theme reveal) are OBE. Their details were removed from this file. See the 2026-12-15 entry in [DECISIONS.md](DECISIONS.md).
 
@@ -40,30 +40,19 @@ The homepage introduces him in two short pieces of copy from `src/site.ts`: the 
 
 ### Projects
 
-**Requirement.** A Projects section and page. Every project is a row with a short description and a live link. Private repos have no GitHub link, and on the Projects page they say "Code is private" instead. Public rows also have a Code link. Any row can also link to a post announcing the project (Post on X). The newest project goes first.
+**Requirement.** A Projects page listing side projects, each as a row with a short description and a live link.
 
-Current projects:
+**Status.** Removed, 2026-12-17. Michael is holding off on showing side projects until he has a strong idea with real users. It had shipped on 2026-11-26, pull request #4, and the cards became rows on 2026-12-15, pull request #26. The last list (Taste Notes, What We Watchin?, Vinnie's Wheel, Lorémon, Valentine 2026, Wedding Website) is in git history.
 
-| Name | Visibility | Live | Code | Post |
-| --- | --- | --- | --- | --- |
-| Taste Notes | private | https://taste-notes-nine.vercel.app | none on the row | https://x.com/brady__michael/status/2132630380025131499 |
-| What We Watchin? | public | https://what-we-watchin.vercel.app | https://github.com/michaelbrady4/what-we-watchin | none |
-| Vinnie's Wheel | private | https://vinnies-wheel.vercel.app | none on the row | none |
-| Lorémon | private | https://loremon.vercel.app | none on the row | none |
-| Valentine 2026 | public | https://valentine-2026-green.vercel.app | https://github.com/michaelbrady4/valentine-2026 | none |
-| Wedding Website | private | https://byard-dacunto-wedding.vercel.app | none on the row | none |
-
-**Status.** Shipped, 2026-11-26, pull request #4. Cards became rows on 2026-12-15, pull request #26.
-
-**How it is fulfilled.** Data: `src/projects.ts`. Row: `src/components/ProjectRow.astro` (the name links to the live site; "Live site" always, "Code" only when `visibility` is `public`, "Post on X" only when `post` is set; `showPrivate` adds "Code is private" for private repos). Page: `src/pages/projects/index.astro`. Test: `tests/projects.spec.js`.
+**How it is fulfilled.** The current tree has no `/projects/` route, no Projects link in the header, no project data file, no project row component, and no `/og/projects.png`. A request for `/projects/` is the 404 page. Test: `tests/home-and-meta.spec.js`.
 
 ### Homepage Building section
 
-**Requirement.** The homepage lists every project under Building, as the same rows as the Projects page.
+**Requirement.** The homepage listed every side project under a Building section.
 
-**Status.** Shipped, 2026-11-26, pull request #4, as Selected projects. Became Building on 2026-12-15, pull request #26.
+**Status.** Removed, 2026-12-17, with the Projects page. It had shipped on 2026-11-26, pull request #4, as Selected projects, and became Building on 2026-12-15, pull request #26.
 
-**How it is fulfilled.** `src/pages/index.astro` section `#building`, with the same `projects` array and `ProjectRow` (heading level 3). It shows every project, so there is no "All projects" link. The Projects page is in the nav. Tests: `tests/projects.spec.js`, and `tests/home-and-meta.spec.js` for how a row behaves after a tap and with a mouse.
+**How it is fulfilled.** `src/pages/index.astro` has Reading and Watching only. There is no `#building` section. The lede in `src/site.ts` says what is below: reading and watching. Test: `tests/home-and-meta.spec.js`.
 
 ### Homepage Reading and Watching
 
@@ -135,7 +124,7 @@ The page is distinct from jackraines.blog/library because that page is one chron
 
 - A custom domain, analytics vendor, or comments vendor.
 - A paid bookmarks or read-later API, including the X bookmarks API and Raindrop.
-- Editing project sites from this repo. This repo only links to them.
+- Side projects on the site, until Michael has a strong idea with real users.
 - User accounts or a CMS. Posts are Markdown files in `src/content/blog/`.
 
 ## Known limitations
@@ -154,6 +143,10 @@ The page is distinct from jackraines.blog/library because that page is one chron
 Other ideas belong in this section only after Michael asks for them. Do not treat this list as approval to build.
 
 ## Changelog
+
+### 2026-12-17
+
+- Projects and Building removed. Michael is holding off on showing side projects until he has a strong idea with real users. The `/projects/` page, the Projects nav link, the homepage Building section, the project list, the project row component, and the Projects social preview are gone. The lede now says reading and watching. `/projects/` is the 404 page. Reading, Watching, the portrait, Blog, Library, and the theme are unchanged.
 
 ### 2026-12-15
 

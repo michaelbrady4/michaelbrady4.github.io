@@ -3,12 +3,10 @@ import { Image } from 'astro:assets';
 import headshot from '../assets/michael.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ExternalLink from '../components/ExternalLink.astro';
-import ProjectRow from '../components/ProjectRow.astro';
 import SectionName from '../components/SectionName.astro';
 import StarRating from '../components/StarRating.astro';
 import reading from '../data/library/reading.json';
 import watching from '../data/library/watching.json';
-import { projects } from '../projects';
 import { site } from '../site';
 import { filmDay, sortFilms } from '../../scripts/library/letterboxd.mjs';
 
@@ -217,21 +215,6 @@ function filmLabel(film: (typeof films)[number]) {
         <a class="text-link" href="/library/#movies">All films</a>
         <ExternalLink href={watching.profileUrl}>Letterboxd</ExternalLink>
       </p>
-    </div>
-  </section>
-
-  <section class="section" id="building" aria-labelledby="building-title">
-    <SectionName id="building-title" text="Building" lines={['Build-', 'ing']} />
-    <div class="section-body">
-      <ul class="project-list">
-        {
-          projects.map((project) => (
-            <li>
-              <ProjectRow project={project} heading="h3" />
-            </li>
-          ))
-        }
-      </ul>
     </div>
   </section>
 

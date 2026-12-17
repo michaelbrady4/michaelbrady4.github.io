@@ -2,6 +2,14 @@
 
 Dated choices that are easy to undo if the reason is forgotten. Dates are the git dates of the commits that landed them, unless noted as a product choice with no code.
 
+## 2026-12-17: Side projects stay off the site
+
+Michael is holding off on showing side projects until he has a strong idea with real users. The Projects page, the Projects link in the header, the homepage Building section, `src/projects.ts`, `src/components/ProjectRow.astro`, the project row styles, and the Projects social preview are removed. The homepage now ends with Watching, then the footer.
+
+The lede had said "Below is what I’m reading, watching and building." That sentence pointed at a section that is gone, so it now says "Below is what I’m reading and watching." The caption, the bio, the portrait, Reading, Watching, Blog, Library, and the theme are unchanged.
+
+An old `/projects/` address is the 404 page. It is not in the sitemap, and there is no `/og/projects.png`. The approved prototype at `docs/design/prototype/index.html` still draws Building, because that file is the 2026-12-15 concept and is not kept in sync with the site.
+
 ## 2026-12-15: Whole section names and no stuck hover on phones
 
 Michael looked at the homepage on a phone and asked for two fixes:
