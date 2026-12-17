@@ -26,14 +26,13 @@ public/fonts/                    Newsreader and Schibsted Grotesk (woff2, served
 public/robots.txt                allows everything, points at the sitemap
 scripts/library/                 Node fetchers and unit tests
 src/assets/michael.jpg           homepage portrait, toned to grayscale
-src/components/                  header, footer, project row, external link, section name, stars
+src/components/                  header, footer, external link, section name, stars
 src/content/blog/                Markdown posts (empty aside from .gitkeep)
 src/data/library/                committed JSON for reading and watching, and the Letterboxd export folder
 src/layouts/BaseLayout.astro     document shell, drawn grid, theme and grid boot, homepage intro flag
 src/lib/                         date formatting, blog loading, social preview images (og.ts)
 src/og/fonts/                    Newsreader Light and Schibsted Grotesk TTF, build time only, for og.ts
 src/pages/                       routes
-src/projects.ts                  project list
 src/site.ts                      name, lede, caption, bio, email, profile links
 src/styles/global.css            tokens, layout, components
 tests/                           Playwright
@@ -43,18 +42,15 @@ tests/                           Playwright
 
 | Route | File | What it renders |
 | --- | --- | --- |
-| `/` | `src/pages/index.astro` | Lede, name, caption, and portrait from `src/site.ts`, then Reading (Goodreads spines), Watching (Letterboxd stubs), and Building (every project) |
-| `/projects/` | `src/pages/projects/index.astro` | Every project in `src/projects.ts`, as rows |
+| `/` | `src/pages/index.astro` | Lede, name, caption, and portrait from `src/site.ts`, then Reading (Goodreads spines) and Watching (Letterboxd stubs) |
 | `/library/` | `src/pages/library/index.astro` | Tabs: Books and Movies (`#books`, `#movies`). Default is Books, and any other hash, including the retired `#youtube`, opens Books. Old `#reading` and `#watching` links open Books and Movies and the address is updated. |
 | `/blog/` | `src/pages/blog/index.astro` | Post list, or "Posts coming soon." |
 | `/blog/<slug>/` | `src/pages/blog/[...slug].astro` | One Markdown post |
 | 404 | `src/pages/404.astro` | Missing page |
-| `/og/<slug>.png` | `src/pages/og/[...slug].png.ts` | 1200x630 social preview: `home`, `projects`, `library`, `blog`, and `blog/<post id>` |
+| `/og/<slug>.png` | `src/pages/og/[...slug].png.ts` | 1200x630 social preview: `home`, `library`, `blog`, and `blog/<post id>` |
 | `/sitemap-index.xml` | `@astrojs/sitemap` | Sitemap for search engines |
 
-`src/components/ProjectRow.astro` is used on the homepage (`heading="h3"`) and the Projects page (default `h2`, with `showPrivate`). The project name links to the live site, and every row has a "Live site" link. A public project (`visibility: 'public'` in `src/projects.ts`) also gets a "Code" link. A private project gets the class `is-private` and no GitHub link, and with `showPrivate` the text "Code is private". Any project with a `post` URL also gets a "Post on X" link.
-
-`src/components/SiteHeader.astro` is the name, the Home, Projects, Library, and Blog links with a sliding `.nav-marker`, the Grid switch, and the theme button. Its inline script moves the marker, sets `data-grid="off"` on `<html>` from the Grid switch or the G key (saved as `localStorage` key `grid`), and switches the theme. `SiteFooter.astro` is "Say hi." and the X and LinkedIn links from `src/site.ts`. Those profile links are not a data feed.
+`src/components/SiteHeader.astro` is the name, the Home, Library, and Blog links with a sliding `.nav-marker`, the Grid switch, and the theme button. Its inline script moves the marker, sets `data-grid="off"` on `<html>` from the Grid switch or the G key (saved as `localStorage` key `grid`), and switches the theme. `SiteFooter.astro` is "Say hi." and the X and LinkedIn links from `src/site.ts`. Those profile links are not a data feed. There is no Projects link and no Building section. A request for `/projects/` is the 404 page.
 
 `ExternalLink.astro` is the link to another site: the `.text-link` style, a new tab, a ↗, and "(opens in a new tab)" for screen readers. `SectionName.astro` draws a hyphenated section name (`h2`), or a page name with `as="h1"`, and keeps the plain name for screen readers. A trailing hyphen is its own `.hyphen` span, which the phone styles hide when they join a homepage section name into one word.
 
@@ -117,10 +113,9 @@ Library covers are hotlinked from Goodreads and Letterboxd with `loading="lazy"`
 
 ## Tests
 
-- `tests/theme-toggle.spec.js`: theme icon contrast on `/`, `/blog/`, `/projects/`, `/library/`, the theme following the device setting, a saved choice winning over it, the no-JavaScript fallback, the theme button on the name's line on mobile, and the empty blog state.
-- `tests/projects.spec.js`: live links, Code links on public rows, no GitHub link on Lorémon or the wedding row, "Code is private" on private rows, and the same rows under Building on the homepage.
+- `tests/theme-toggle.spec.js`: theme icon contrast on `/`, `/blog/`, `/library/`, the theme following the device setting, a saved choice winning over it, the no-JavaScript fallback, the theme button on the name's line on mobile, and the empty blog state.
 - `tests/library.spec.js`: two tabs, Books selected by default, old `#reading` and `#watching` links, Goodreads rows, the collapsed Want to Read section, Letterboxd order and watched dates, the collapsed Also watched list built from the export, no YouTube tab, an old `#youtube` link landing on Books, arrow keys between tabs. Cover requests are answered with a 1x1 PNG so the tests never depend on Goodreads or Letterboxd.
-- `tests/home-and-meta.spec.js`: the shelf and stubs built from the library data, a spine opening its book card and Escape or Put it back closing it, All films opening the Movies tab, the Grid switch and the G key carrying to other pages, the name on two lines at the section-name size and the rulers measuring the name's columns and the photo on desktop and phones, no letter of the name cut off by its clip, each homepage section name on one line on phones and hyphenated on desktop, a tap on a touch screen leaving no project row, link, or stub in its hover look, a project row stepping on hover and keyboard focus with a mouse, the home intro playing on arrival but not on a return from another page, the nav marking the current page, preview image tags and PNG size on each page, the homepage JSON-LD, robots.txt, the sitemap, and lazy covers with the broken-cover fallback.
+- `tests/home-and-meta.spec.js`: the shelf and stubs built from the library data, a spine opening its book card and Escape or Put it back closing it, All films opening the Movies tab, the Grid switch and the G key carrying to other pages, the name on two lines at the section-name size and the rulers measuring the name's columns and the photo on desktop and phones, no letter of the name cut off by its clip, each homepage section name on one line on phones and hyphenated on desktop, a tap on a touch screen leaving no ticket stub or text link in its hover look, a ticket stub filling on hover and keyboard focus with a mouse, the home intro playing on arrival but not on a return from another page, the nav marking the current page, preview image tags and PNG size on each page, the homepage JSON-LD, robots.txt, the sitemap, no Projects page or Building section, and lazy covers with the broken-cover fallback.
 - `scripts/library/feeds.test.mjs`, `sanitize-url.test.mjs`, `safe-url.test.mjs`: parser and URL tests. `npm run test:unit`.
 
 ## Deploy

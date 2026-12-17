@@ -923,71 +923,13 @@ img {
   opacity: 0.3;
 }
 
-/* Project rows */
-.project-list,
+/* Hairline lists: library shelves and the blog. */
 .library-list,
 .post-list {
   margin: 0;
   padding: 0;
   border-top: 1.5px solid var(--rule);
   list-style: none;
-}
-
-.project-row {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
-  gap: var(--gap);
-  align-items: baseline;
-  padding: 20px 0;
-  border-bottom: 1.5px solid var(--rule);
-}
-
-.project-name {
-  margin: 0;
-  font-size: clamp(20px, 2vw, 26px);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-
-.project-name a {
-  display: inline-block;
-  text-decoration: none;
-  transition:
-    transform 0.45s var(--ease),
-    color 0.3s ease;
-}
-
-/* Keyboard focus anywhere in the row steps the name. A tap does not, since :focus-visible skips focus from a tap or a click. */
-.project-row:has(:focus-visible) .project-name a {
-  color: var(--blue);
-  transform: translateX(10px);
-}
-
-@media (hover: hover) {
-  .project-row:hover .project-name a {
-    color: var(--blue);
-    transform: translateX(10px);
-  }
-}
-
-.project-description {
-  margin: 0;
-  color: var(--soft);
-}
-
-.project-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 18px;
-  margin: 8px 0 0;
-  font-size: 15px;
-}
-
-.project-private {
-  padding: 6px 0;
-  color: var(--soft);
 }
 
 /* Star ratings: five stars that fill by the rating, in the text color. */
@@ -1710,7 +1652,7 @@ img {
     margin-top: 80px;
   }
 
-  /* A homepage section name is one whole word on a phone: Reading, Watching, Building. Page names keep the break. */
+  /* A homepage section name is one whole word on a phone: Reading, Watching. Page names keep the break. */
   .section-name .line {
     display: inline;
   }
@@ -1730,7 +1672,6 @@ img {
     margin-top: 40px;
   }
 
-  .project-row,
   .post-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 6px;

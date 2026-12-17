@@ -10,7 +10,7 @@ export const site = {
   /** Not shown on the site right now. Michael removed the email button in the Visible grid redesign. */
   email: 'mb.bradymike@gmail.com',
   /** The large first line of the home page. */
-  lede: 'Product manager at C3 AI, working on agentic AI. Below is what I’m reading, watching and building.',
+  lede: 'Product manager at C3 AI, working on agentic AI. Below is what I’m reading and watching.',
   /** The short caption under the name on the home page. */
   caption:
     'I live in the DC area. I started out in data science and software engineering before moving into product. If you’re into AI, startups, health or fitness, I’d love to talk.',

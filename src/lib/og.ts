@@ -21,7 +21,6 @@ export type OgCard = {
 /** The fixed pages. Blog posts are added in src/pages/og/[...slug].png.ts. */
 export const staticCards: OgCard[] = [
   { slug: 'home', title: site.name, subtitle: site.role },
-  { slug: 'projects', title: 'Projects', subtitle: 'Selected projects by Michael Brady.' },
   { slug: 'library', title: 'Library' },
   { slug: 'blog', title: 'Blog', subtitle: 'Notes and posts by Michael Brady.' },
 ];

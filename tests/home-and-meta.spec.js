@@ -89,7 +89,7 @@ test('the Grid switch hides the drawn grid, and the choice carries to other page
   await expect(page.locator('html')).toHaveAttribute('data-grid', 'off');
   await expect(grid).toHaveAttribute('aria-pressed', 'false');
 
-  await page.goto('/projects/');
+  await page.goto('/library/');
   await expect(page.locator('html')).toHaveAttribute('data-grid', 'off');
   await expect(page.getByRole('button', { name: 'Grid' })).toHaveAttribute('aria-pressed', 'false');
   await page.keyboard.press('g');
@@ -193,7 +193,6 @@ test('on phones each homepage section name is one word on one line, and desktop 
     for (const [word, first] of [
       ['Reading', 'Read'],
       ['Watching', 'Watch'],
-      ['Building', 'Build'],
     ]) {
       const name = page.getByRole('heading', { level: 2, name: word, exact: true });
       // innerText leaves out a hyphen that is not shown.
@@ -213,65 +212,58 @@ test('on phones each homepage section name is one word on one line, and desktop 
 
   // Page names on the other pages keep their break on phones.
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('/projects/');
-  expect((await page.locator('.page-name [aria-hidden="true"]').innerText()).split('\n')).toEqual(['Pro-', 'jects']);
+  await page.goto('/library/');
+  expect((await page.locator('.page-name [aria-hidden="true"]').innerText()).split('\n')).toEqual(['Li-', 'brary']);
 });
 
 test.describe('on a touch screen', () => {
   test.use({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
 
-  test('a tap does not leave a project row, its link, or a ticket stub in the hover look', async ({ page }) => {
+  test('a tap does not leave a ticket stub or a text link in the hover look', async ({ page }) => {
     // Reduced motion turns transitions off, so every style is final when it is read.
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     // These links open other sites. Keep the taps on this page.
     await page.evaluate(() => document.addEventListener('click', (event) => event.preventDefault(), true));
 
-    const row = page.locator('#building .project-row').nth(1);
-    const name = row.locator('.project-name a');
-    const live = row.getByRole('link', { name: /^Live site for / });
-    const restColor = await name.evaluate((link) => getComputedStyle(link).color);
-    await live.tap();
-    // The phone focuses the tapped link, as Chrome on Android does. The row still looks the way it does at rest.
-    await expect(live).toBeFocused();
-    await expect(name).toHaveCSS('transform', 'none');
-    await expect(name).toHaveCSS('color', restColor);
-    expect(await live.evaluate((link) => getComputedStyle(link, '::after').transform)).toBe('matrix(0, 0, 0, 1, 0, 0)');
-
     const stub = page.locator('.stub').first();
     const restBackground = await stub.evaluate((element) => getComputedStyle(element).backgroundColor);
     await stub.tap();
+    // The phone focuses the tapped link, as Chrome on Android does. The stub still looks the way it does at rest.
+    await expect(stub).toBeFocused();
     await expect(stub).toHaveCSS('background-color', restBackground);
+
+    const link = page.getByRole('link', { name: 'All films' });
+    await link.tap();
+    await expect(link).toBeFocused();
+    expect(await link.evaluate((element) => getComputedStyle(element, '::after').transform)).toBe('matrix(0, 0, 0, 1, 0, 0)');
   });
 });
 
-test('with a mouse a project row steps on hover and on keyboard focus, and rests after a click', async ({ page }) => {
+test('with a mouse a ticket stub fills on hover and on keyboard focus, and rests after a click', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.evaluate(() => document.addEventListener('click', (event) => event.preventDefault(), true));
-  const row = page.locator('#building .project-row').nth(1);
-  const name = row.locator('.project-name a');
-  const live = row.getByRole('link', { name: /^Live site for / });
-  const stepped = 'matrix(1, 0, 0, 1, 10, 0)';
+  const stub = page.locator('.stub').first();
+  const filled = 'rgb(0, 103, 231)';
+  const rest = await stub.evaluate((element) => getComputedStyle(element).backgroundColor);
 
-  await row.locator('.project-description').hover();
-  await expect(name).toHaveCSS('transform', stepped);
-  await expect(name).toHaveCSS('color', 'rgb(0, 103, 231)');
+  await stub.hover();
+  await expect(stub).toHaveCSS('background-color', filled);
 
-  await live.click();
+  await stub.click();
   await page.mouse.move(1, 1);
-  await expect(name).toHaveCSS('transform', 'none');
+  await expect(stub).toHaveCSS('background-color', rest);
 
   await page.keyboard.press('Tab');
-  await live.focus();
-  await expect(name).toHaveCSS('transform', stepped);
-  expect(await live.evaluate((link) => getComputedStyle(link, '::after').transform)).toBe('matrix(1, 0, 0, 1, 0, 0)');
+  await stub.focus();
+  await expect(stub).toHaveCSS('background-color', filled);
 });
 
 test('the home intro plays on arrival, not when coming back from another page', async ({ page }) => {
   await page.goto('/');
   expect(await page.locator('html').getAttribute('class')).toMatch(/\b(intro|go)\b/);
-  await page.goto('/projects/');
+  await page.goto('/library/');
   // page.goto sends no referrer, like some browsers and embeds. The tab's earlier page still counts.
   await page.goto('/');
   expect(await page.locator('html').getAttribute('class')).not.toMatch(/\b(intro|go)\b/);
@@ -280,7 +272,6 @@ test('the home intro plays on arrival, not when coming back from another page', 
 test('the nav marks the current page', async ({ page }) => {
   for (const [path, name] of [
     ['/', 'Home'],
-    ['/projects/', 'Projects'],
     ['/library/', 'Library'],
     ['/blog/', 'Blog'],
   ]) {
@@ -293,7 +284,6 @@ test('the nav marks the current page', async ({ page }) => {
 
 for (const [path, image] of [
   ['/', '/og/home.png'],
-  ['/projects/', '/og/projects.png'],
   ['/library/', '/og/library.png'],
   ['/blog/', '/og/blog.png'],
 ]) {
@@ -330,11 +320,39 @@ test('robots.txt and the sitemap list the pages', async ({ request }) => {
   const sitemap = await request.get('/sitemap-0.xml');
   expect(sitemap.status()).toBe(200);
   const xml = await sitemap.text();
-  for (const path of ['/', '/projects/', '/library/', '/blog/']) {
+  for (const path of ['/', '/library/', '/blog/']) {
     expect(xml).toContain(`<loc>https://michaelbrady4.github.io${path}</loc>`);
   }
+  expect(xml).not.toContain('/projects/');
   expect(xml).not.toContain('/og/');
   expect(xml).not.toContain('404');
+});
+
+test('the site does not list side projects', async ({ page, request }) => {
+  await page.goto('/');
+  await expect(page.locator('#building, .project-row, .project-list')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Building' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Projects' })).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link')).toHaveText([
+    'Michael Brady',
+    'Home',
+    'Library',
+    'Blog',
+  ]);
+  await expect(page.locator('.lede')).toHaveText(
+    'Product manager at C3 AI, working on agentic AI. Below is what I’m reading and watching.',
+  );
+  await expect(page.locator('footer')).not.toContainText('Projects');
+  await expect(page.locator('footer')).not.toContainText('Building');
+
+  const preview = await request.get('/og/projects.png');
+  expect(preview.status()).toBe(404);
+
+  const missing = await page.goto('/projects/');
+  expect(missing?.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Projects', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Back home' })).toHaveAttribute('href', '/');
 });
 
 test('library covers load lazily and fall back to a plain tile when they fail', async ({ page }) => {

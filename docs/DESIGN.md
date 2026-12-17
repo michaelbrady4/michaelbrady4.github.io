@@ -14,7 +14,7 @@ Michael approved this direction on 2026-12-15, and the site is built in it. It r
 1. **Leave the grid in.** The 12-column layout grid is part of the design, drawn on screen in blue hairlines. Content snaps to it. Nothing floats off it.
 2. **Editorial, not app-like.** Big light serif for section names, a plain grotesk for everything else, generous space, hairline rules. No cards for the sake of cards, no panels around every section.
 3. **Blue is the one color.** Blue draws the grid and marks what you can act on. A designer's red is kept for measurement marks. Nothing else gets color except the shelf, which is colored by data.
-4. **The content is the picture.** The portrait, the bookshelf, the ticket stubs, and the projects are the visuals. No stock art, no decorative illustration, no gradients or glows.
+4. **The content is the picture.** The portrait, the bookshelf, and the ticket stubs are the visuals. No stock art, no decorative illustration, no gradients or glows.
 5. **Each section moves in its own way.** Motion explains the thing it belongs to (a spine pulls off a shelf, a stub swings into place). There is no site-wide fade-in on scroll.
 6. **Reuse before you add.** Use an existing token, component, and motion first. A new one needs a reason the old ones cannot cover.
 
@@ -65,7 +65,7 @@ Two families. Both are free under the SIL Open Font License and self-hosted in `
 | --- | --- | --- |
 | Display serif | Newsreader, light (300) | The name, section and page names, "Say hi.", the blog post title |
 | Serif text | Newsreader, regular (400) and italic | Film and book titles, library titles, blog post text, a title inside a note |
-| Sans | Schibsted Grotesk (400, 500, 600) | Everything else: nav, body, captions, project names, links, meta |
+| Sans | Schibsted Grotesk (400, 500, 600) | Everything else: nav, body, captions, links, meta |
 
 - Newsreader comes from `@fontsource-variable/newsreader` with its optical size axis, so large display type picks up the tighter display cut by itself.
 - Schibsted Grotesk is subset from the Google Fonts source with the arrows (U+2190 to U+2199) added, so ↗, ←, and → draw in the font instead of a fallback.
@@ -77,10 +77,9 @@ Do not use Geist, Inter, Instrument Serif, Fraunces, Space Grotesk, Satoshi, or 
 Scale and settings:
 
 - **Name (the homepage `h1`):** Newsreader 300, the same size as section and page names, `clamp(64px, 7.8vw, 112px)` (64px on phones), line-height 0.86, letter-spacing -0.05em. Two lines, one word each: Michael / Brady. Michael asked for this. Section and page names keep their hyphenated break on desktop. Each line rises through its own clip in the intro, and the line height is shorter than the letters, so the clip reaches 0.2em above the line (with a matching negative top margin). Without that room the tops of M, h, l, B, and d are cut off flat. It was 176px on four hyphenated lines until Michael found it too big, so do not grow it past the section names again.
-- **Section and page names:** Newsreader 300, `clamp(64px, 7.8vw, 112px)`, line-height 0.88, letter-spacing -0.05em. Hyphenated when they are two syllables or more: Read- / ing, Watch- / ing, Build- / ing, Pro- / jects, Li- / brary. On phones (800px and narrower) the homepage section names drop the hyphen and sit whole on one line: Reading, Watching, Building. Michael asked for that, and at 64px the widest, Watching, still fits a 320px phone. Page names keep the break on phones. A section name is an `h2`. A page name is that page's `h1`.
+- **Section and page names:** Newsreader 300, `clamp(64px, 7.8vw, 112px)`, line-height 0.88, letter-spacing -0.05em. Hyphenated when they are two syllables or more: Read- / ing, Watch- / ing, Li- / brary. On phones (800px and narrower) the homepage section names drop the hyphen and sit whole on one line: Reading, Watching. Michael asked for that, and at 64px the widest, Watching, still fits a 320px phone. Page names keep the break on phones. A section name is an `h2`. A page name is that page's `h1`.
 - **Lede:** Schibsted Grotesk 400, `clamp(22px, 2.3vw, 30px)`, line-height 1.35. One or two plain sentences.
 - **Body:** Schibsted Grotesk 400, 17px, line-height 1.55.
-- **Row title (project name):** Schibsted Grotesk 600, `clamp(20px, 2vw, 26px)`.
 - **Titles in objects:** Newsreader 400, letter-spacing -0.02em to -0.03em. 30px on a stub (24px for a long title), 44px on the book card, 26px in a library row, 16px on a spine.
 - **Blog post:** title in Newsreader 300 at `clamp(48px, 5.6vw, 88px)`, text in Newsreader 400 at 20px with line-height 1.6.
 - **Small text:** 13 to 15px Schibsted Grotesk for captions, meta, and links. Nothing smaller than 13px, except the column numbers (11px) and the "now" mark on a spine (10px).
@@ -93,7 +92,7 @@ Scale and settings:
 - **The grid is drawn** as a fixed layer behind the content (`.grid-bg` in `BaseLayout.astro`): each column has 1px `--line` edges and a `--fill` tint. It sits under everything and takes no pointer events.
 - **Content uses the same grid.** `main` is a `.grid` with the same columns, gap, and padding, and each `.section` is its own 12-column grid, so text and images line up with the drawn columns.
 - **Section pattern (homepage):** the section name sits in columns 1 to 4 and the content in columns 5 to 12, starting lower than the name. On phones both take the full width, stacked.
-- **Page pattern (Projects, Library, Blog, 404):** the page name sits in columns 1 to 4 and the page body in columns 5 to 12. A long page name can take all 12 columns with `.is-wide`, and the body then starts right under it. A blog post puts the back link and date in columns 1 to 4 and the post in 5 to 12.
+- **Page pattern (Library, Blog, 404):** the page name sits in columns 1 to 4 and the page body in columns 5 to 12. A long page name can take all 12 columns with `.is-wide`, and the body then starts right under it. A blog post puts the back link and date in columns 1 to 4 and the post in 5 to 12.
 - **Hero pattern:** lede in columns 1 to 7. Name and caption in columns 1 to 4, the name at the top and the caption at the bottom, running the full four columns, about as wide as "Michael". The portrait sits in columns 8 to 12, with blue square handles on its corners. Red rulers sit under both: one spans the name's columns and counts them ("4 col"), the other spans the portrait and shows its live size. The portrait is as tall as the name and caption beside it, and at least `clamp(320px, 40vw, 600px)`. On phones it takes columns 2 to 4 of 4 at the photo's own 3:4, and on small tablets (481 to 800px) columns 3 to 4. On phones the caption is full width above the portrait, so the column ruler marks the free column beside the portrait ("1 col"). The name and its ruler share one CSS rule for their columns, and so do the portrait and its ruler, so each ruler always measures what is above it.
 - **Rules, not boxes.** Lists are rows split by 1.5px `--rule` hairlines. The only bordered objects are things that are real objects: ticket stubs, book spines, and the book card. Library covers are plain images with square corners.
 - **Square corners** everywhere. No border radius.
@@ -117,7 +116,6 @@ Scale and settings:
 | Bookshelf | `.shelf`, `.spine` | Real Goodreads books as spines on a 12px `--ink` board, most recently read on the left. The book being read leans at the left end and says "now". Height comes from title length, width from a long title. Colors rotate through `--blue`, `--card`, `--ink`, `--sky`, counted from the oldest book so they stay put as books arrive. A 1-star book is `--red`. |
 | Book card | `dialog.book-detail`, `.book-card` | Opens from a spine, in the spine's own color, with title, author, Michael's rating, and his review when there is one. Each book's content comes from its own `<template>`. "Put it back" closes it, and so do Escape and a click outside. "On Goodreads ↗" links to the book. |
 | Ticket stub | `.reel`, `.stub` | A sideways scroll-snap row of the last 12 Letterboxd logs. Each stub: film title in Newsreader, year small, a rating bar, "Watched" date, and stars. Links to the Letterboxd entry. Arrow buttons and arrow keys scroll it. |
-| Project row | `ProjectRow.astro` | Project name (links to the live site) on the left. Description and links on the right: "Live site ↗" always, "Code ↗" only for public repos, "Post on X ↗" when there is one. The Projects page adds "Code is private" for private repos. The homepage does not. |
 | Text link | `.text-link`, `ExternalLink.astro` | `--blue` text, no underline at rest. A 1.5px underline draws in from the left on hover and focus, and leaves to the right. `ExternalLink` opens a new tab, ends in ↗, and tells screen readers it opens a new tab. Every standalone link on the site uses this one style. |
 | Stars | `StarRating.astro` | Square stars in `currentColor`, so they take the color of the text around them. |
 | Library tabs | `.library-tabs`, `.library-tab` | Books and Movies. A `--blue` block slides under the selected tab, whose text turns `--on-blue`. |
@@ -157,8 +155,7 @@ Durations: 200 to 350ms for color, 400 to 550ms for hovers, underlines, and mark
 | Book morph | Bookshelf | Clicking a spine morphs it into the book card with a view transition (`view-transition-name: book`, 0.55s), and back on close. Without view transitions the card simply appears. |
 | Stub swing | Ticket stubs | Stubs swing in from a slight 3D turn as they scroll into the row (`animation-timeline: view(inline)`). Browsers without scroll-driven animation skip it. |
 | Rating fill | Ticket stubs | Each rating bar fills from the left the first time its stub is in view. |
-| Stub hover | Ticket stubs | The stub fills `--blue` and its text turns `--on-blue`. |
-| Row step | Project rows | The project name slides 10px right and turns blue on hover, or when keyboard focus is anywhere in the row. Never after a tap. |
+| Stub hover | Ticket stubs | The stub fills `--blue` and its text turns `--on-blue`. Never after a tap. |
 | Tab slide | Library | The blue block slides between Books and Movies. |
 | Underline draw | Every text link | See Text link above. |
 
@@ -167,7 +164,7 @@ Rules:
 - **No site-wide reveal on scroll.** Sections do not fade or slide up as you scroll. That is a common template tell.
 - **No cursor followers, parallax, scroll-jacking, glows, autoplay, or confetti.** A cursor-following preview card was tried in the prototype and removed.
 - Animate only `transform`, `opacity`, `clip-path`, and colors.
-- Hover states sit inside `@media (hover: hover)`, so they run with a mouse or trackpad only. A phone keeps a tapped element in its hover state, which left a project name blue and 10px to the right, with its link underlined, after Michael tapped a link and came back. Each hover state has a matching `:focus-visible` state for the keyboard. For a parent use `:has(:focus-visible)`, not `:focus-within`, which also matches the focus a tap leaves behind.
+- Hover states sit inside `@media (hover: hover)`, so they run with a mouse or trackpad only. A phone keeps a tapped element in its hover state, so a tap must not leave a stub filled or a link underlined. Each hover state has a matching `:focus-visible` state for the keyboard. For a parent use `:has(:focus-visible)`, not `:focus-within`, which also matches the focus a tap leaves behind.
 - One motion per section is enough. Do not stack several effects on the same element.
 - A same-page view transition adds a class to `<html>` (`theme-reveal`, `book-morph`) that turns off the page-change names on the header, grid, and main, so only the thing that changed moves. A new one should do the same.
 
@@ -187,12 +184,12 @@ Rules:
 
 - **No em dashes** anywhere: copy, UI text, alt text, docs, or commit messages.
 - Plain, short, first person, in full sentences. No clipped fragments ("Before product, data science...") and no clever taglines. Michael rejected "I read long books, log every film, and leave the grid in."
-- Hero lede: "Product manager at C3 AI, working on agentic AI. Below is what I'm reading, watching and building."
+- Hero lede: "Product manager at C3 AI, working on agentic AI. Below is what I'm reading and watching."
 - Caption: "I live in the DC area. I started out in data science and software engineering before moving into product. If you're into AI, startups, health or fitness, I'd love to talk."
 - Both live in `src/site.ts`. The bio there is the default page description and feeds the structured data. It is not shown on the page.
-- Homepage section names are verbs in -ing: Reading, Watching, Building. A new homepage section should follow the same pattern if it can. Page names match the nav: Projects, Library, Blog.
+- Homepage section names are verbs in -ing: Reading, Watching. A new homepage section should follow the same pattern if it can. Page names match the nav: Library, Blog. Side projects are not a section or a page until Michael asks for them.
 - The email address is not shown on the site. Michael removed the Copy email button in this redesign.
-- Sentence case for links and buttons. Never invent library rows, ratings, reviews, or project facts.
+- Sentence case for links and buttons. Never invent library rows, ratings, or reviews.
 
 ## Brand mark
 
