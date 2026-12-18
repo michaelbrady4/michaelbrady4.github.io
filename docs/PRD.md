@@ -58,9 +58,9 @@ The homepage introduces him in two short pieces of copy from `src/site.ts`: the 
 
 **Requirement.** The homepage shows what Michael is reading and watching, from the real library data, with links into the library and to his profiles.
 
-**Status.** Shipped, 2026-11-27, as the Lately strip. Replaced on 2026-12-15, pull request #26, by the Reading shelf and the Watching stubs.
+**Status.** Shipped, 2026-11-27, as the Lately strip. Replaced on 2026-12-15, pull request #26, by the Reading shelf and the Watching stubs. The stubs became a film strip on 2026-12-18.
 
-**How it is fulfilled.** In `src/pages/index.astro`. Reading: the book being read, leaning at the left end and named in the note, then every book on the read shelf of `reading.json` as a spine, most recently read first. The sync fetches that shelf sorted by date read. A spine opens a card with the full title, author, Michael's rating, and his review when there is one. "All books" opens `/library/#books`, and "Goodreads" opens his profile. Watching: the last 12 films by `sortFilms`, as ticket stubs with the title, year, a rating bar, the watched date, and stars, each linking to its Letterboxd entry. "All films" opens `/library/#movies`, and "Letterboxd" opens his profile. With no books or no films, the section shows a one-line note instead. Nothing is typed in by hand. Test: `tests/home-and-meta.spec.js`.
+**How it is fulfilled.** In `src/pages/index.astro`. Reading: the book being read, leaning at the left end and named in the note, then every book on the read shelf of `reading.json` as a spine, most recently read first. The sync fetches that shelf sorted by date read. A spine opens a card with the full title, author, Michael's rating, and his review when there is one. "All books" opens `/library/#books`, and "Goodreads" opens his profile. Watching: the last 12 films by `sortFilms`, as frames on a strip of film with the poster and the watched date on the edge. The frame in the gate shows the title, year, watched date, a rating bar, stars, Michael's review when there is one, and a link to its Letterboxd entry. A pick, the arrows, the arrow keys, or a swipe moves the strip. "All films" opens `/library/#movies`, and "Letterboxd" opens his profile. With no books or no films, the section shows a one-line note instead. Nothing is typed in by hand. Test: `tests/home-and-meta.spec.js`.
 
 ### Social previews and search
 
@@ -143,6 +143,10 @@ The page is distinct from jackraines.blog/library because that page is one chron
 Other ideas belong in this section only after Michael asks for them. Do not treat this list as approval to build.
 
 ## Changelog
+
+### 2026-12-18
+
+- Homepage Watching is now a film strip. Michael picked it from four mockups to make the section as film-specific as the bookshelf. The last 12 films are frames on a strip of film, the watched date is printed on the edge, and the frame in the blue gate shows its details and Michael's review below. The ticket stubs are gone.
 
 ### 2026-12-17
 

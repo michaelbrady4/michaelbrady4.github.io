@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import headshot from '../assets/michael.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ExternalLink from '../components/ExternalLink.astro';
+import FilmDetail from '../components/FilmDetail.astro';
 import SectionName from '../components/SectionName.astro';
 import StarRating from '../components/StarRating.astro';
 import reading from '../data/library/reading.json';
@@ -56,26 +57,58 @@ const spines = [
 });
 const nowBook = reading.currentlyReading[0];
 
-// Watching: the last twelve Letterboxd logs, newest first.
+// Watching: the last twelve Letterboxd logs, newest first, as frames on a strip of film. The frame in
+// the gate (the left end) shows its details below. The edge code under a frame is the day it was watched.
 const films = (sortFilms(watching.films) as typeof watching.films).slice(0, 12);
 const newestYear = films[0] ? filmDay(films[0]).slice(0, 4) : '';
 const numberWords = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 const filmNote =
   films.length === 1
-    ? 'My last Letterboxd log. The bar is my rating out of five.'
-    : `My last ${numberWords[films.length] ?? films.length} Letterboxd logs. The bar is my rating out of five.`;
+    ? 'My last film on a strip of film. The edge code under the frame is the day I watched it.'
+    : `My last ${numberWords[films.length] ?? films.length} films on one strip of film, newest first. Pick a frame or use the arrows to run it through the gate. The edge code under each frame is the day I watched it.`;
+// Under each poster sits a plain tile with the title. It shows when a film has no poster or the poster fails to
+// load, in a shelf color counted from the oldest so it stays put.
+const tileFills = [
+  { c: 'var(--sky)', t: 'var(--on-sky)' },
+  { c: 'var(--card)', t: 'var(--ink)' },
+  { c: 'var(--blue)', t: 'var(--on-blue)' },
+];
 
-function filmLabel(film: (typeof films)[number]) {
+function filmDate(film: (typeof films)[number]) {
   const day = filmDay(film);
   if (!day) return '';
-  const date = new Intl.DateTimeFormat('en-US', {
+  return new Intl.DateTimeFormat('en-US', {
     month: 'short',
     day: 'numeric',
     year: day.slice(0, 4) === newestYear ? undefined : 'numeric',
     timeZone: 'UTC',
   }).format(new Date(`${day}T00:00:00Z`));
-  return `${film.watchedDate ? 'Watched' : 'Logged'} ${date}`;
 }
+
+function filmLabel(film: (typeof films)[number]) {
+  const date = filmDate(film);
+  return date ? `${film.watchedDate ? 'Watched' : 'Logged'} ${date}` : '';
+}
+
+const frames = films.map((film, i) => {
+  const fill = tileFills[(films.length - 1 - i) % tileFills.length];
+  return {
+    film,
+    edge: filmDate(film),
+    number: String(i + 1).padStart(2, '0'),
+    style: `--c:${fill.c};--t:${fill.t}`,
+    label: [film.title + (film.year ? ` (${film.year})` : ''), filmLabel(film).replace(/^\w/, (c) => c.toLowerCase())]
+      .filter(Boolean)
+      .join(', '),
+    detail: {
+      title: film.title,
+      meta: [film.year, filmLabel(film)].filter(Boolean).join(' · '),
+      rating: film.rating,
+      review: 'review' in film ? (film.review as string | undefined) : undefined,
+      url: film.url,
+    },
+  };
+});
 ---
 
 <BaseLayout jsonLd={person} intro>
@@ -184,30 +217,61 @@ function filmLabel(film: (typeof films)[number]) {
         ) : (
           <>
             <p class="note">{filmNote}</p>
-            <div class="reel" tabindex="0" role="region" aria-label="Recent films">
-              {films.map((film) => (
-                <a class="stub" href={film.url} target="_blank" rel="noopener noreferrer">
-                  <span class:list={['stub-title', { 'is-long': film.title.length > 24 }]}>{film.title}</span>
-                  {film.year ? <span class="stub-year">{film.year}</span> : null}
-                  <span class="stub-bar" aria-hidden="true">
-                    <i style={`--w:${(film.rating ?? 0) * 20}%`} />
-                  </span>
-                  <span class="stub-meta">
-                    <span>{filmLabel(film)}</span>
-                    {film.rating ? <StarRating value={film.rating} as="span" /> : null}
-                  </span>
-                  <span class="visually-hidden"> (opens in a new tab)</span>
-                </a>
-              ))}
+            <div class="strip" role="region" aria-label="Recent films" tabindex="0">
+              <ol class="strip-track">
+                {frames.map((frame, i) => (
+                  <li class="strip-cell">
+                    <button
+                      type="button"
+                      class="frame"
+                      data-film={i}
+                      aria-label={frame.label}
+                      aria-pressed={i === 0 ? 'true' : 'false'}
+                      style={frame.style}
+                    >
+                      <span class="holes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                      <span class="frame-picture" aria-hidden="true">
+                        <span class="frame-tile">{frame.film.title}</span>
+                        {frame.film.poster && (
+                          <img src={frame.film.poster} alt="" width="132" height="198" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                        )}
+                      </span>
+                      <span class="holes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                      <span class="edge" aria-hidden="true">
+                        <span>{frame.edge}</span>
+                        <span>{frame.number}</span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+                {[1, 2, 3, 4, 5].map(() => (
+                  <li class="strip-cell is-leader" aria-hidden="true">
+                    <span class="holes"><i></i><i></i><i></i><i></i><i></i></span>
+                    <span class="frame-picture"></span>
+                    <span class="holes"><i></i><i></i><i></i><i></i><i></i></span>
+                    <span class="edge"></span>
+                  </li>
+                ))}
+              </ol>
+              <i class="strip-gate" aria-hidden="true"></i>
             </div>
-            <div class="reel-controls">
-              <button type="button" class="reel-prev" aria-label="Previous films">
+            <div class="strip-controls">
+              <button type="button" class="strip-prev" aria-label="Previous film" disabled>
                 ←
               </button>
-              <button type="button" class="reel-next" aria-label="Next films">
+              <button type="button" class="strip-next" aria-label="Next film" disabled={films.length < 2}>
                 →
               </button>
+              <span class="strip-count" aria-hidden="true">Frame <span class="strip-at">01</span> of {String(films.length).padStart(2, '0')}</span>
             </div>
+            <div class="film-detail" aria-live="polite">
+              {frames[0] && <FilmDetail {...frames[0].detail} />}
+            </div>
+            {frames.map((frame, i) => (
+              <template id={`film-${i}`}>
+                <FilmDetail {...frame.detail} />
+              </template>
+            ))}
           </>
         )
       }
@@ -375,47 +439,57 @@ function filmLabel(film: (typeof films)[number]) {
         });
       }
 
-      // Ticket stubs: bars fill the first time a stub is in view; arrows and arrow keys scroll the row.
-      const reel = document.querySelector('.reel');
-      if (reel) {
-        const stubs = [...reel.querySelectorAll('.stub')];
-        if ('IntersectionObserver' in window) {
-          const seen = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                entry.target.classList.add('seen');
-                seen.unobserve(entry.target);
-              });
-            },
-            { threshold: 0.6 },
-          );
-          stubs.forEach((stub) => seen.observe(stub));
-        } else {
-          stubs.forEach((stub) => stub.classList.add('seen'));
-        }
-
-        const prev = document.querySelector('.reel-prev');
-        const next = document.querySelector('.reel-next');
-        const step = (direction) => {
-          const gap = parseFloat(getComputedStyle(reel).columnGap) || 0;
-          reel.scrollBy({ left: direction * (stubs[0].offsetWidth + gap), behavior: calm() ? 'auto' : 'smooth' });
+      // Film strip: the frame in the gate shows its details below. A pick, the arrows, the arrow keys,
+      // or a swipe runs the strip through the gate one frame at a time.
+      const strip = document.querySelector('.strip');
+      const detail = document.querySelector('.film-detail');
+      if (strip && detail) {
+        const frames = [...strip.querySelectorAll('.frame')];
+        const prev = document.querySelector('.strip-prev');
+        const next = document.querySelector('.strip-next');
+        const at = document.querySelector('.strip-at');
+        let current = -1;
+        const show = (index) => {
+          const target = Math.max(0, Math.min(frames.length - 1, index));
+          if (target === current) return;
+          const template = document.getElementById(`film-${target}`);
+          if (!template) return;
+          current = target;
+          strip.style.setProperty('--at', String(target));
+          frames.forEach((frame, i) => frame.setAttribute('aria-pressed', String(i === target)));
+          detail.replaceChildren(template.content.cloneNode(true));
+          prev.disabled = target === 0;
+          next.disabled = target === frames.length - 1;
+          at.textContent = String(target + 1).padStart(2, '0');
         };
-        const ends = () => {
-          prev.disabled = reel.scrollLeft <= 1;
-          next.disabled = reel.scrollLeft + reel.clientWidth >= reel.scrollWidth - 1;
-        };
-        prev.addEventListener('click', () => step(-1));
-        next.addEventListener('click', () => step(1));
-        reel.addEventListener('keydown', (event) => {
-          if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-            event.preventDefault();
-            step(event.key === 'ArrowRight' ? 1 : -1);
-          }
+        show(0);
+        // Posters come from Letterboxd. If one fails, the title tile under it shows.
+        strip.querySelectorAll('.frame-picture img').forEach((img) => {
+          if (img.complete && img.naturalWidth === 0) img.remove();
+          else img.addEventListener('error', () => img.remove());
         });
-        reel.addEventListener('scroll', ends, { passive: true });
-        window.addEventListener('resize', ends);
-        ends();
+        // Focusing a frame that is partly past the edge scrolls the strip. The track moves instead.
+        strip.addEventListener('scroll', () => (strip.scrollLeft = 0), { passive: true });
+        strip.addEventListener('click', (event) => {
+          const frame = event.target.closest('.frame');
+          if (frame) show(Number(frame.dataset.film));
+        });
+        prev.addEventListener('click', () => show(current - 1));
+        next.addEventListener('click', () => show(current + 1));
+        strip.addEventListener('keydown', (event) => {
+          if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+          event.preventDefault();
+          show(current + (event.key === 'ArrowRight' ? 1 : -1));
+          if (strip.contains(document.activeElement) && document.activeElement !== strip) frames[current].focus({ preventScroll: true });
+        });
+        let startX = null;
+        strip.addEventListener('touchstart', (event) => (startX = event.touches[0].clientX), { passive: true });
+        strip.addEventListener('touchend', (event) => {
+          if (startX === null) return;
+          const dx = event.changedTouches[0].clientX - startX;
+          startX = null;
+          if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+        });
       }
     }
   </script>

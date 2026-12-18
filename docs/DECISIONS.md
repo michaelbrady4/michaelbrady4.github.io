@@ -2,6 +2,14 @@
 
 Dated choices that are easy to undo if the reason is forgotten. Dates are the git dates of the commits that landed them, unless noted as a product choice with no code.
 
+## 2026-12-18: Watching is a film strip
+
+Michael wanted the homepage Watching section to be as specific to films as the Reading shelf is to books. From four interactive mockups (a screening room, a film strip, clapperboard slates, and a marquee letter board) he picked the film strip. The ticket stubs are gone.
+
+The last 12 Letterboxd logs sit as frames on a strip of 35mm film, newest first. The date printed on the edge under each frame is the day he watched it, like the edge codes on real film. The frame at the left end sits in a blue gate, and its details show under the strip, with his review when he wrote one, so his own words are on the homepage. The strip moves one frame at a time, the way film runs through a projector, rather than scrolling freely. Posters come from Letterboxd. A plain title tile sits under each one, so a frame never shows a broken image. The strip has its own token, `--film`, so it stays dark film in both themes. A first build used `--ink`, which turns the strip light in dark mode, and Michael did not like the white strip.
+
+The mockups are on a private design canvas: https://claude.ai/artifact/GhK3vb5QYa8YHU5EP1ftiY
+
 ## 2026-12-17: Side projects stay off the site
 
 Michael is holding off on showing side projects until he has a strong idea with real users. The Projects page, the Projects link in the header, the homepage Building section, `src/projects.ts`, `src/components/ProjectRow.astro`, the project row styles, and the Projects social preview are removed. The homepage now ends with Watching, then the footer.

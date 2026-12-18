@@ -14,8 +14,8 @@ Michael approved this direction on 2026-12-15, and the site is built in it. It r
 1. **Leave the grid in.** The 12-column layout grid is part of the design, drawn on screen in blue hairlines. Content snaps to it. Nothing floats off it.
 2. **Editorial, not app-like.** Big light serif for section names, a plain grotesk for everything else, generous space, hairline rules. No cards for the sake of cards, no panels around every section.
 3. **Blue is the one color.** Blue draws the grid and marks what you can act on. A designer's red is kept for measurement marks. Nothing else gets color except the shelf, which is colored by data.
-4. **The content is the picture.** The portrait, the bookshelf, and the ticket stubs are the visuals. No stock art, no decorative illustration, no gradients or glows.
-5. **Each section moves in its own way.** Motion explains the thing it belongs to (a spine pulls off a shelf, a stub swings into place). There is no site-wide fade-in on scroll.
+4. **The content is the picture.** The portrait, the bookshelf, and the film strip are the visuals. No stock art, no decorative illustration, no gradients or glows.
+5. **Each section moves in its own way.** Motion explains the thing it belongs to (a spine pulls off a shelf, the film strip runs through the gate). There is no site-wide fade-in on scroll.
 6. **Reuse before you add.** Use an existing token, component, and motion first. A new one needs a reason the old ones cannot cover.
 
 ## Color
@@ -34,9 +34,11 @@ Use the CSS custom properties. Never write a hex value in a component or page. E
 | `--fill` | blue at 4.5% | blue at 5% | Grid column fill |
 | `--hot` | blue at 11% | blue at 12% | The column under the mouse in the hero |
 | `--rule` | `#111111` | `#3a3c42` | Hairline rules between rows |
-| `--card` | `#ffffff` | `#161920` | Ticket stubs, the book card, handle squares |
-| `--track` | `#e3ecf8` | `#1f2b3d` | The empty part of a stub's rating bar |
-| `--on-blue` | `#ffffff` | `#0d0f14` | Text on a `--blue` fill: the nav marker, the selected tab, a hovered stub |
+| `--card` | `#ffffff` | `#161920` | The book card, handle squares, a film frame's title tile |
+| `--track` | `#e3ecf8` | `#1f2b3d` | The empty part of the film rating bar |
+| `--film` | `#111111` | `#22252d` | The film strip. Dark film in both themes: Michael did not want it to turn light at night |
+| `--on-film` | `#f0f0ee` | `#a6a6a2` | The edge code on the film strip |
+| `--on-blue` | `#ffffff` | `#0d0f14` | Text on a `--blue` fill: the nav marker, the selected tab, a title tile on blue |
 | `--on-red` | `#ffffff` | `#0d0f14` | Text on a `--red` spine |
 | `--on-sky` | `#06142e` | `#ffffff` | Text on a `--sky` spine |
 
@@ -80,7 +82,7 @@ Scale and settings:
 - **Section and page names:** Newsreader 300, `clamp(64px, 7.8vw, 112px)`, line-height 0.88, letter-spacing -0.05em. Hyphenated when they are two syllables or more: Read- / ing, Watch- / ing, Li- / brary. On phones (800px and narrower) the homepage section names drop the hyphen and sit whole on one line: Reading, Watching. Michael asked for that, and at 64px the widest, Watching, still fits a 320px phone. Page names keep the break on phones. A section name is an `h2`. A page name is that page's `h1`.
 - **Lede:** Schibsted Grotesk 400, `clamp(22px, 2.3vw, 30px)`, line-height 1.35. One or two plain sentences.
 - **Body:** Schibsted Grotesk 400, 17px, line-height 1.55.
-- **Titles in objects:** Newsreader 400, letter-spacing -0.02em to -0.03em. 30px on a stub (24px for a long title), 44px on the book card, 26px in a library row, 16px on a spine.
+- **Titles in objects:** Newsreader 400, letter-spacing -0.02em to -0.03em. 40px under the film strip (30px for a long title, 34px on phones), 44px on the book card, 26px in a library row, 16px on a spine.
 - **Blog post:** title in Newsreader 300 at `clamp(48px, 5.6vw, 88px)`, text in Newsreader 400 at 20px with line-height 1.6.
 - **Small text:** 13 to 15px Schibsted Grotesk for captions, meta, and links. Nothing smaller than 13px, except the column numbers (11px) and the "now" mark on a spine (10px).
 - **No eyebrows.** No small uppercase or monospace labels over sections. The section name is the label.
@@ -94,7 +96,7 @@ Scale and settings:
 - **Section pattern (homepage):** the section name sits in columns 1 to 4 and the content in columns 5 to 12, starting lower than the name. On phones both take the full width, stacked.
 - **Page pattern (Library, Blog, 404):** the page name sits in columns 1 to 4 and the page body in columns 5 to 12. A long page name can take all 12 columns with `.is-wide`, and the body then starts right under it. A blog post puts the back link and date in columns 1 to 4 and the post in 5 to 12.
 - **Hero pattern:** lede in columns 1 to 7. Name and caption in columns 1 to 4, the name at the top and the caption at the bottom, running the full four columns, about as wide as "Michael". The portrait sits in columns 8 to 12, with blue square handles on its corners. Red rulers sit under both: one spans the name's columns and counts them ("4 col"), the other spans the portrait and shows its live size. The portrait is as tall as the name and caption beside it, and at least `clamp(320px, 40vw, 600px)`. On phones it takes columns 2 to 4 of 4 at the photo's own 3:4, and on small tablets (481 to 800px) columns 3 to 4. On phones the caption is full width above the portrait, so the column ruler marks the free column beside the portrait ("1 col"). The name and its ruler share one CSS rule for their columns, and so do the portrait and its ruler, so each ruler always measures what is above it.
-- **Rules, not boxes.** Lists are rows split by 1.5px `--rule` hairlines. The only bordered objects are things that are real objects: ticket stubs, book spines, and the book card. Library covers are plain images with square corners.
+- **Rules, not boxes.** Lists are rows split by 1.5px `--rule` hairlines. The only bordered or filled objects are things that are real objects: the film strip, book spines, and the book card. Library covers are plain images with square corners.
 - **Square corners** everywhere. No border radius.
 - **Space:** sections are about 150px apart on desktop and 80px on phones. Use the grid gap for spacing inside a section.
 - **Header:** 72px tall and sticky on desktop. On phones it is two rows (name and controls, then the page links) and scrolls away with the page.
@@ -115,7 +117,7 @@ Scale and settings:
 | Link row | `.link-row` | The links under a section, such as "All books" and "Goodreads ↗". |
 | Bookshelf | `.shelf`, `.spine` | Real Goodreads books as spines on a 12px `--ink` board, most recently read on the left. The book being read leans at the left end and says "now". Height comes from title length, width from a long title. Colors rotate through `--blue`, `--card`, `--ink`, `--sky`, counted from the oldest book so they stay put as books arrive. A 1-star book is `--red`. |
 | Book card | `dialog.book-detail`, `.book-card` | Opens from a spine, in the spine's own color, with title, author, Michael's rating, and his review when there is one. Each book's content comes from its own `<template>`. "Put it back" closes it, and so do Escape and a click outside. "On Goodreads ↗" links to the book. |
-| Ticket stub | `.reel`, `.stub` | A sideways scroll-snap row of the last 12 Letterboxd logs. Each stub: film title in Newsreader, year small, a rating bar, "Watched" date, and stars. Links to the Letterboxd entry. Arrow buttons and arrow keys scroll it. |
+| Film strip | `.strip`, `.frame`, `.strip-gate`, `.film-detail`, `FilmDetail.astro` | Michael picked it on 2026-12-18 to make Watching as film-specific as the shelf is for books. The last 12 Letterboxd logs as frames on a strip of 35mm film (`--film`, with `--bg` sprocket holes), newest first. Each frame is the Letterboxd poster over a plain title tile in a shelf color (`--sky`, `--card`, `--blue`), which shows when there is no poster or it fails. The edge code under a frame is its watch date and frame number. The frame at the left end sits in a 2.5px `--blue` gate, and its details show below a hairline: title, year and watch date, a rating bar and stars, Michael's review in Newsreader italic (or a plain line saying there is none), and On Letterboxd ↗. A pick, the arrow buttons, the arrow keys, or a swipe moves the strip. Without JavaScript the strip scrolls sideways and the newest film's details show. On phones the frames are 112px. |
 | Text link | `.text-link`, `ExternalLink.astro` | `--blue` text, no underline at rest. A 1.5px underline draws in from the left on hover and focus, and leaves to the right. `ExternalLink` opens a new tab, ends in ↗, and tells screen readers it opens a new tab. Every standalone link on the site uses this one style. |
 | Stars | `StarRating.astro` | Square stars in `currentColor`, so they take the color of the text around them. |
 | Library tabs | `.library-tabs`, `.library-tab` | Books and Movies. A `--blue` block slides under the selected tab, whose text turns `--on-blue`. |
@@ -153,9 +155,9 @@ Durations: 200 to 350ms for color, 400 to 550ms for hovers, underlines, and mark
 | Page change | Every page | The header and the grid stay still while the old page fades out (160ms) and the new one fades up 12px (420ms), with cross-document view transitions. Browsers without them just load the page. |
 | Spine pull | Bookshelf | A spine lifts 14px on a spring on hover or focus. The leaning "now" spine straightens. |
 | Book morph | Bookshelf | Clicking a spine morphs it into the book card with a view transition (`view-transition-name: book`, 0.55s), and back on close. Without view transitions the card simply appears. |
-| Stub swing | Ticket stubs | Stubs swing in from a slight 3D turn as they scroll into the row (`animation-timeline: view(inline)`). Browsers without scroll-driven animation skip it. |
-| Rating fill | Ticket stubs | Each rating bar fills from the left the first time its stub is in view. |
-| Stub hover | Ticket stubs | The stub fills `--blue` and its text turns `--on-blue`. Never after a tap. |
+| Strip advance | Film strip | The track slides one frame per step on `--wipe` (0.55s), so the picked film lands in the gate. |
+| Rating fill | Film strip | The rating bar under the strip fills from the left each time a film comes into the gate. |
+| Frame lift | Film strip | A frame's poster lifts 4px on a spring on hover. Never after a tap. |
 | Tab slide | Library | The blue block slides between Books and Movies. |
 | Underline draw | Every text link | See Text link above. |
 
@@ -164,7 +166,7 @@ Rules:
 - **No site-wide reveal on scroll.** Sections do not fade or slide up as you scroll. That is a common template tell.
 - **No cursor followers, parallax, scroll-jacking, glows, autoplay, or confetti.** A cursor-following preview card was tried in the prototype and removed.
 - Animate only `transform`, `opacity`, `clip-path`, and colors.
-- Hover states sit inside `@media (hover: hover)`, so they run with a mouse or trackpad only. A phone keeps a tapped element in its hover state, so a tap must not leave a stub filled or a link underlined. Each hover state has a matching `:focus-visible` state for the keyboard. For a parent use `:has(:focus-visible)`, not `:focus-within`, which also matches the focus a tap leaves behind.
+- Hover states sit inside `@media (hover: hover)`, so they run with a mouse or trackpad only. A phone keeps a tapped element in its hover state, so a tap must not leave a frame lifted or a link underlined. Each hover state has a matching `:focus-visible` state for the keyboard. For a parent use `:has(:focus-visible)`, not `:focus-within`, which also matches the focus a tap leaves behind.
 - One motion per section is enough. Do not stack several effects on the same element.
 - A same-page view transition adds a class to `<html>` (`theme-reveal`, `book-morph`) that turns off the page-change names on the header, grid, and main, so only the thing that changed moves. A new one should do the same.
 
@@ -175,7 +177,7 @@ Rules:
 - The nav marks the current page with `aria-current="page"`.
 - The Grid switch is a toggle button with `aria-pressed` and `aria-keyshortcuts="g"`. The `g` key does nothing while typing in a field or with a modifier key held.
 - Spines are real `button`s with an `aria-label` of title and author, plus "reading now" for the current book. The book card is a native `<dialog>` opened with `showModal()` and labelled by its title. Focus goes to "Put it back" and returns to the spine on close.
-- The stub row is a focusable region and scrolls with the arrow keys. The arrow buttons have `aria-label`s and turn off at either end.
+- The film strip is a focusable region and moves one frame with the arrow keys. Frames are real `button`s with `aria-pressed` and a label of title, year, and watch date. The arrow buttons have `aria-label`s and turn off at either end, and the details below the strip are a polite live region.
 - Links that open a new tab say so to screen readers.
 - The drawn grid, handles, and rulers are `aria-hidden`.
 - Content is server-rendered and readable with JavaScript off. Then the intro is skipped and everything shows at rest, the Grid switch and theme button are hidden, the page follows the device theme, and the current page's link is plain blue text.

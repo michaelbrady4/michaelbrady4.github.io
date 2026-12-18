@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 async function iconState(page) {
   return page.locator('#theme-toggle').evaluate(async (button) => {
     // Let the icon swap and the theme reveal finish before reading which icon is showing.
-    // Scroll-driven animations (the ticket stubs) never finish on their own, so leave them out.
+    // Scroll-driven animations never finish on their own, so leave them out.
     // Check each frame rather than await each animation's finished promise: Chrome can leave that
     // promise unsettled for a transition inside the closed Want to read list, which hung this test.
     const running = () =>
