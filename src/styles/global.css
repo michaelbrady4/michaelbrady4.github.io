@@ -46,10 +46,12 @@
   --rule: light-dark(#111111, #3a3c42);
   --card: light-dark(#ffffff, #161920);
   --track: light-dark(#e3ecf8, #1f2b3d);
+  --film: light-dark(#111111, #22252d);
   /* Text on a filled shape. Dark blue and dark red are light, so their text turns dark. */
   --on-blue: light-dark(#ffffff, #0d0f14);
   --on-red: light-dark(#ffffff, #0d0f14);
   --on-sky: light-dark(#06142e, #ffffff);
+  --on-film: light-dark(#f0f0ee, #a6a6a2);
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Schibsted Grotesk", system-ui, sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -800,7 +802,7 @@ img {
   display: flex;
   flex: 0 0 var(--cell);
   flex-direction: column;
-  background: var(--ink);
+  background: var(--film);
 }
 
 .frame {
@@ -810,7 +812,7 @@ img {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--bg);
+  color: var(--on-film);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -868,7 +870,7 @@ img {
   justify-content: space-between;
   height: 24px;
   padding: 0 calc((var(--cell) - var(--poster)) / 2);
-  color: var(--bg);
+  color: var(--on-film);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
