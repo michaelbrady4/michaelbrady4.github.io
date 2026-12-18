@@ -13,7 +13,7 @@ function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-test('homepage shelf and ticket stubs show the library data', async ({ page }) => {
+test('homepage shelf and film strip show the library data', async ({ page }) => {
   await page.goto('/');
 
   const shelf = page.locator('section#reading');
@@ -35,16 +35,16 @@ test('homepage shelf and ticket stubs show the library data', async ({ page }) =
   const reel = page.locator('section#watching');
   await expect(reel.getByRole('heading', { level: 2, name: 'Watching' })).toBeVisible();
   const films = sortFilms(watching.films).slice(0, 12);
-  const stubs = reel.locator('.stub');
-  await expect(stubs).toHaveCount(films.length);
+  const frames = reel.locator('.frame');
+  await expect(frames).toHaveCount(films.length);
   for (const [index, film] of films.entries()) {
-    const stub = stubs.nth(index);
-    await expect(stub).toHaveAttribute('href', film.url);
-    await expect(stub.locator('.stub-title')).toHaveText(film.title);
-    if (film.rating) {
-      await expect(stub.getByRole('img', { name: `Rated ${film.rating} out of 5` })).toHaveCount(1);
-    }
+    await expect(frames.nth(index)).toHaveAttribute('aria-label', new RegExp(`^${escapeRegExp(film.title)}`));
   }
+  // The newest film starts in the gate, with its details below the strip.
+  await expect(frames.first()).toHaveAttribute('aria-pressed', 'true');
+  const detail = reel.locator('.film-detail');
+  await expect(detail.locator('.film-title')).toHaveText(films[0].title);
+  await expect(detail.getByRole('link', { name: /On Letterboxd/ })).toHaveAttribute('href', films[0].url);
   await expect(reel.getByRole('link', { name: 'All films' })).toHaveAttribute('href', '/library/#movies');
 
   const copy = await page.locator('main h1, main h2, .lede, .cap, .note').allTextContents();
@@ -219,19 +219,17 @@ test('on phones each homepage section name is one word on one line, and desktop 
 test.describe('on a touch screen', () => {
   test.use({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
 
-  test('a tap does not leave a ticket stub or a text link in the hover look', async ({ page }) => {
+  test('a tap does not leave a film frame or a text link in the hover look', async ({ page }) => {
     // Reduced motion turns transitions off, so every style is final when it is read.
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     // These links open other sites. Keep the taps on this page.
     await page.evaluate(() => document.addEventListener('click', (event) => event.preventDefault(), true));
 
-    const stub = page.locator('.stub').first();
-    const restBackground = await stub.evaluate((element) => getComputedStyle(element).backgroundColor);
-    await stub.tap();
-    // The phone focuses the tapped link, as Chrome on Android does. The stub still looks the way it does at rest.
-    await expect(stub).toBeFocused();
-    await expect(stub).toHaveCSS('background-color', restBackground);
+    const picture = page.locator('.frame .frame-picture').nth(1);
+    await page.locator('.frame').nth(1).tap();
+    await expect(page.locator('.frame').nth(1)).toHaveAttribute('aria-pressed', 'true');
+    await expect(picture).toHaveCSS('transform', 'none');
 
     const link = page.getByRole('link', { name: 'All films' });
     await link.tap();
@@ -240,24 +238,34 @@ test.describe('on a touch screen', () => {
   });
 });
 
-test('with a mouse a ticket stub fills on hover and on keyboard focus, and rests after a click', async ({ page }) => {
+test('the film strip runs through the gate with a pick, the arrows, and the arrow keys', async ({ page }) => {
+  const films = sortFilms(watching.films).slice(0, 12);
+  test.skip(films.length < 3, 'Not enough films in watching.json');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await page.evaluate(() => document.addEventListener('click', (event) => event.preventDefault(), true));
-  const stub = page.locator('.stub').first();
-  const filled = 'rgb(0, 103, 231)';
-  const rest = await stub.evaluate((element) => getComputedStyle(element).backgroundColor);
+  const reel = page.locator('section#watching');
+  const title = reel.locator('.film-detail .film-title');
+  const prev = reel.getByRole('button', { name: 'Previous film' });
+  const next = reel.getByRole('button', { name: 'Next film' });
+  await expect(prev).toBeDisabled();
 
-  await stub.hover();
-  await expect(stub).toHaveCSS('background-color', filled);
+  await next.click();
+  await expect(title).toHaveText(films[1].title);
+  await expect(reel.locator('.frame').nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await expect(reel.locator('.strip-at')).toHaveText('02');
 
-  await stub.click();
-  await page.mouse.move(1, 1);
-  await expect(stub).toHaveCSS('background-color', rest);
+  await reel.locator('.frame').nth(2).click();
+  await expect(title).toHaveText(films[2].title);
+  // The picked frame moves into the gate at the left end.
+  const gate = await reel.locator('.strip-gate').boundingBox();
+  const picked = await reel.locator('.frame .frame-picture').nth(2).boundingBox();
+  expect(Math.abs(picked.x - gate.x - 3)).toBeLessThan(2);
 
-  await page.keyboard.press('Tab');
-  await stub.focus();
-  await expect(stub).toHaveCSS('background-color', filled);
+  await page.keyboard.press('ArrowLeft');
+  await expect(title).toHaveText(films[1].title);
+  await prev.click();
+  await expect(title).toHaveText(films[0].title);
+  await expect(prev).toBeDisabled();
 });
 
 test('the home intro plays on arrival, not when coming back from another page', async ({ page }) => {
