@@ -36,8 +36,8 @@ Use the CSS custom properties. Never write a hex value in a component or page. E
 | `--rule` | `#111111` | `#3a3c42` | Hairline rules between rows |
 | `--card` | `#ffffff` | `#161920` | The book card, handle squares, a film frame's title tile |
 | `--track` | `#e3ecf8` | `#1f2b3d` | The empty part of the film rating bar |
-| `--film` | `#111111` | `#22252d` | The film strip. Dark film in both themes: Michael did not want it to turn light at night |
-| `--on-film` | `#f0f0ee` | `#a6a6a2` | The edge code on the film strip |
+| `--film` | `#111111` | `#ecebe8` | The film strip. Light at night, like a negative: Michael tried a dark charcoal strip and went back to this |
+| `--on-film` | `#f0f0ee` | `#0d0f14` | The edge code on the film strip |
 | `--on-blue` | `#ffffff` | `#0d0f14` | Text on a `--blue` fill: the nav marker, the selected tab, a title tile on blue |
 | `--on-red` | `#ffffff` | `#0d0f14` | Text on a `--red` spine |
 | `--on-sky` | `#06142e` | `#ffffff` | Text on a `--sky` spine |
