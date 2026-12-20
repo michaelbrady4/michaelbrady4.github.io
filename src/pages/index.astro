@@ -181,6 +181,15 @@ const frames = films.map((film, i) => {
                 </button>
               ))}
             </div>
+            <div class="shelf-controls" hidden>
+              <button type="button" class="shelf-prev" aria-label="Scroll shelf left" disabled>
+                ←
+              </button>
+              <button type="button" class="shelf-next" aria-label="Scroll shelf right">
+                →
+              </button>
+              <span class="shelf-count" aria-hidden="true">{spines.length} {spines.length === 1 ? 'book' : 'books'}</span>
+            </div>
             {spines.map((spine, i) => (
               <template id={`book-${i}`}>
                 <h3 id="book-detail-title">{spine.book.title}</h3>
@@ -439,6 +448,30 @@ const frames = films.map((film, i) => {
         });
       }
 
+      // Bookshelf overflow: show scroll buttons only when the shelf is wider than its column.
+      const shelfControls = document.querySelector('.shelf-controls');
+      if (shelf && shelfControls) {
+        const shelfPrev = shelfControls.querySelector('.shelf-prev');
+        const shelfNext = shelfControls.querySelector('.shelf-next');
+        const syncShelf = () => {
+          const overflow = shelf.scrollWidth > shelf.clientWidth + 2;
+          shelfControls.hidden = !overflow;
+          if (!overflow) return;
+          shelfPrev.disabled = shelf.scrollLeft <= 2;
+          shelfNext.disabled = shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 2;
+        };
+        const nudgeShelf = (dir) => {
+          const step = Math.max(160, Math.round(shelf.clientWidth * 0.65));
+          shelf.scrollBy({ left: dir * step, behavior: calm() ? 'auto' : 'smooth' });
+        };
+        shelfPrev.addEventListener('click', () => nudgeShelf(-1));
+        shelfNext.addEventListener('click', () => nudgeShelf(1));
+        shelf.addEventListener('scroll', syncShelf, { passive: true });
+        if ('ResizeObserver' in window) new ResizeObserver(syncShelf).observe(shelf);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncShelf);
+        syncShelf();
+      }
+
       // Film strip: the frame in the gate shows its details below. A pick, the arrows, the arrow keys,
       // or a swipe runs the strip through the gate one frame at a time.
       const strip = document.querySelector('.strip');
@@ -483,12 +516,30 @@ const frames = films.map((film, i) => {
           if (strip.contains(document.activeElement) && document.activeElement !== strip) frames[current].focus({ preventScroll: true });
         });
         let startX = null;
-        strip.addEventListener('touchstart', (event) => (startX = event.touches[0].clientX), { passive: true });
+        let startY = null;
+        strip.addEventListener(
+          'touchstart',
+          (event) => {
+            startX = event.touches[0].clientX;
+            startY = event.touches[0].clientY;
+          },
+          { passive: true },
+        );
+        strip.addEventListener(
+          'touchcancel',
+          () => {
+            startX = null;
+            startY = null;
+          },
+          { passive: true },
+        );
         strip.addEventListener('touchend', (event) => {
-          if (startX === null) return;
+          if (startX === null || startY === null) return;
           const dx = event.changedTouches[0].clientX - startX;
+          const dy = event.changedTouches[0].clientY - startY;
           startX = null;
-          if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+          startY = null;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) show(current + (dx < 0 ? 1 : -1));
         });
       }
     }

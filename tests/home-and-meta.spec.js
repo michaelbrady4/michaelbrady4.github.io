@@ -210,10 +210,45 @@ test('on phones each homepage section name is one word on one line, and desktop 
     }
   }
 
-  // Page names on the other pages keep their break on phones.
+  // Single-word page names also join onto one line on phones and stay hyphenated on desktop.
+  for (const size of [
+    { width: 320, height: 700 },
+    { width: 375, height: 812 },
+    { width: 1440, height: 900 },
+  ]) {
+    await page.setViewportSize(size);
+    await page.goto('/library/');
+    await page.evaluate(() => document.fonts.ready);
+    const title = page.locator('.page-name');
+    const shown = await title.locator('[aria-hidden="true"]').evaluate((element) => element.innerText);
+    if (size.width <= 800) {
+      expect(shown, `Library at ${size.width}px`).toBe('Library');
+      expect(await title.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+    } else {
+      expect(shown.split('\n')).toEqual(['Li-', 'brary']);
+    }
+  }
+});
+
+test('bookshelf shows scroll controls only when spines overflow its column', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('/library/');
-  expect((await page.locator('.page-name [aria-hidden="true"]').innerText()).split('\n')).toEqual(['Li-', 'brary']);
+  await page.goto('/');
+  const shelf = page.locator('section#reading .shelf');
+  const controls = page.locator('section#reading .shelf-controls');
+  const prev = controls.getByRole('button', { name: 'Scroll shelf left' });
+  const next = controls.getByRole('button', { name: 'Scroll shelf right' });
+  const overflows = await shelf.evaluate((el) => el.scrollWidth > el.clientWidth + 2);
+  if (overflows) {
+    await expect(controls).toBeVisible();
+    await expect(prev).toBeDisabled();
+    await expect(next).toBeEnabled();
+    await next.click();
+    await expect.poll(() => shelf.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+    await expect(prev).toBeEnabled();
+  } else {
+    await expect(controls).toBeHidden();
+  }
 });
 
 test.describe('on a touch screen', () => {
@@ -358,9 +393,15 @@ test('the site does not list side projects', async ({ page, request }) => {
 
   const missing = await page.goto('/projects/');
   expect(missing?.status()).toBe(404);
-  await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+  const heading = page.getByRole('heading', { level: 1, name: 'Page not found' });
+  await expect(heading).toBeVisible();
   await expect(page.getByRole('link', { name: 'Projects', exact: true })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Back home' })).toHaveAttribute('href', '/');
+
+  // The 404 copy sits directly under the heading rather than being pushed to the middle of the screen.
+  const headingBox = await heading.boundingBox();
+  const bodyBox = await page.locator('.page-body').boundingBox();
+  expect(bodyBox.y - (headingBox.y + headingBox.height)).toBeLessThan(80);
 });
 
 test('library covers load lazily and fall back to a plain tile when they fail', async ({ page }) => {

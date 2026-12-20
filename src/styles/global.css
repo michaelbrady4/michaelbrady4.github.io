@@ -210,6 +210,7 @@ img {
 
 .site-main {
   flex: 1 0 auto;
+  align-content: start;
   padding: 0 var(--pad);
 }
 
@@ -889,6 +890,7 @@ img {
   display: none;
 }
 
+.shelf-controls,
 .strip-controls {
   display: flex;
   align-items: center;
@@ -896,10 +898,13 @@ img {
   margin-top: 16px;
 }
 
+.shelf-controls[hidden],
+:root:not(.js) .shelf-controls,
 :root:not(.js) .strip-controls {
   display: none;
 }
 
+.shelf-controls button,
 .strip-controls button {
   width: 44px;
   height: 44px;
@@ -917,6 +922,7 @@ img {
 }
 
 @media (hover: hover) {
+  .shelf-controls button:hover:not(:disabled),
   .strip-controls button:hover:not(:disabled) {
     border-color: var(--blue);
     background: var(--blue);
@@ -924,11 +930,13 @@ img {
   }
 }
 
+.shelf-controls button:disabled,
 .strip-controls button:disabled {
   cursor: default;
   opacity: 0.3;
 }
 
+.shelf-count,
 .strip-count {
   margin-left: 8px;
   color: var(--soft);
@@ -1011,6 +1019,12 @@ img {
 
 .film-quiet {
   color: var(--soft);
+}
+
+.film-detail ~ .link-row {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
 }
 
 /* Hairline lists: library shelves and the blog. */
@@ -1096,6 +1110,11 @@ img {
   font-variant-numeric: tabular-nums;
   font-weight: 400;
   opacity: 0.8;
+}
+
+.library[data-tab="books"] .library-tab[data-tab-target="books"] .library-count,
+.library[data-tab="movies"] .library-tab[data-tab-target="movies"] .library-count {
+  opacity: 1;
 }
 
 .library.is-tabbed [data-panel] {
@@ -1766,12 +1785,14 @@ img {
     margin-top: 80px;
   }
 
-  /* A homepage section name is one whole word on a phone: Reading, Watching. Page names keep the break. */
-  .section-name .line {
+  /* On phones, single-word section and page names sit whole on one line: Reading, Watching, Library. */
+  .section-name .line,
+  .page-name:not(.is-wide) .line {
     display: inline;
   }
 
-  .section-name .hyphen {
+  .section-name .hyphen,
+  .page-name:not(.is-wide) .hyphen {
     display: none;
   }
 

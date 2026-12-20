@@ -102,14 +102,16 @@ const links = [
 
       put(current, true);
       links.forEach(function (link) {
-        link.addEventListener('pointerenter', function () {
+        link.addEventListener('pointerenter', function (event) {
+          if (event.pointerType !== 'mouse') return;
           put(link);
         });
         link.addEventListener('focus', function () {
           put(link);
         });
       });
-      wrap.addEventListener('pointerleave', function () {
+      wrap.addEventListener('pointerleave', function (event) {
+        if (event.pointerType !== 'mouse') return;
         put(current);
       });
       wrap.addEventListener('focusout', function (event) {
