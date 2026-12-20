@@ -18,11 +18,20 @@ export function stripTags(value) {
   return decodeHtml(String(value ?? '').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
 }
 
-/** Drop a leading star row Goodreads sometimes puts in the review text. */
+/** Drop a leading star row Goodreads sometimes puts in the review text, and keep paragraph breaks legible. */
 export function cleanReview(value) {
-  const text = stripTags(value)
-    .replace(/^(?:[★☆]+\s*)+/, '')
-    .trim();
+  const parts = String(value ?? '')
+    .replace(/<\/(?:p|div)>\s*<(?:p|div)[^>]*>/gi, '\n')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .split('\n')
+    .map((part) => stripTags(part))
+    .filter(Boolean);
+  const joined = parts.reduce((acc, part) => {
+    if (!acc) return part;
+    const endsSentence = /[.!?;:…]$|[.!?]["'”’)\]]$/.test(acc);
+    return `${acc}${endsSentence ? ' ' : '. '}${part}`;
+  }, '');
+  const text = joined.replace(/^(?:[★☆]+\s*)+/, '').trim();
   if (!text) return null;
   if (/^watched on (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday) [a-z]+ \d{1,2}, \d{4}\.$/i.test(text)) {
     return null;

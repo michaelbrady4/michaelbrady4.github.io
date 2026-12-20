@@ -2,6 +2,16 @@
 
 Dated choices that are easy to undo if the reason is forgotten. Dates are the git dates of the commits that landed them, unless noted as a product choice with no code.
 
+## 2026-12-20: Small grid, shelf, and phone polish
+
+A review pass over the Visible grid site landed several small fixes:
+
+- **Short page grid alignment.** `.site-main` now sets `align-content: start` so multi-row short pages like `/404.html` do not stretch row 1 to fill the viewport height and push the body text down the screen.
+- **Bookshelf overflow controls.** `.shelf-controls` reuses the film strip's 44px `←` / `→` button style beneath `.shelf`, hidden automatically while every spine fits and shown whenever the shelf overflows (phones today, and desktop as more books are read).
+- **Watching link row separation.** A light `--line` rule and extra margin above `#watching .link-row` separates the selected film's `On Letterboxd ↗` link from the section's `All films` and `Letterboxd ↗` links.
+- **Single-word page names on phones.** Following up on the 2026-12-15 decision, `.page-name:not(.is-wide)` now joins onto one line on phones too (`Library` instead of `Li-` / `brary`), while multi-word `.is-wide` names (`Page not found`) and desktop keep their line breaks.
+- **Touch, contrast, and review parsing.** Film-strip touch swipes now require horizontal motion to exceed vertical motion so scrolling down the page does not accidentally advance a frame; `.nav-link` hover-marker moves check `pointerType === 'mouse'`; active Library tab counts stay at `opacity: 1` for 4.5:1+ contrast; and `cleanReview` separates multi-paragraph feed reviews with a period when a paragraph lacks trailing punctuation.
+
 ## 2026-12-18: Watching is a film strip
 
 Michael wanted the homepage Watching section to be as specific to films as the Reading shelf is to books. From four interactive mockups (a screening room, a film strip, clapperboard slates, and a marquee letter board) he picked the film strip. The ticket stubs are gone.

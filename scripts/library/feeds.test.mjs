@@ -68,6 +68,29 @@ test('parses Letterboxd items and skips the automatic watched line', () => {
   assert.equal(films[1].review, undefined);
 });
 
+test('separates multi-paragraph Letterboxd reviews cleanly when a paragraph lacks punctuation', () => {
+  const xml = `<?xml version="1.0"?><rss><channel>
+    <item>
+      <link>https://letterboxd.com/michaelb4/film/f1/</link>
+      <guid>letterboxd-review-f1</guid>
+      <letterboxd:filmTitle>F1</letterboxd:filmTitle>
+      <letterboxd:filmYear>2025</letterboxd:filmYear>
+      <letterboxd:watchedDate>2026-03-20</letterboxd:watchedDate>
+      <description><![CDATA[ <p><img src="https://a.ltrbxd.com/resized/f1.jpg"/></p><p>Sonny carried real weight</p><p>Soundtrack was MVP though.</p> ]]></description>
+    </item>
+    <item>
+      <link>https://letterboxd.com/michaelb4/film/punct/</link>
+      <guid>letterboxd-review-punct</guid>
+      <letterboxd:filmTitle>Punct</letterboxd:filmTitle>
+      <letterboxd:watchedDate>2026-03-19</letterboxd:watchedDate>
+      <description><![CDATA[ <p>First thought.</p><p>Second thought!</p> ]]></description>
+    </item>
+  </channel></rss>`;
+  const films = parseLetterboxdRss(xml);
+  assert.equal(films[0].review, 'Sonny carried real weight. Soundtrack was MVP though.');
+  assert.equal(films[1].review, 'First thought. Second thought!');
+});
+
 test('sorts films by watched date, newest first, and uses pubDate when watched date is missing', () => {
   const xml = `<?xml version="1.0"?><rss><channel>
     <item>
