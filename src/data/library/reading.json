@@ -112,6 +112,27 @@
   ],
   "wantToRead": [
     {
+      "id": "9203315870",
+      "title": "The First 90 Days: Proven Strategies for Getting Up to Speed Faster and Smarter",
+      "author": "Michael D. Watkins",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1354903827l/15824358._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9203315870"
+    },
+    {
+      "id": "9203312409",
+      "title": "The Creative Act: A Way of Being",
+      "author": "Rick Rubin",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1663707011l/60965426._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9203312409"
+    },
+    {
+      "id": "9202516830",
+      "title": "Switzy",
+      "author": "Emma Cline",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1768016818l/244969690._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9202516830"
+    },
+    {
       "id": "9187760923",
       "title": "Piranesi",
       "author": "Susanna Clarke",
@@ -420,5 +441,5 @@
       "reviewUrl": "https://www.goodreads.com/review/show/4357145957"
     }
   ],
-  "fetchedAt": "2026-12-22T15:00:07.317Z"
+  "fetchedAt": "2026-12-23T14:54:00.536Z"
 }
