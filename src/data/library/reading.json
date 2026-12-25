@@ -112,6 +112,41 @@
   ],
   "wantToRead": [
     {
+      "id": "9206899558",
+      "title": "The Way of Excellence: A Guide to True Greatness and Deep Satisfaction in a Chaotic World",
+      "author": "Brad Stulberg",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1791933841l/232345521._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9206899558"
+    },
+    {
+      "id": "9206898990",
+      "title": "The Cauldron: The Making of the Modern Middle East",
+      "author": "Simon Sebag Montefiore",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1761081680l/241716301._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9206898990"
+    },
+    {
+      "id": "9206898747",
+      "title": "Statecraft: The New Rules of Power in a Divided World",
+      "author": "Jack Watling",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1748341661l/234584049._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9206898747"
+    },
+    {
+      "id": "9206898478",
+      "title": "The AGI Chronicles: The Inside Story of the Race to Create an Artificial Superintelligence",
+      "author": "Kevin Roose",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1779161677l/245645193._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9206898478"
+    },
+    {
+      "id": "9206898153",
+      "title": "What Should My Children Do?: A Human’s Guide to the Age of AI",
+      "author": "Daniel Susskind",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1763035991l/243856522._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9206898153"
+    },
+    {
       "id": "9203315870",
       "title": "The First 90 Days: Proven Strategies for Getting Up to Speed Faster and Smarter",
       "author": "Michael D. Watkins",
@@ -441,5 +476,5 @@
       "reviewUrl": "https://www.goodreads.com/review/show/4357145957"
     }
   ],
-  "fetchedAt": "2026-12-23T14:54:00.536Z"
+  "fetchedAt": "2026-12-25T14:47:13.638Z"
 }
