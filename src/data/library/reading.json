@@ -3,13 +3,6 @@
   "source": "widget",
   "currentlyReading": [
     {
-      "id": "9176486250",
-      "title": "The Infinity Machine: Demis Hassabis, DeepMind, and the Quest for Superintelligence",
-      "author": "Sebastian Mallaby",
-      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1759899023l/241592462._SY475_.jpg",
-      "reviewUrl": "https://www.goodreads.com/review/show/9176486250"
-    },
-    {
       "id": "4357145813",
       "title": "Dune Messiah",
       "author": "Frank Herbert",
@@ -111,6 +104,13 @@
     }
   ],
   "wantToRead": [
+    {
+      "id": "9226945032",
+      "title": "The King of Oil: The Secret Lives of Marc Rich",
+      "author": "Daniel Ammann",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1312024402l/6565468._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9226945032"
+    },
     {
       "id": "9206899558",
       "title": "The Way of Excellence: A Guide to True Greatness and Deep Satisfaction in a Chaotic World",
@@ -301,6 +301,13 @@
       "reviewUrl": "https://www.goodreads.com/review/show/9176492664"
     },
     {
+      "id": "9176486250",
+      "title": "The Infinity Machine: Demis Hassabis, DeepMind, and the Quest for Superintelligence",
+      "author": "Sebastian Mallaby",
+      "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1759899023l/241592462._SY475_.jpg",
+      "reviewUrl": "https://www.goodreads.com/review/show/9176486250"
+    },
+    {
       "id": "8890317787",
       "title": "Red Rising",
       "author": "Pierce Brown",
@@ -476,5 +483,5 @@
       "reviewUrl": "https://www.goodreads.com/review/show/4357145957"
     }
   ],
-  "fetchedAt": "2026-12-25T14:47:13.638Z"
+  "fetchedAt": "2026-12-30T15:11:53.397Z"
 }
