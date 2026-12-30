@@ -28,7 +28,10 @@ test('homepage shelf and film strip show the library data', async ({ page }) => 
   for (const book of reading.currentlyReading) {
     const spine = shelf.getByRole('button', { name: new RegExp(`^${escapeRegExp(book.title)}.*, reading now$`) });
     await expect(spine).toHaveClass(/is-now/);
-    await expect(shelf.locator('.note')).toContainText(book.title);
+  }
+  // The note names one book, the first on the currently-reading shelf, even when there are more.
+  if (reading.currentlyReading.length > 0) {
+    await expect(shelf.locator('.note')).toContainText(`Now: ${reading.currentlyReading[0].title}`);
   }
   await expect(shelf.getByRole('link', { name: 'All books' })).toHaveAttribute('href', '/library/#books');
 

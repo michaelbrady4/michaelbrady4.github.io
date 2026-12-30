@@ -17,6 +17,7 @@ Static site. Astro 7 compiles pages to HTML in `dist`. GitHub Pages serves that 
 ## Folder map
 
 ```
+.github/workflows/checks.yml     unit and browser tests, on pull requests and before a deploy
 .github/workflows/deploy.yml     build and publish to GitHub Pages
 .github/workflows/library.yml    nightly feed sync
 docs/                            PRD, design system, architecture, decisions, library setup
@@ -118,15 +119,18 @@ Library covers are hotlinked from Goodreads and Letterboxd with `loading="lazy"`
 - `tests/home-and-meta.spec.js`: the shelf, overflow scroll controls, and film strip built from the library data, a spine opening its book card and Escape or Put it back closing it, All films opening the Movies tab, the Grid switch and the G key carrying to other pages, the name on two lines at the section-name size and the rulers measuring the name's columns and the photo on desktop and phones, no letter of the name cut off by its clip, single-word section and page names on one line on phones and hyphenated on desktop, a tap on a touch screen leaving no film frame or text link in its hover look, the film strip moving through the gate with a pick, the arrows, and the arrow keys, the home intro playing on arrival but not on a return from another page, the nav marking the current page, preview image tags and PNG size on each page, the homepage JSON-LD, robots.txt, the sitemap, no Projects page or Building section, 404 heading/body spacing, and lazy covers with the broken-cover fallback.
 - `scripts/library/feeds.test.mjs`, `sanitize-url.test.mjs`, `safe-url.test.mjs`: parser and URL tests. `npm run test:unit`.
 
+`.github/workflows/checks.yml` runs both suites on every pull request.
+
 ## Deploy
 
 `.github/workflows/deploy.yml` runs on every push to `main` and on `workflow_dispatch`.
 
 It also runs when the Update library workflow starts it after a data commit (see Nightly action).
 
-1. Checkout (`persist-credentials: false`), Node 22.23.4, `npm ci`.
-2. `npm run build`.
-3. Upload `dist` with `actions/upload-pages-artifact`.
-4. Deploy with `actions/deploy-pages` in the `github-pages` environment.
+1. On a push, run `.github/workflows/checks.yml` first (`npm run test:unit`, then `npm test`). If a test fails, nothing is published and the last good site stays up. A manual or nightly start skips this step, so an unusual book or film cannot hold back the data.
+2. Checkout (`persist-credentials: false`), Node 22.23.4, `npm ci`.
+3. `npm run build`.
+4. Upload `dist` with `actions/upload-pages-artifact`.
+5. Deploy with `actions/deploy-pages` in the `github-pages` environment.
 
 The user site has no `base` path because the repo is `michaelbrady4.github.io`.
