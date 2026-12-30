@@ -2,6 +2,15 @@
 
 Dated choices that are easy to undo if the reason is forgotten. Dates are the git dates of the commits that landed them, unless noted as a product choice with no code.
 
+## 2026-12-30: Tests run before the site goes live
+
+The deploy only built the site. The tests ran when an agent remembered to run them. One browser test had been failing since 2026-12-22, when a second book joined the currently-reading shelf, and nothing reported it.
+
+- `.github/workflows/checks.yml` runs the unit and browser tests on every pull request.
+- A push to `main` is published only after the same tests pass.
+- The nightly library update does not wait for the browser tests.
+- The failing test expected the Reading note to name every book being read. The note names one, as [PRD.md](PRD.md) says, so the test now checks the first.
+
 ## 2026-12-20: Small grid, shelf, and phone polish
 
 A review pass over the Visible grid site landed several small fixes:
