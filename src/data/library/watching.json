@@ -3,6 +3,17 @@
   "profileUrl": "https://letterboxd.com/michaelb4/",
   "films": [
     {
+      "id": "letterboxd-review-1668004716",
+      "title": "Dune: Part Three",
+      "year": 2026,
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/5/7/4/6/1/1057461-dune-part-three-0-600-0-900-crop.jpg?v=f577c5b9e7",
+      "rating": 4,
+      "review": "Very beautifully filmed and good storyline that diverted from the book where it needed to since Dune Messiah is a boring book",
+      "url": "https://letterboxd.com/michaelb4/film/dune-part-three/",
+      "watchedDate": "2026-12-20",
+      "loggedAt": "2026-12-31T01:36:31.000Z"
+    },
+    {
       "id": "letterboxd-review-1627899444",
       "title": "X2",
       "year": 2003,
@@ -225,5 +236,5 @@
       "loggedAt": "2026-12-17T05:58:22.000Z"
     }
   ],
-  "fetchedAt": "2026-12-17T14:22:44.699Z"
+  "fetchedAt": "2026-12-31T15:17:57.800Z"
 }
